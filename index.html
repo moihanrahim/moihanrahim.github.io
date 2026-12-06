@@ -181,6 +181,55 @@ section{padding:74px 0;position:relative}
 .tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);border:1px solid var(--line);
   background:var(--bg);border-radius:5px;padding:3px 7px}
 
+/* playground */
+.pg{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,.34)}
+.pghead{display:flex;align-items:center;gap:9px;padding:10px 15px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.pgbody{padding:22px}
+.pglabel{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--pass);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px}
+.ranks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.rk{appearance:none;border:1px solid var(--line-2);background:var(--bg);border-radius:9px;cursor:pointer;
+  padding:11px 2px 9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer);
+  transition:.16s;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.rk:hover{border-color:var(--dimmer);transform:translateY(-2px)}
+.rk .dotm{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-2);transition:.16s}
+.rk[aria-pressed="true"]{border-color:var(--pass-dim);background:rgba(79,217,138,.09);color:var(--pass)}
+.rk[aria-pressed="true"] .dotm{background:var(--pass);border-color:var(--pass);box-shadow:0 0 9px rgba(79,217,138,.6)}
+.rk.ink{box-shadow:inset 0 -2px 0 var(--accent)}
+.rk:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pgnote{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dimmer);margin-top:10px}
+.pgnote .ul{border-bottom:2px solid var(--accent);padding-bottom:1px}
+.kctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:20px 0 4px;
+  padding:14px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.kctl label{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+.kctl label b{color:var(--pass);font-size:14px}
+.kctl input[type=range]{flex:1;min-width:130px;accent-color:var(--pass);cursor:pointer}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{font-family:'JetBrains Mono',monospace;font-size:11px;padding:6px 11px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--panel);color:var(--dim);transition:.16s}
+.pbtn:hover{color:var(--pass);border-color:var(--pass-dim);background:var(--panel-2)}
+.pghint{margin:14px 0 0;font-size:13.5px;color:var(--dim);line-height:1.6;
+  border:1px dashed var(--line-2);border-radius:10px;padding:12px 15px;background:var(--bg)}
+.pghint b{color:var(--pass);font-weight:600}
+.pghint em{color:var(--text);font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px;margin-top:18px}
+.mcard{border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:15px 16px}
+.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mname{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim)}
+.mval{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;color:var(--text)}
+.mcard .bar i{transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.mdef{font-size:12px;color:var(--dimmer);margin-top:10px;line-height:1.5}
+.insight{margin-top:16px;border-left:2px solid var(--pass-dim);background:var(--bg);border-radius:0 10px 10px 0;
+  padding:13px 16px;font-size:13.5px;color:#b9c1d0;line-height:1.6}
+.insight b{color:var(--pass);font-weight:600}
+.insight code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--warn)}
+@media(max-width:620px){
+  .ranks{grid-template-columns:repeat(5,1fr)}
+  .pgbody{padding:16px}
+}
+
 /* tabs */
 .tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
 .tab{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:9px 15px;border-radius:9px;cursor:pointer;
@@ -298,10 +347,11 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
 
 @media(max-width:760px){.navlinks{display:none}}
 @media(max-width:860px){
-  .herogrid{grid-template-columns:1fr;gap:26px}
-  .photowrap{max-width:100%;order:-1}
-  .photo{max-width:180px}
-  .facts{max-width:none}
+  .herogrid{grid-template-columns:1fr;gap:24px}
+  .photowrap{display:contents}
+  .photo{order:-1;max-width:150px;border-radius:12px}
+  .photo .tag{display:none}
+  .facts{order:5;margin-top:0}
   header{padding:42px 0 18px}
   section{padding:56px 0}
   .panel,.build,.verdict{padding:21px}
@@ -324,6 +374,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
     <div class="navlinks">
       <a href="#scorecard">scorecard</a>
       <a href="#criteria">criteria</a>
+      <a href="#playground">try it</a>
       <a href="#experience">experience</a>
       <a href="#builds">builds</a>
       <a href="#method">method</a>
@@ -348,7 +399,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
       <div class="eyebrow">evaluating candidate</div>
       <h1>I decide whether<br><span class="grad">your AI is good enough</span><br>to ship.</h1>
       <p class="lede">I'm Mohanram — an <b>AI Quality Engineer</b> with 6+ years in test engineering. I build the evaluation harnesses, agent test infrastructure and observability that turn <em>"the demo looked great"</em> into a number you can defend in a release meeting.</p>
-      <p class="sub">Right now: sole quality &amp; observability owner for an enterprise PLM product, owning the quality bar for an AWS Bedrock RAG search experience — and the architect of a production-deployed multi-agent testing marketplace built on LangGraph.</p>
+      <p class="sub">Right now: sole quality &amp; observability owner for an enterprise PLM product at Centric Software, owning the quality bar for an AWS Bedrock RAG search experience — and the architect of a production-deployed multi-agent testing marketplace built on LangGraph.</p>
       <div class="btns">
         <a class="btn primary" href="Mohanram_K_Resume.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -475,9 +526,44 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
   </div>
 </section>
 
+<section id="playground">
+  <div class="shead reveal">
+    <div class="snum">03 / live</div>
+    <h2>Try the thing I actually do</h2>
+    <p>Retrieval quality, in four numbers. Click a rank to mark that document relevant, move K, and watch which metrics notice. Runs entirely in your browser &mdash; no backend, no keys.</p>
+  </div>
+
+  <div class="pg reveal">
+    <div class="pghead">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span>retrieval_metrics.py &mdash; binary relevance, K adjustable</span>
+    </div>
+    <div class="pgbody">
+      <div class="pglabel">ranked results &mdash; click to toggle relevance</div>
+      <div class="ranks" id="ranks"></div>
+      <div class="pgnote">filled = relevant &nbsp;·&nbsp; <span class="ul">underlined</span> = inside the top K</div>
+
+      <div class="kctl">
+        <label for="kslider">K = <b id="kval">5</b></label>
+        <input type="range" id="kslider" min="1" max="10" value="5" aria-label="Cut-off K">
+        <div class="presets">
+          <button class="pbtn" data-preset="top">relevant first</button>
+          <button class="pbtn" data-preset="buried">relevant buried</button>
+          <button class="pbtn" data-preset="none">nothing relevant</button>
+        </div>
+      </div>
+
+      <p class="pghint">Push <b>K to 10</b>, then flip between <em>relevant first</em> and <em>relevant buried</em>. Precision and Recall read exactly the same in both. Only MRR and nDCG notice. That gap is the entire reason ranking metrics exist &mdash; and the reason a search change can test green and still feel worse.</p>
+
+      <div class="mgrid" id="mgrid"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="shead reveal">
-    <div class="snum">03 / experience</div>
+    <div class="snum">04 / experience</div>
     <h2>Six years, three stops</h2>
     <p>Insurance QA → SaaS automation at scale → owning quality for AI systems. Open a receipt to see what each claim measures and how to verify it.</p>
   </div>
@@ -493,7 +579,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
       <div class="mono-badge">G</div>
       <div>
         <h3>Senior AI Engineer — Quality</h3>
-        <div class="co">Galent · Chennai</div>
+        <div class="co">Galent · deputed to Centric Software · Chennai</div>
       </div>
       <div class="when">Jun 2026 — present</div>
     </div>
@@ -573,7 +659,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
 
 <section id="builds">
   <div class="shead reveal">
-    <div class="snum">04 / builds</div>
+    <div class="snum">05 / builds</div>
     <h2>Things I shipped</h2>
     <p>Two systems I architected end to end, plus the infrastructure work underneath them.</p>
   </div>
@@ -641,6 +727,36 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
     <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">AWS Bedrock</span><span class="tag">LLM-as-a-Judge</span><span class="tag">retrieval metrics</span><span class="tag">CloudWatch</span></div>
   </div>
 
+  <div class="build reveal">
+    <div class="bhead">
+      <h3>Knowledge Assistant &mdash; RAGAS evaluation suite</h3>
+      <span class="pill">open source</span>
+    </div>
+    <p style="color:var(--dim);font-size:15px">A QA evaluation suite for a knowledge-assistant RAG pipeline, pairing structural regression tests with RAGAS semantic evaluation.</p>
+    <div class="bgrid">
+      <div class="bcell">
+        <h4>two layers</h4>
+        <p>Structural regression catches contract and shape breaks. RAGAS semantic scoring catches the answers that parse perfectly and are still wrong.</p>
+      </div>
+      <div class="bcell">
+        <h4>why both</h4>
+        <p>A response can be well-formed, confident and completely ungrounded. Schema assertions alone wave it straight through.</p>
+      </div>
+      <div class="bcell">
+        <h4>read the code</h4>
+        <p>Public repository &mdash; the harness layout, the metric choices and the test structure are all open to inspection.</p>
+      </div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">RAGAS</span><span class="tag">structural regression</span><span class="tag">RAG evaluation</span></div>
+    <details class="receipt">
+      <summary><span class="arw">&#9656;</span> receipt &mdash; repository</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>repo</dt><dd><a href="https://github.com/moihanrahim/Knowledge-Assistant-with-RAGAS" target="_blank" rel="noopener" style="color:var(--pass)">github.com/moihanrahim/Knowledge-Assistant-with-RAGAS</a></dd></div>
+        <div class="rrow"><dt>verify</dt><dd>Clone it. The point of this one isn't the claim, it's that you can read exactly how the evaluation is structured.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+
   <div class="smallgrid">
     <div class="small reveal">
       <h4>Ruby 2.5.1 → 3.2.2 migration</h4>
@@ -659,7 +775,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
 
 <section id="method">
   <div class="shead reveal">
-    <div class="snum">05 / method</div>
+    <div class="snum">06 / method</div>
     <h2>How I evaluate</h2>
     <p>Six rules I actually work by. They're the reason every number on this page has a receipt.</p>
   </div>
@@ -675,7 +791,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
 
 <section id="toolkit">
   <div class="shead reveal">
-    <div class="snum">06 / toolkit</div>
+    <div class="snum">07 / toolkit</div>
     <h2>Toolkit</h2>
     <p>What I reach for, grouped by what I'm trying to do with it.</p>
   </div>
@@ -709,7 +825,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
 
 <section id="signals">
   <div class="shead reveal">
-    <div class="snum">07 / signals</div>
+    <div class="snum">08 / signals</div>
     <h2>Awards, teaching, education</h2>
     <p>The parts that don't fit in a metrics table.</p>
   </div>
@@ -854,6 +970,118 @@ footer{border-top:1px solid var(--line);padding:32px 0 46px;margin-top:24px}
         .catch(function(){ window.location.href = 'mailto:' + mail; });
     } else { window.location.href = 'mailto:' + mail; }
   });
+
+  /* retrieval metrics playground */
+  (function(){
+    var N = 10;
+    var ranksEl = document.getElementById('ranks');
+    if(!ranksEl) return;
+    var mgridEl  = document.getElementById('mgrid');
+    var insightEl= document.getElementById('insight');
+    var kslider  = document.getElementById('kslider');
+    var kvalEl   = document.getElementById('kval');
+
+    var PRESETS = {
+      top:    [1,1,0,1,0,0,0,0,0,0],
+      buried: [0,0,0,0,0,0,1,0,1,1],
+      none:   [0,0,0,0,0,0,0,0,0,0]
+    };
+    var rel = PRESETS.top.slice();
+    var K = 5;
+
+    function log2(x){ return Math.log(x) / Math.LN2; }
+    function dcg(arr){
+      var s = 0;
+      for(var i=0;i<arr.length;i++){ if(arr[i]) s += 1 / log2(i+2); }
+      return s;
+    }
+    function fmt(x){ return (Math.round(x*100)/100).toFixed(2); }
+
+    function calc(){
+      var topk = rel.slice(0, K);
+      var hits = 0, total = 0, first = 0;
+      for(var i=0;i<K;i++){ if(rel[i]) hits++; }
+      for(var j=0;j<N;j++){ if(rel[j]){ total++; if(!first) first = j+1; } }
+      var idealArr = [];
+      for(var m=0;m<K;m++){ idealArr.push(m < total ? 1 : 0); }
+      var idcg = dcg(idealArr);
+      return {
+        precision: K ? hits/K : 0,
+        recall:    total ? hits/total : 0,
+        mrr:       first ? 1/first : 0,
+        ndcg:      idcg ? dcg(topk)/idcg : 0,
+        hits: hits, total: total, first: first
+      };
+    }
+
+    function drawRanks(){
+      var html = '';
+      for(var i=0;i<N;i++){
+        html += '<button class="rk' + (i < K ? ' ink' : '') + '" type="button" data-i="' + i + '"' +
+                ' aria-pressed="' + (rel[i] ? 'true' : 'false') + '"' +
+                ' aria-label="Rank ' + (i+1) + ', ' + (rel[i] ? 'relevant' : 'not relevant') + '">' +
+                '<span class="dotm"></span>' + (i+1) + '</button>';
+      }
+      ranksEl.innerHTML = html;
+    }
+
+    function drawMetrics(){
+      var r = calc();
+      var defs = [
+        ['Precision@K', r.precision, 'of the top K results, the share that were relevant'],
+        ['Recall@K',    r.recall,    'of all relevant documents, the share that reached the top K'],
+        ['MRR',         r.mrr,       'one over the rank of the first relevant result'],
+        ['nDCG@K',      r.ndcg,      'relevance discounted by position, against a perfect ranking']
+      ];
+      var html = '';
+      for(var i=0;i<defs.length;i++){
+        var d = defs[i];
+        html += '<div class="mcard"><div class="mtop"><span class="mname">' + d[0] + '</span>' +
+                '<span class="mval">' + fmt(d[1]) + '</span></div>' +
+                '<div class="bar"><i style="width:' + (d[1]*100).toFixed(1) + '%"></i></div>' +
+                '<div class="mdef">' + d[2] + '</div></div>';
+      }
+      mgridEl.innerHTML = html;
+
+      var t;
+      if(r.total === 0){
+        t = 'Nothing relevant was retrieved, so every metric is <b>0.00</b>. This is the case a polished demo never shows you &mdash; and the reason I build evaluation sets out of the queries that fail, not the ones that look good on stage.';
+      } else {
+        t = 'The first relevant document sits at rank <b>' + r.first + '</b>, so <code>MRR = 1/' + r.first +
+            ' = ' + fmt(r.mrr) + '</code>. Precision@' + K + ' counts <b>' + r.hits + ' of ' + K +
+            '</b>; nDCG also cares <em>where</em> those hits landed.';
+        if(r.first > 3){
+          t += ' Buried like this, a user gives up before the good answer appears &mdash; which is exactly the failure precision alone will not show you.';
+        }
+      }
+      insightEl.innerHTML = t;
+    }
+
+    function render(){ drawRanks(); drawMetrics(); }
+
+    ranksEl.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('.rk') : null;
+      if(!b) return;
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      rel[i] = !rel[i];
+      render();
+    });
+
+    kslider.addEventListener('input', function(){
+      K = parseInt(kslider.value, 10);
+      kvalEl.textContent = K;
+      render();
+    });
+
+    document.querySelectorAll('.pbtn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        rel = PRESETS[btn.getAttribute('data-preset')].slice();
+        render();
+      });
+    });
+
+    render();
+  })();
 
   /* nav active state */
   var secs = document.querySelectorAll('section[id]');

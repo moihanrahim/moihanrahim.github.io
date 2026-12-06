@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOHANRAM-01 — AI Quality Engineer</title>
+<meta name="description" content="Mohanram K — AI Quality Engineer. I build the evaluation harnesses, agent test infrastructure and observability that decide whether an AI system is cleared to ship.">
+<meta name="theme-color" content="#05070d">
+<meta property="og:title" content="MOHANRAM-01 — AI Quality Engineer">
+<meta property="og:description" content="RAG evaluation, agentic AI testing, observability. All stations report GO.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moihanrahim.github.io/">
+<meta property="og:image" content="https://moihanrahim.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MOHANRAM-01 — AI Quality Engineer">
+<meta name="twitter:description" content="RAG evaluation, agentic AI testing, observability. All stations report GO.">
+<meta name="twitter:image" content="https://moihanrahim.github.io/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%234fd98a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f0b042'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --panel:#0b1018; --panel-2:#111826;
+  --line:#1b2433; --line-2:#26324a;
+  --text:#e9eef7; --dim:#8d97ad; --dimmer:#5d6880;
+  --go:#4fd98a; --go-dim:#1d6b45;
+  --amber:#f0b042; --amber-dim:#5c4718;
+  --red:#ff6b5a; --cyan:#6fd3ff;
+  --r:13px; --maxw:1100px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
+.veil{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 80% -8%, rgba(79,217,138,.09), transparent 62%),
+    radial-gradient(760px 480px at 6% 2%, rgba(111,211,255,.06), transparent 60%),
+    linear-gradient(transparent 0 calc(100% - 1px), rgba(255,255,255,.015) 100%) 0 0/100% 48px,
+    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(255,255,255,.015) 100%) 0 0/48px 100%}
+.mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.12;letter-spacing:-.02em;font-weight:600}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ========== INTRO ========== */
+#intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;
+  justify-content:center;transition:opacity .7s ease,visibility .7s}
+#intro.gone{opacity:0;visibility:hidden}
+.ibox{width:min(520px,88vw);font-family:'JetBrains Mono',monospace;font-size:13px}
+.ititle{color:var(--go);letter-spacing:.22em;font-size:11.5px;margin-bottom:6px}
+.isub{color:var(--dimmer);font-size:11.5px;margin-bottom:26px}
+.iline{display:flex;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;
+  padding:3px 0;color:var(--dim)}
+.iline.in{opacity:1;transform:none}
+.iline .t{color:var(--dimmer);min-width:62px}
+.iline .s{margin-left:auto;color:var(--go);font-weight:700}
+.iline .dots{flex:1;color:#1a2230;overflow:hidden;white-space:nowrap}
+.ifinal{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--go);
+  font-weight:700;letter-spacing:.1em;opacity:0;transition:opacity .4s}
+.ifinal.in{opacity:1}
+#skip{position:fixed;top:20px;right:22px;z-index:201;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:var(--dimmer);background:transparent;border:1px solid var(--line-2);border-radius:7px;
+  padding:7px 13px;cursor:pointer;transition:.18s}
+#skip:hover{color:var(--text);border-color:var(--dimmer)}
+#skip.gone{opacity:0;visibility:hidden;transition:.4s}
+
+/* ========== NAV ========== */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:90;
+  background:linear-gradient(90deg,var(--go),var(--cyan));box-shadow:0 0 12px rgba(79,217,138,.5)}
+nav{position:sticky;top:0;z-index:80;background:rgba(5,7,13,.8);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{max-width:var(--maxw);margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
+.brand{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.04em}
+.brand .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--go);
+  margin-right:8px;vertical-align:1px;box-shadow:0 0 9px var(--go);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
+.navlinks{display:flex;gap:2px;align-items:center;margin-left:8px}
+.navlinks a{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);text-decoration:none;
+  padding:6px 9px;border-radius:6px;white-space:nowrap;transition:.18s}
+.navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--panel-2)}
+.navright{margin-left:auto;display:flex;gap:7px;align-items:center}
+.pin{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);border:1px solid var(--line);
+  background:var(--panel);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.18s;white-space:nowrap}
+.pin:hover{border-color:var(--line-2);color:var(--text)}
+.pin b{color:var(--amber)}
+.pin.done b{color:var(--go)}
+.navcta{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-decoration:none;padding:7px 13px;
+  border-radius:7px;border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.07);
+  white-space:nowrap;transition:.18s;font-weight:500}
+.navcta:hover{background:rgba(79,217,138,.16);border-color:var(--go)}
+
+/* ========== HERO ========== */
+header{padding:60px 0 24px}
+.statusbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-family:'JetBrains Mono',monospace;
+  font-size:11px;color:var(--dimmer);margin-bottom:26px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel)}
+.chip b{color:var(--dim);font-weight:500}
+.herogrid{display:grid;grid-template-columns:1fr 290px;gap:44px;align-items:start}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--go);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:9px}
+.eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--go-dim),transparent)}
+h1{font-size:clamp(34px,5.4vw,57px);letter-spacing:-.035em;margin-bottom:20px;font-weight:700}
+h1 .grad{background:linear-gradient(104deg,#e9eef7 24%,var(--go) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.lede{font-size:clamp(16.5px,2vw,19px);color:#c2cadb;max-width:620px;margin-bottom:14px;line-height:1.6}
+.lede b{color:var(--text);font-weight:600}
+.sub{font-size:15px;color:var(--dim);max-width:600px;margin-bottom:26px}
+.btns{display:flex;flex-wrap:wrap;gap:9px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
+  padding:11px 16px;border-radius:9px;text-decoration:none;border:1px solid var(--line-2);
+  background:var(--panel);color:var(--text);transition:.18s;cursor:pointer}
+.btn:hover{background:var(--panel-2);border-color:var(--dimmer);transform:translateY(-1px)}
+.btn.primary{background:var(--go);color:#04210f;border-color:var(--go);font-weight:700}
+.btn.primary:hover{background:#6ae7a0;box-shadow:0 7px 26px rgba(79,217,138,.26)}
+.btn svg{width:15px;height:15px;flex:none}
+.launchline{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.launchline kbd{background:var(--panel-2);border:1px solid var(--line-2);border-radius:5px;
+  padding:2px 7px;color:var(--dim);font-family:inherit;font-size:11px}
+
+/* patch + crew */
+.crew{position:relative}
+.patch{width:100%;max-width:200px;margin:0 auto 16px;display:block;cursor:pointer;transition:.3s}
+.patch:hover{transform:rotate(-4deg) scale(1.04)}
+.patch.spin{animation:spin 1.1s cubic-bezier(.3,.8,.3,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);
+  background:var(--panel);aspect-ratio:1/1}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) contrast(1.05) brightness(.92)}
+.photo::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(170deg,rgba(79,217,138,.1),transparent 42%,rgba(5,7,13,.74));pointer-events:none}
+.photo .tag{position:absolute;left:10px;bottom:10px;z-index:2;font-family:'JetBrains Mono',monospace;
+  font-size:10px;color:var(--go);background:rgba(5,7,13,.84);border:1px solid var(--go-dim);
+  padding:4px 9px;border-radius:6px}
+.facts{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 15px}
+.frow{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:11px}
+.frow:last-child{border-bottom:0;padding-bottom:0}
+.frow:first-child{padding-top:0}
+.frow dt{color:var(--dimmer);min-width:50px;flex:none}
+.frow dd{color:var(--text);line-height:1.5}
+.frow dd .g{color:var(--go)}
+
+/* rocket */
+#rocket{position:fixed;left:50%;bottom:-120px;z-index:150;pointer-events:none;opacity:0;
+  transform:translateX(-50%)}
+#rocket.go{animation:fly 2.2s cubic-bezier(.45,.05,.55,.95) forwards}
+@keyframes fly{
+  0%{opacity:1;bottom:-120px}
+  12%{opacity:1;bottom:-40px}
+  100%{opacity:0;bottom:115vh}
+}
+#rocket .flame{transform-origin:center top;animation:flick .09s steps(2) infinite}
+@keyframes flick{0%{transform:scaleY(1)}100%{transform:scaleY(.72)}}
+
+/* ========== SECTIONS ========== */
+section{padding:70px 0;position:relative;scroll-margin-top:62px}
+.shead{margin-bottom:30px}
+.snum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--go);letter-spacing:.14em;
+  text-transform:uppercase;margin-bottom:11px;display:flex;align-items:center;gap:9px}
+.snum::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.shead h2{font-size:clamp(26px,3.7vw,36px);margin-bottom:11px}
+.shead p{color:var(--dim);max-width:660px;font-size:15px}
+
+/* GO / NO-GO poll */
+.poll{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.pollhead{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.pollhead .fd{margin-left:auto;color:var(--go);font-weight:700}
+.station{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;
+  padding:16px 18px;border-bottom:1px solid var(--line);transition:.2s}
+.station:last-child{border-bottom:0}
+.station:hover{background:var(--panel-2)}
+.stname{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text);letter-spacing:.04em}
+.stname span{display:block;color:var(--dimmer);font-size:10.5px;margin-top:3px;letter-spacing:0}
+.stdesc{font-size:14px;color:var(--dim);line-height:1.55}
+.stdesc .tagrow{margin-top:8px}
+.gobadge{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;
+  border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.09);border-radius:7px;
+  padding:7px 14px;cursor:pointer;transition:.2s;white-space:nowrap}
+.gobadge:hover{background:rgba(79,217,138,.18)}
+.gobadge.nogo{border-color:#5c2820;color:var(--red);background:rgba(255,107,90,.1)}
+.tagrow{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);border:1px solid var(--line);
+  background:var(--bg);border-radius:5px;padding:3px 7px}
+
+/* telemetry */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
+@media(min-width:900px){.metrics{grid-template-columns:repeat(3,1fr)}}
+.metric{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;transition:.22s}
+.metric:hover{border-color:var(--line-2);background:var(--panel-2);transform:translateY(-2px)}
+.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.mstat{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--go);
+  border:1px solid var(--go-dim);border-radius:4px;padding:2px 6px}
+.metric .v{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-.03em;
+  line-height:1;margin-bottom:7px}
+.metric .v em{font-style:normal;color:var(--go);font-size:23px}
+.metric .l{font-size:13.5px;color:var(--dim);margin-bottom:12px;line-height:1.45}
+.bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:3px;
+  background:linear-gradient(90deg,var(--go-dim),var(--go));transition:width 1.1s cubic-bezier(.22,.9,.3,1)}
+.metric .src{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dimmer);margin-top:9px}
+
+/* flight log tabs */
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tab{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 14px;border-radius:9px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--dim);transition:.18s;display:flex;align-items:center;gap:8px}
+.tab:hover{color:var(--text);border-color:var(--line-2)}
+.tab[aria-selected="true"]{background:var(--panel-2);color:var(--text);border-color:var(--go-dim)}
+.tab .yr{color:var(--dimmer);font-size:10.5px}
+.tab[aria-selected="true"] .yr{color:var(--go)}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:24px;display:none}
+.panel.on{display:block;animation:fade .34s ease}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.jobhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
+.mono-badge{width:42px;height:42px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line-2);
+  display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
+  color:var(--go);flex:none}
+.jobhead h3{font-size:19px;margin-bottom:3px}
+.jobhead .co{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
+.jobhead .when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.panel ul{list-style:none;margin:16px 0 0}
+.panel li{position:relative;padding-left:21px;margin-bottom:10px;font-size:14.8px;color:#bfc7d6;line-height:1.6}
+.panel li::before{content:'';position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;
+  background:var(--go-dim);box-shadow:0 0 0 3px rgba(79,217,138,.08)}
+.panel li b{color:var(--text);font-weight:600}
+
+/* black box */
+details.bb{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+details.bb summary{cursor:pointer;list-style:none;padding:11px 15px;font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:9px;transition:.18s;user-select:none}
+details.bb summary::-webkit-details-marker{display:none}
+details.bb summary:hover{color:var(--amber);background:var(--panel)}
+details.bb summary .arw{transition:.22s;color:var(--dimmer)}
+details.bb[open] summary .arw{transform:rotate(90deg);color:var(--amber)}
+details.bb .rin{padding:4px 15px 15px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.rrow{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.rrow:last-child{border-bottom:0;padding-bottom:0}
+.rrow dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dimmer);text-transform:uppercase;
+  letter-spacing:.07em;padding-top:2px}
+.rrow dd{color:#b4bccb;font-size:13.8px;line-height:1.55}
+
+/* payload */
+.build{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:24px;margin-bottom:14px;transition:.22s}
+.build:hover{border-color:var(--line-2)}
+.bhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.bhead h3{font-size:20px}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.08);white-space:nowrap;letter-spacing:.05em}
+.pill.amber{border-color:var(--amber-dim);color:var(--amber);background:rgba(240,176,66,.08)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:18px 0 4px}
+.bcell h4{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--go);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:8px;font-weight:500}
+.bcell p{font-size:13.8px;color:var(--dim);line-height:1.6}
+.smallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
+.small{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;transition:.22s}
+.small:hover{border-color:var(--line-2);background:var(--panel-2)}
+.small h4{font-size:15px;margin-bottom:8px}
+.small p{font-size:13.3px;color:var(--dim)}
+
+/* instruments / playground */
+.pg{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+.pghead{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
+.lights{display:flex;gap:5px}
+.lights i{width:8px;height:8px;border-radius:50%;background:var(--line-2);display:block}
+.lights i:first-child{background:#4a3038}
+.pgbody{padding:21px}
+.pglabel{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--go);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px}
+.ranks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.rk{appearance:none;border:1px solid var(--line-2);background:var(--bg);border-radius:9px;cursor:pointer;
+  padding:11px 2px 9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer);
+  transition:.16s;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rk:hover{border-color:var(--dimmer);transform:translateY(-2px)}
+.rk .dotm{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-2);transition:.16s}
+.rk[aria-pressed="true"]{border-color:var(--go-dim);background:rgba(79,217,138,.09);color:var(--go)}
+.rk[aria-pressed="true"] .dotm{background:var(--go);border-color:var(--go);box-shadow:0 0 9px rgba(79,217,138,.6)}
+.rk.ink{box-shadow:inset 0 -2px 0 var(--cyan)}
+.rk:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.pgnote{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dimmer);margin-top:10px}
+.pgnote .ul{border-bottom:2px solid var(--cyan);padding-bottom:1px}
+.kctl{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin:18px 0 0;
+  padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.kctl label{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);white-space:nowrap}
+.kctl label b{color:var(--go);font-size:14px}
+.kctl input[type=range]{flex:1;min-width:130px;accent-color:var(--go);cursor:pointer}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.pbtn{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:6px 11px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line-2);background:var(--panel);color:var(--dim);transition:.16s}
+.pbtn:hover{color:var(--go);border-color:var(--go-dim);background:var(--panel-2)}
+.pghint{margin:13px 0 0;font-size:13.3px;color:var(--dim);line-height:1.6;
+  border:1px dashed var(--line-2);border-radius:10px;padding:12px 15px;background:var(--bg)}
+.pghint b{color:var(--go);font-weight:600}
+.pghint em{color:var(--text);font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px;margin-top:16px}
+.mcard{border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:14px 15px}
+.mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.mname{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
+.mval{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.02em}
+.mcard .bar i{transition:width .45s cubic-bezier(.2,.9,.3,1)}
+.mdef{font-size:11.8px;color:var(--dimmer);margin-top:9px;line-height:1.5}
+.insight{margin-top:15px;border-left:2px solid var(--go-dim);background:var(--bg);border-radius:0 10px 10px 0;
+  padding:12px 15px;font-size:13.3px;color:#b4bccb;line-height:1.6}
+.insight b{color:var(--go);font-weight:600}
+.insight code{font-family:'JetBrains Mono',monospace;font-size:12.3px;color:var(--amber)}
+
+/* flight rules */
+.prins{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px}
+.prin{border:1px solid var(--line);border-left:2px solid var(--amber-dim);border-radius:10px;
+  background:var(--panel);padding:18px 20px;transition:.22s}
+.prin:hover{border-left-color:var(--amber);background:var(--panel-2)}
+.prin .rn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.1em;
+  margin-bottom:8px}
+.prin h4{font-size:15.5px;margin-bottom:8px}
+.prin p{font-size:13.5px;color:var(--dim);line-height:1.6}
+
+/* systems + commendations */
+.kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px}
+.kit{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:19px}
+.kit h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--go);letter-spacing:.1em;
+  text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:11px}
+.award{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;
+  background:var(--panel);padding:16px 17px;transition:.22s}
+.award:hover{border-color:var(--line-2);background:var(--panel-2)}
+.award .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--amber);
+  line-height:1.1;flex:none;min-width:32px}
+.award p{font-size:13.6px;color:var(--dim);line-height:1.5}
+.award p b{color:var(--text);font-weight:600;display:block;margin-bottom:2px;font-size:14px}
+
+/* clearance */
+.verdict{border:1px solid var(--go-dim);border-radius:18px;padding:42px 32px;text-align:center;
+  background:radial-gradient(520px 230px at 50% 0%, rgba(79,217,138,.12), transparent 70%),var(--panel)}
+.verdict .stamp{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--go);margin-bottom:15px}
+.verdict h2{font-size:clamp(25px,4.2vw,38px);margin-bottom:14px}
+.verdict p{color:var(--dim);max-width:520px;margin:0 auto 24px;font-size:15px}
+.verdict .btns{justify-content:center}
+.avail{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:var(--go);border:1px solid var(--go-dim);border-radius:999px;padding:6px 14px;
+  background:rgba(79,217,138,.07);margin-bottom:20px}
+.avail .d{width:7px;height:7px;border-radius:50%;background:var(--go);box-shadow:0 0 9px var(--go);
+  animation:pulse 2.4s ease-in-out infinite}
+
+footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
+.fin{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer)}
+.fin a{color:var(--dim);text-decoration:none;transition:.18s}
+.fin a:hover{color:var(--go)}
+.flinks{display:flex;gap:15px;flex-wrap:wrap}
+
+/* ========== COMMAND PALETTE ========== */
+#pal{position:fixed;inset:0;z-index:190;background:rgba(5,7,13,.72);backdrop-filter:blur(5px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+#pal.on{display:flex}
+.palbox{width:min(560px,92vw);border:1px solid var(--line-2);border-radius:14px;background:var(--panel);
+  overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+#palin{width:100%;border:0;outline:0;background:var(--panel-2);color:var(--text);padding:16px 18px;
+  font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--line)}
+#palin::placeholder{color:var(--dimmer)}
+#pallist{max-height:46vh;overflow-y:auto;padding:6px}
+.pitem{display:flex;gap:12px;align-items:center;padding:10px 13px;border-radius:9px;cursor:pointer;
+  font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--dim)}
+.pitem .ic{color:var(--dimmer);font-size:11px;min-width:52px}
+.pitem .hint{margin-left:auto;font-size:10.5px;color:var(--dimmer)}
+.pitem.sel,.pitem:hover{background:var(--panel-2);color:var(--text)}
+.pitem.sel .ic{color:var(--go)}
+.palfoot{padding:9px 15px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;
+  font-size:10.5px;color:var(--dimmer);display:flex;gap:16px}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;pointer-events:none;
+  background:var(--go);color:#04210f;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+  padding:11px 20px;border-radius:9px;z-index:195;transition:.26s;box-shadow:0 10px 32px rgba(79,217,138,.3);
+  max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.amber{background:var(--amber);color:#2a1d04;box-shadow:0 10px 32px rgba(240,176,66,.3)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .navlinks{display:none}
+  .station{grid-template-columns:1fr;gap:10px}
+  .station .gobadge{justify-self:start}
+}
+@media(max-width:760px){
+  #sndpin,#palpin{display:none}
+  .navin{gap:10px}
+}
+@media(max-width:860px){
+  .herogrid{grid-template-columns:1fr;gap:22px}
+  .crew{display:contents}
+  .crewtop{order:-1;display:flex;gap:13px;align-items:center}
+  .patch{max-width:92px;margin:0;flex:none}
+  .photo{width:104px;flex:none;border-radius:11px}
+  .photo .tag{display:none}
+  .facts{order:5;margin-top:0}
+  .launchline{font-size:11px;line-height:1.9}
+  header{padding:38px 0 16px}
+  section{padding:52px 0}
+  .panel,.build,.verdict{padding:20px}
+  .verdict{padding:32px 20px}
+  .jobhead .when{margin-left:0}
+  .rrow{grid-template-columns:1fr;gap:3px}
+}
+@media(max-width:620px){
+  .ranks{grid-template-columns:repeat(5,1fr)}
+  .pgbody{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="veil"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="ibox">
+    <div class="ititle">MISSION MOHANRAM-01</div>
+    <div class="isub">pre-launch sequence · all stations report</div>
+    <div id="ilines"></div>
+    <div class="ifinal" id="ifinal">▸ FLIGHT DIRECTOR: CLEARED TO SHIP</div>
+  </div>
+</div>
+<button id="skip">skip intro →</button>
+
+<div id="rocket">
+  <svg width="34" height="74" viewBox="0 0 34 74" fill="none">
+    <path d="M17 2c6 8 9 17 9 26v18H8V28c0-9 3-18 9-26z" fill="#e9eef7"/>
+    <path d="M17 2c3 8 4.5 17 4.5 26v18H17V2z" fill="#aeb8c9"/>
+    <circle cx="17" cy="24" r="4.4" fill="#6fd3ff"/>
+    <path d="M8 38 2 52h6V38zM26 38l6 14h-6V38z" fill="#ff6b5a"/>
+    <g class="flame"><path d="M11 46h12l-6 20-6-20z" fill="#f0b042"/><path d="M14 46h6l-3 13-3-13z" fill="#fff3d6"/></g>
+  </svg>
+</div>
+
+<div id="prog"></div>
+
+<nav>
+  <div class="navin">
+    <div class="brand"><span class="dot"></span>MOHANRAM-01</div>
+    <div class="navlinks">
+      <a href="#poll">stations</a>
+      <a href="#telemetry">telemetry</a>
+      <a href="#log">flight log</a>
+      <a href="#payload">payload</a>
+      <a href="#instruments">instruments</a>
+      <a href="#rules">flight rules</a>
+    </div>
+    <div class="navright">
+      <button class="pin" id="eggpin" title="Hidden things to find">◆ <b id="eggn">0</b>/7</button>
+      <button class="pin" id="sndpin" title="Mission audio">SND <b id="sndstate">OFF</b></button>
+      <button class="pin" id="palpin" title="Command palette">⌘K</button>
+      <a class="navcta" href="#clear">hire →</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<header>
+  <div class="statusbar">
+    <span class="chip"><b>flight</b> MOHANRAM-01</span>
+    <span class="chip"><b>status</b> <span style="color:var(--go)">NOMINAL</span></span>
+    <span class="chip"><b>MET</b> <span id="met">T+06:02:00</span></span>
+    <span class="chip"><b>ground</b> <span id="clock">—</span> IST</span>
+  </div>
+
+  <div class="herogrid">
+    <div>
+      <div class="eyebrow">flight deck · crew of one</div>
+      <h1>I decide whether<br><span class="grad">your AI is cleared</span><br>to ship.</h1>
+      <p class="lede">I'm Mohanram — an <b>AI Quality Engineer</b> with 6+ years in test engineering. I build the evaluation harnesses, agent test infrastructure and telemetry that turn <em>"the demo looked great"</em> into a number you can defend in a go/no-go call.</p>
+      <p class="sub">Currently sole quality &amp; observability owner for an enterprise PLM product at Centric Software, holding the quality bar for an AWS Bedrock RAG search experience — and flight director for a production-deployed multi-agent testing marketplace on LangGraph.</p>
+      <div class="btns">
+        <a class="btn primary" href="Mohanram_K_Resume.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Flight record
+        </a>
+        <button class="btn" id="copymail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          moihan3012@gmail.com
+        </button>
+        <a class="btn" href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.5 4.78 5.76V21h-4v-5.5c0-1.31-.03-3-1.9-3-1.9 0-2.2 1.43-2.2 2.9V21H9z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://github.com/moihanrahim" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.35 1.08 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <p class="launchline">hold <kbd>SPACE</kbd> to launch · press <kbd>/</kbd> for commands · <span style="color:var(--amber)">7 things hidden on this page</span></p>
+    </div>
+
+    <div class="crew">
+      <div class="crewtop">
+      <svg class="patch" id="patch" viewBox="0 0 200 200" role="img" aria-label="Mission patch MOHANRAM-01">
+        <defs>
+          <linearGradient id="pg1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#111826"/><stop offset="1" stop-color="#05070d"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="94" fill="url(#pg1)" stroke="#4fd98a" stroke-width="2.5"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#26324a" stroke-width="1"/>
+        <ellipse cx="100" cy="104" rx="66" ry="26" fill="none" stroke="#6fd3ff" stroke-width="1.6" opacity=".75" transform="rotate(-22 100 104)"/>
+        <ellipse cx="100" cy="104" rx="66" ry="26" fill="none" stroke="#4fd98a" stroke-width="1.2" opacity=".45" transform="rotate(26 100 104)"/>
+        <circle cx="100" cy="100" r="19" fill="#0b1018" stroke="#4fd98a" stroke-width="1.6"/>
+        <circle cx="100" cy="100" r="6" fill="#f0b042"/>
+        <g fill="#e9eef7">
+          <circle cx="44" cy="54" r="1.7"/><circle cx="157" cy="63" r="1.4"/><circle cx="62" cy="150" r="1.5"/>
+          <circle cx="146" cy="141" r="1.8"/><circle cx="100" cy="34" r="1.3"/>
+        </g>
+        <path id="arcT" d="M100 100 m-70 0 a70 70 0 0 1 140 0" fill="none"/>
+        <text font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#4fd98a" letter-spacing="3.2">
+          <textPath href="#arcT" startOffset="50%" text-anchor="middle">MOHANRAM-01</textPath>
+        </text>
+        <text x="100" y="166" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8d97ad"
+              text-anchor="middle" letter-spacing="2.4">AI QUALITY · 2026</text>
+      </svg>
+
+      <div class="photo">
+        <img src="me.jpg" alt="Portrait of Mohanram K">
+        <span class="tag">crew · chennai, IN</span>
+      </div>
+      </div>
+      <dl class="facts">
+        <div class="frow"><dt>exp</dt><dd>6+ yrs engineering quality</dd></div>
+        <div class="frow"><dt>now</dt><dd>AI quality — <span class="g">RAG + agents</span></dd></div>
+        <div class="frow"><dt>base</dt><dd>Chennai, IN · open to remote</dd></div>
+        <div class="frow"><dt>lang</dt><dd>Python · Ruby · Java · SQL</dd></div>
+        <div class="frow"><dt>stack</dt><dd>Bedrock · LangGraph · Playwright</dd></div>
+      </dl>
+    </div>
+  </div>
+</header>
+
+<section id="poll">
+  <div class="shead reveal">
+    <div class="snum">station 01 · go / no-go</div>
+    <h2>All stations, report in</h2>
+    <p>Four systems have to be GO before anything ships. These are the ones I'm responsible for — and the first two are where most teams are still flying blind.</p>
+  </div>
+  <div class="poll reveal">
+    <div class="pollhead">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span>poll.go_nogo — pre-ship readiness</span>
+      <span class="fd">FLIGHT DIRECTOR: GO</span>
+    </div>
+
+    <div class="station">
+      <div class="stname">RETRIEVAL<span>rag &amp; search quality</span></div>
+      <div class="stdesc">A custom Python evaluation harness using LLM-as-a-Judge, scoring retrieval and generation against configurable, structured criteria instead of gut feel.
+        <div class="tagrow"><span class="tag">Precision@K</span><span class="tag">Recall@K</span><span class="tag">MRR</span><span class="tag">nDCG</span><span class="tag">faithfulness</span><span class="tag">groundedness</span></div>
+      </div>
+      <button class="gobadge" data-go>GO</button>
+    </div>
+
+    <div class="station">
+      <div class="stname">AGENTS<span>agentic ai systems</span></div>
+      <div class="stdesc">Architected and shipped a production-deployed Agentic AI Testing Marketplace on LangGraph — multi-agent orchestration coordinating AI agents across real testing workflows.
+        <div class="tagrow"><span class="tag">LangGraph</span><span class="tag">multi-agent</span><span class="tag">AWS Bedrock</span><span class="tag">MCP</span><span class="tag">agent eval</span></div>
+      </div>
+      <button class="gobadge" data-go>GO</button>
+    </div>
+
+    <div class="station">
+      <div class="stname">AUTOMATION<span>test infrastructure</span></div>
+      <div class="stdesc">Modular UI, API and integration frameworks across Ruby, Java and Python — built to be trusted, not merely to exist. Automation nobody believes is just slower manual testing.
+        <div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium</span><span class="tag">Page Object Model</span><span class="tag">API testing</span><span class="tag">Docker</span></div>
+      </div>
+      <button class="gobadge" data-go>GO</button>
+    </div>
+
+    <div class="station">
+      <div class="stname">TELEMETRY<span>observability &amp; ci</span></div>
+      <div class="stdesc">Quality doesn't stop at the merge. Production behaviour stays visible through CloudWatch and AWS-native tooling, and CI feedback loops stay short enough to act on.
+        <div class="tagrow"><span class="tag">CloudWatch</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Kubernetes</span><span class="tag">EKS</span></div>
+      </div>
+      <button class="gobadge" data-go>GO</button>
+    </div>
+  </div>
+</section>
+
+<section id="telemetry">
+  <div class="shead reveal">
+    <div class="snum">station 02 · telemetry</div>
+    <h2>Numbers, with definitions attached</h2>
+    <p>A metric without a definition is a vibe. Every readout below says what it measures and where it came from — the same rule I apply to the AI systems I evaluate.</p>
+  </div>
+  <div class="metrics">
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">32K<em>+</em></div><div class="l">Automated regression tests built and maintained</div><div class="bar"><i data-w="100"></i></div><div class="src">src: freshworks · 2022–2026</div></div>
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">95<em>%+</em></div><div class="l">Regression coverage sustained across SaaS modules</div><div class="bar"><i data-w="95"></i></div><div class="src">src: freshworks · sustained</div></div>
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">75<em>%</em></div><div class="l">Manual testing effort removed by automation</div><div class="bar"><i data-w="75"></i></div><div class="src">src: freshworks · measured</div></div>
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">40<em>%</em></div><div class="l">Faster test development via AI-assisted workflows</div><div class="bar"><i data-w="40"></i></div><div class="src">src: cursor ai + MCP context</div></div>
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">60<em>min</em></div><div class="l">Cut from every CI run through pipeline optimisation</div><div class="bar"><i data-w="62"></i></div><div class="src">src: jenkins + github actions</div></div>
+    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">4<em>×</em></div><div class="l">Consecutive quarters as Best Individual Contributor</div><div class="bar"><i data-w="88"></i></div><div class="src">src: freshworks awards</div></div>
+  </div>
+</section>
+
+<section id="log">
+  <div class="shead reveal">
+    <div class="snum">station 03 · flight log</div>
+    <h2>Six years, three missions</h2>
+    <p>Insurance QA → SaaS automation at scale → owning quality for AI systems. Open a black box to see what each claim measures and how to verify it.</p>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-p="p1">Galent <span class="yr">2026→now</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p2">Freshworks <span class="yr">2022→26</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p3">Cognizant <span class="yr">2020→22</span></button>
+  </div>
+
+  <div class="panel on" id="p1" role="tabpanel">
+    <div class="jobhead">
+      <div class="mono-badge">G</div>
+      <div><h3>Senior AI Engineer — Quality</h3>
+        <div class="co">Galent · deputed to Centric Software · Chennai</div></div>
+      <div class="when">Jun 2026 — present</div>
+    </div>
+    <ul>
+      <li><b>Sole quality engineering owner</b> for a Product Lifecycle Management (PLM) product — quality strategy, validation and product reliability all land on my desk.</li>
+      <li>Own quality for an AI-powered <b>enterprise search built on an AWS Bedrock RAG pipeline</b>, evaluating retrieval quality, search relevance and generated responses.</li>
+      <li>Designed and implemented a <b>custom Python evaluation harness</b> using LLM-as-a-Judge, with configurable scoring parameters and structured evaluation criteria.</li>
+      <li>Evaluate across context &amp; answer relevance, faithfulness/groundedness, correctness, and ranking measures — <b>Precision@K, Recall@K, MRR, nDCG</b>.</li>
+      <li>Maintain product observability with <b>Amazon CloudWatch</b> and AWS-native tooling for visibility into system behaviour and quality signals.</li>
+      <li>Architected and shipped a <b>production-deployed Agentic AI Testing Marketplace</b> on LangGraph with multi-agent orchestration.</li>
+      <li><b>Invited speaker</b> at a SWARM AI community event to present the marketplace and share engineering insights on agentic AI testing.</li>
+    </ul>
+    <details class="bb"><summary><span class="arw">▸</span> black box — "sole quality owner" &amp; RAG evaluation</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>claim</dt><dd>Sole Quality &amp; Observability Engineer for the PLM product.</dd></div>
+        <div class="rrow"><dt>means</dt><dd>There is no QA team behind me. Test strategy, the evaluation harness, the CI gates, the CloudWatch dashboards and the release call are all mine to design and defend.</dd></div>
+        <div class="rrow"><dt>metrics</dt><dd>Retrieval scored with Precision@K, Recall@K, MRR, nDCG. Generation scored for faithfulness/groundedness, context and answer relevance, correctness.</dd></div>
+        <div class="rrow"><dt>verify</dt><dd>Ask me why I chose structured scoring criteria over free-form judging, and how I keep a non-deterministic judge reproducible. I'll walk you through the harness.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+
+  <div class="panel" id="p2" role="tabpanel">
+    <div class="jobhead">
+      <div class="mono-badge">F</div>
+      <div><h3>Senior Software Engineer in Test</h3><div class="co">Freshworks · Chennai</div></div>
+      <div class="when">2022 — Jun 2026</div>
+    </div>
+    <ul>
+      <li>Architected a <b>modular automation framework</b> for UI, API and integration testing — Ruby, Java, Selenium WebDriver and Playwright — across SaaS product modules.</li>
+      <li>Built and maintained <b>32K+ automated regression test cases</b> while sustaining <b>95%+ regression coverage</b>; cut manual testing effort by <b>75%</b>.</li>
+      <li>Improved test development efficiency ~<b>40%</b> using AI-assisted workflows with Cursor AI and MCP-based context management.</li>
+      <li>Optimised Jenkins and GitHub Actions pipelines, removing roughly <b>an hour per run</b>.</li>
+      <li>Led the framework upgrade from <b>Ruby 2.5.1 → 3.2.2</b> and coordinated end-to-end validation during Rails upgrades.</li>
+      <li>Containerised UI and API frameworks with Docker — onboarding <b>60% faster</b>.</li>
+      <li>Owned feature validation, exploratory testing and release sign-off; performance and security testing with <b>Locust</b> and <b>Burp Suite</b>.</li>
+      <li>Contributed to AI-powered product workflows including LLM-assisted test generation and <b>RAG-based defect analysis</b>.</li>
+    </ul>
+    <details class="bb"><summary><span class="arw">▸</span> black box — 32K+ tests / 95% coverage / 75% effort</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>32K+</dt><dd>Automated regression cases across the suite I architected and maintained — kept green through a Ruby major-version upgrade and Rails upgrades.</dd></div>
+        <div class="rrow"><dt>95%+</dt><dd>Coverage <em>sustained</em>, not peaked. The hard part of a number like this is holding it while the product keeps moving.</dd></div>
+        <div class="rrow"><dt>75%</dt><dd>Reduction in manual regression effort — cycle effort before vs after the suite took over the repeated passes.</dd></div>
+        <div class="rrow"><dt>verify</dt><dd>References at Freshworks can confirm the suite size and the Ruby 2.5.1 → 3.2.2 migration, which carried an org-wide award.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+
+  <div class="panel" id="p3" role="tabpanel">
+    <div class="jobhead">
+      <div class="mono-badge">C</div>
+      <div><h3>Program Analyst</h3><div class="co">Cognizant · Chennai</div></div>
+      <div class="when">2020 — 2022</div>
+    </div>
+    <ul>
+      <li>Functional, API, database and UAT testing across the SDLC — planning, execution, defect triage and release validation.</li>
+      <li>Validated <b>insurance workflow applications</b> supporting Zurich Insurance Group.</li>
+      <li>API testing with SOAP UI; worked directly with development and business teams in Agile/Scrum delivery.</li>
+    </ul>
+    <details class="bb"><summary><span class="arw">▸</span> black box — why this still matters</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>context</dt><dd>Insurance workflows are unforgiving: regulated, high-consequence, full of business rules nobody wrote down.</dd></div>
+        <div class="rrow"><dt>carried</dt><dd>It's where I learned to interrogate a requirement before trusting it — the same instinct I now point at model outputs that look confident and plausible.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+</section>
+
+<section id="payload">
+  <div class="shead reveal">
+    <div class="snum">station 04 · payload</div>
+    <h2>What I put into orbit</h2>
+    <p>Three systems I architected end to end, plus the infrastructure underneath them.</p>
+  </div>
+
+  <div class="build reveal">
+    <div class="bhead"><h3>Agentic AI Testing Marketplace</h3><span class="pill">PRODUCTION</span><span class="pill amber">CONFERENCE TALK</span></div>
+    <p style="color:var(--dim);font-size:14.8px">A multi-agent platform that orchestrates AI agents across software testing workflows — architected and implemented with LangGraph.</p>
+    <div class="bgrid">
+      <div class="bcell"><h4>what it does</h4><p>Coordinates specialised AI agents across the testing lifecycle, so the agent that plans isn't the agent that executes or judges the result.</p></div>
+      <div class="bcell"><h4>what I owned</h4><p>Architecture and implementation — agent graph design, orchestration, and getting it to production rather than a notebook demo.</p></div>
+      <div class="bcell"><h4>hardest trade-off</h4><p>Agents are non-deterministic; test results must be defensible. The system favours structured, inspectable steps over clever autonomy, so a failure traces to a decision rather than to vibes.</p></div>
+      <div class="bcell"><h4>shown publicly</h4><p>Presented as an invited speaker at a <b style="color:var(--text)">SWARM AI</b> community event.</p></div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">LangGraph</span><span class="tag">Python</span><span class="tag">multi-agent orchestration</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+    <details class="bb"><summary><span class="arw">▸</span> black box — repository &amp; proof</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>repo</dt><dd><a href="https://github.com/galentmarketplace/ai-testing-marketplace" target="_blank" rel="noopener" style="color:var(--go)">github.com/galentmarketplace/ai-testing-marketplace</a></dd></div>
+        <div class="rrow"><dt>verify</dt><dd>Ask about the agent graph topology and where I put the human gate — the part most agent demos skip.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+
+  <div class="build reveal">
+    <div class="bhead"><h3>RAG Evaluation Harness</h3><span class="pill">IN SERVICE</span></div>
+    <p style="color:var(--dim);font-size:14.8px">A custom Python harness that scores an AWS Bedrock RAG search pipeline on retrieval <em>and</em> generation — the quality gate for an enterprise PLM search experience.</p>
+    <div class="bgrid">
+      <div class="bcell"><h4>the problem</h4><p>You cannot assert <code class="mono" style="font-size:12.5px;color:var(--amber)">assertEquals</code> on a generated answer. Deterministic tests can't tell you whether a RAG response is grounded, relevant or correct.</p></div>
+      <div class="bcell"><h4>the approach</h4><p>LLM-as-a-Judge with configurable scoring parameters and structured evaluation criteria — so the output is a reproducible score, not an opinion.</p></div>
+      <div class="bcell"><h4>what it measures</h4><p>Retrieval: Precision@K, Recall@K, MRR, nDCG. Generation: faithfulness, groundedness, context and answer relevance, correctness.</p></div>
+      <div class="bcell"><h4>why it matters</h4><p>It turns "search feels better now" into a number a release decision can rest on — and catches regressions a human spot-check would wave through.</p></div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">AWS Bedrock</span><span class="tag">LLM-as-a-Judge</span><span class="tag">retrieval metrics</span><span class="tag">CloudWatch</span></div>
+  </div>
+
+  <div class="build reveal">
+    <div class="bhead"><h3>Knowledge Assistant — RAGAS evaluation suite</h3><span class="pill">OPEN SOURCE</span></div>
+    <p style="color:var(--dim);font-size:14.8px">A QA evaluation suite for a knowledge-assistant RAG pipeline, pairing structural regression tests with RAGAS semantic evaluation.</p>
+    <div class="bgrid">
+      <div class="bcell"><h4>two layers</h4><p>Structural regression catches contract and shape breaks. RAGAS semantic scoring catches the answers that parse perfectly and are still wrong.</p></div>
+      <div class="bcell"><h4>why both</h4><p>A response can be well-formed, confident and completely ungrounded. Schema assertions alone wave it straight through.</p></div>
+      <div class="bcell"><h4>read the code</h4><p>Public repository — the harness layout, the metric choices and the test structure are all open to inspection.</p></div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">RAGAS</span><span class="tag">structural regression</span><span class="tag">RAG evaluation</span></div>
+    <details class="bb"><summary><span class="arw">▸</span> black box — repository</summary>
+      <div class="rin"><dl>
+        <div class="rrow"><dt>repo</dt><dd><a href="https://github.com/moihanrahim/Knowledge-Assistant-with-RAGAS" target="_blank" rel="noopener" style="color:var(--go)">github.com/moihanrahim/Knowledge-Assistant-with-RAGAS</a></dd></div>
+        <div class="rrow"><dt>verify</dt><dd>Clone it. The point of this one isn't the claim, it's that you can read exactly how the evaluation is structured.</dd></div>
+      </dl></div>
+    </details>
+  </div>
+
+  <div class="smallgrid">
+    <div class="small reveal"><h4>Ruby 2.5.1 → 3.2.2 migration</h4><p>Led the automation framework's major-version upgrade and coordinated end-to-end validation through Rails upgrades. Earned an organisation-wide BIC award.</p></div>
+    <div class="small reveal"><h4>Containerised test infrastructure</h4><p>Dockerised UI and API automation frameworks — consistent environments and <b style="color:var(--text)">60% faster</b> onboarding.</p></div>
+    <div class="small reveal"><h4>CI pipeline surgery</h4><p>Reworked Jenkins and GitHub Actions pipelines to cut roughly an hour from each run.</p></div>
+  </div>
+</section>
+
+<section id="instruments">
+  <div class="shead reveal">
+    <div class="snum">station 05 · instruments</div>
+    <h2>Take the console yourself</h2>
+    <p>Retrieval quality, in four readouts. Click a rank to mark that document relevant, move K, and watch which instruments notice. Runs entirely in your browser &mdash; no backend, no keys.</p>
+  </div>
+
+  <div class="pg reveal">
+    <div class="pghead">
+      <span class="lights"><i></i><i></i><i></i></span>
+      <span>retrieval_metrics.py &mdash; binary relevance, K adjustable</span>
+    </div>
+    <div class="pgbody">
+      <div class="pglabel">ranked results &mdash; click to toggle relevance</div>
+      <div class="ranks" id="ranks"></div>
+      <div class="pgnote">filled = relevant &nbsp;·&nbsp; <span class="ul">underlined</span> = inside the top K</div>
+
+      <div class="kctl">
+        <label for="kslider">K = <b id="kval">5</b></label>
+        <input type="range" id="kslider" min="1" max="10" value="5" aria-label="Cut-off K">
+        <div class="presets">
+          <button class="pbtn" data-preset="top">relevant first</button>
+          <button class="pbtn" data-preset="buried">relevant buried</button>
+          <button class="pbtn" data-preset="none">nothing relevant</button>
+        </div>
+      </div>
+
+      <p class="pghint">Push <b>K to 10</b>, then flip between <em>relevant first</em> and <em>relevant buried</em>. Precision and Recall read exactly the same in both. Only MRR and nDCG notice. That gap is the entire reason ranking metrics exist &mdash; and the reason a search change can test green and still feel worse.</p>
+
+      <div class="mgrid" id="mgrid"></div>
+      <div class="insight" id="insight"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="shead reveal">
+    <div class="snum">station 06 · flight rules</div>
+    <h2>Decided before launch, not during</h2>
+    <p>Flight rules exist so nobody improvises under pressure. These are mine — six positions I've already argued out, so a release call doesn't have to start from zero.</p>
+  </div>
+  <div class="prins">
+    <div class="prin reveal"><div class="rn">RULE 01</div><h4>A metric without a definition is a vibe</h4><p>Before I report a score, I write down what it measures and what a failing value looks like. If I can't, the metric isn't ready to gate anything.</p></div>
+    <div class="prin reveal"><div class="rn">RULE 02</div><h4>Graders need grading too</h4><p>An LLM judge is a model. It gets its own evaluation set, its own drift checks and its own scepticism — otherwise you've moved the guesswork one layer up and called it rigour.</p></div>
+    <div class="prin reveal"><div class="rn">RULE 03</div><h4>Test the system, not the demo</h4><p>Demos run the happy path on curated inputs. Production runs whatever the user types. I build evaluation sets for the second one.</p></div>
+    <div class="prin reveal"><div class="rn">RULE 04</div><h4>Put a gate on every irreversible step</h4><p>In agent systems especially: autonomy is cheap, reversibility is not. The interesting design question is always where the human stays in the loop.</p></div>
+    <div class="prin reveal"><div class="rn">RULE 05</div><h4>Telemetry is the other half of quality</h4><p>A green pipeline tells you what you tested. Telemetry tells you what actually happened. You need both before you can claim anything.</p></div>
+    <div class="prin reveal"><div class="rn">RULE 06</div><h4>Automation nobody trusts is slower manual testing</h4><p>Flaky suites get ignored, then bypassed, then deleted. I'd rather ship fewer tests that teams actually block releases on.</p></div>
+  </div>
+</section>
+
+<section id="systems">
+  <div class="shead reveal">
+    <div class="snum">station 07 · systems</div>
+    <h2>Onboard systems</h2>
+    <p>What I reach for, grouped by what I'm trying to do with it.</p>
+  </div>
+  <div class="kits">
+    <div class="kit reveal"><h4>AI quality</h4><div class="tagrow"><span class="tag">RAG evaluation</span><span class="tag">LLM-as-a-Judge</span><span class="tag">Precision@K</span><span class="tag">Recall@K</span><span class="tag">MRR</span><span class="tag">nDCG</span><span class="tag">faithfulness</span><span class="tag">groundedness</span><span class="tag">answer relevance</span><span class="tag">agentic AI testing</span><span class="tag">search relevance</span></div></div>
+    <div class="kit reveal"><h4>Languages</h4><div class="tagrow"><span class="tag">Python</span><span class="tag">Ruby</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">TypeScript</span></div></div>
+    <div class="kit reveal"><h4>AI &amp; orchestration</h4><div class="tagrow"><span class="tag">AWS Bedrock</span><span class="tag">LangGraph</span><span class="tag">multi-agent orchestration</span><span class="tag">MCP</span><span class="tag">Cursor AI</span><span class="tag">LLM-assisted engineering</span></div></div>
+    <div class="kit reveal"><h4>Automation &amp; testing</h4><div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium WebDriver</span><span class="tag">Page Object Model</span><span class="tag">API testing</span><span class="tag">integration testing</span><span class="tag">regression</span><span class="tag">exploratory</span></div></div>
+    <div class="kit reveal"><h4>Cloud, CI/CD &amp; observability</h4><div class="tagrow"><span class="tag">AWS CloudWatch</span><span class="tag">EKS</span><span class="tag">S3</span><span class="tag">ECR</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+    <div class="kit reveal"><h4>Tooling</h4><div class="tagrow"><span class="tag">Postman</span><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">Locust</span><span class="tag">k6</span><span class="tag">Burp Suite</span><span class="tag">Allure</span><span class="tag">Jira</span><span class="tag">Git</span><span class="tag">MySQL</span><span class="tag">Redis</span></div></div>
+  </div>
+</section>
+
+<section id="commendations">
+  <div class="shead reveal">
+    <div class="snum">station 08 · commendations</div>
+    <h2>Awards, teaching, education</h2>
+    <p>The parts that don't fit on an instrument panel.</p>
+  </div>
+  <div class="awards">
+    <div class="award reveal"><div class="n">4×</div><p><b>Best Individual Contributor</b>Four consecutive quarters, for automation excellence, release quality and delivery efficiency.</p></div>
+    <div class="award reveal"><div class="n">BIC</div><p><b>Organisation-wide award</b>For leading the Ruby automation framework upgrade from 2.5.1 to 3.2.2.</p></div>
+    <div class="award reveal"><div class="n">10</div><p><b>Primary review lead</b>Code and test-case review lead for roughly ten engineers.</p></div>
+    <div class="award reveal"><div class="n">◎</div><p><b>Invited speaker — SWARM AI</b>Presented the Agentic AI Testing Marketplace to the community.</p></div>
+    <div class="award reveal"><div class="n">↑</div><p><b>Mentoring &amp; Agile lead</b>Led Agile ceremonies; mentored junior SDETs and new hires on frameworks, AI-assisted testing and quality practice.</p></div>
+    <div class="award reveal"><div class="n">&rsquo;20</div><p><b>B.Tech — SVCE, 2016–2020</b>CGPA 7.5 / 10.</p></div>
+  </div>
+</section>
+
+<section id="clear">
+  <div class="verdict reveal">
+    <div class="stamp">— all stations go —</div>
+    <div class="avail"><span class="d"></span>open to AI quality &amp; evaluation roles</div>
+    <h2>Cleared to ship</h2>
+    <p>If you're building an AI product and nobody can yet tell you how good it actually is — that's the job I do. Chennai-based, open to remote.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:moihan3012@gmail.com?subject=Role%20enquiry%20—%20Mohanram%20K">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        Open a channel
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/moihanrahim" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="Mohanram_K_Resume.pdf" download>Flight record</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fin">
+    <div>mohanram k · ai quality engineer · chennai, india</div>
+    <div class="flinks">
+      <a href="mailto:moihan3012@gmail.com">moihan3012@gmail.com</a>
+      <a href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/moihanrahim" target="_blank" rel="noopener">github</a>
+    </div>
+    <div>hand-built · no frameworks</div>
+  </div>
+</footer>
+
+</div>
+
+<!-- COMMAND PALETTE -->
+<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="palbox">
+    <input id="palin" placeholder="jump to a station, or type a command…" autocomplete="off" spellcheck="false">
+    <div id="pallist"></div>
+    <div class="palfoot"><span>↑↓ move</span><span>⏎ run</span><span>esc close</span></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- toast ---------- */
+var toastEl = document.getElementById('toast'), tTimer;
+function flash(msg, amber){
+  toastEl.textContent = msg;
+  toastEl.className = amber ? 'amber on' : 'on';
+  clearTimeout(tTimer);
+  tTimer = setTimeout(function(){ toastEl.className = amber ? 'amber' : ''; }, 2400);
+}
+
+/* ---------- audio ---------- */
+var sndOn = false, actx = null;
+function beep(freq, dur, type){
+  if(!sndOn) return;
+  try{
+    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.07, actx.currentTime + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (dur || 0.12));
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + (dur || 0.12) + 0.02);
+  }catch(e){}
+}
+var sndPin = document.getElementById('sndpin'), sndState = document.getElementById('sndstate');
+sndPin.addEventListener('click', function(){
+  sndOn = !sndOn;
+  sndState.textContent = sndOn ? 'ON' : 'OFF';
+  sndState.style.color = sndOn ? 'var(--go)' : 'var(--amber)';
+  if(sndOn) beep(760, .1, 'triangle');
+});
+
+/* ---------- easter eggs ---------- */
+var EGGS = ['patch','launch','konami','sudo','nogo','star','blackbox'];
+var found = {};
+var eggN = document.getElementById('eggn'), eggPin = document.getElementById('eggpin');
+function findEgg(id, msg){
+  if(found[id]) return;
+  found[id] = true;
+  var n = Object.keys(found).length;
+  eggN.textContent = n;
+  beep(880, .09, 'triangle');
+  setTimeout(function(){ beep(1180, .12, 'triangle'); }, 90);
+  if(n === EGGS.length){
+    eggPin.classList.add('done');
+    setTimeout(function(){
+      flash('ALL 7 FOUND — you are exactly the kind of person I want reading this. Now email me.');
+    }, 900);
+  } else {
+    flash(msg + '   (' + n + '/7)', true);
+  }
+}
+eggPin.addEventListener('click', function(){
+  var n = Object.keys(found).length;
+  flash(n === 7 ? 'All seven found. Nothing left but the email.' :
+        'Seven things are hidden here. Found ' + n + '. Try clicking things, typing things, and pressing /', true);
+});
+
+/* ---------- intro ---------- */
+var INTRO = [
+  ['T-00:06','FLIGHT'],['T-00:05','RETRIEVAL'],['T-00:04','AGENTS'],
+  ['T-00:03','AUTOMATION'],['T-00:02','TELEMETRY'],['T-00:01','JUDGE']
+];
+var introEl = document.getElementById('intro'), skipEl = document.getElementById('skip');
+var linesEl = document.getElementById('ilines'), finalEl = document.getElementById('ifinal');
+var introTimers = [], introDone = false;
+
+function endIntro(){
+  if(introDone) return;
+  introDone = true;
+  introTimers.forEach(clearTimeout);
+  introEl.classList.add('gone');
+  skipEl.classList.add('gone');
+  document.body.classList.remove('locked');
+  try{ sessionStorage.setItem('m01_intro','1'); }catch(e){}
+}
+
+function runIntro(){
+  document.body.classList.add('locked');
+  var html = '';
+  for(var i=0;i<INTRO.length;i++){
+    html += '<div class="iline"><span class="t">' + INTRO[i][0] + '</span>' +
+            '<span>' + INTRO[i][1] + '</span>' +
+            '<span class="dots">' + new Array(30).join('.') + '</span>' +
+            '<span class="s">GO</span></div>';
+  }
+  linesEl.innerHTML = html;
+  var rows = linesEl.querySelectorAll('.iline');
+  for(var j=0;j<rows.length;j++){
+    (function(r,k){
+      introTimers.push(setTimeout(function(){
+        r.classList.add('in'); beep(620 + k*40, .07, 'square');
+      }, 320 + k*330));
+    })(rows[j], j);
+  }
+  introTimers.push(setTimeout(function(){
+    finalEl.classList.add('in'); beep(980, .22, 'triangle');
+  }, 320 + rows.length*330 + 180));
+  introTimers.push(setTimeout(endIntro, 320 + rows.length*330 + 1150));
+}
+
+skipEl.addEventListener('click', endIntro);
+var seen = false;
+try{ seen = sessionStorage.getItem('m01_intro') === '1'; }catch(e){}
+if(seen || reduce){ introEl.classList.add('gone'); skipEl.classList.add('gone'); introDone = true; }
+else { runIntro(); }
+
+/* ---------- starfield ---------- */
+(function(){
+  if(reduce) return;
+  var cv = document.getElementById('stars'), cx = cv.getContext('2d');
+  var stars = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var secret = null;
+  function size(){
+    W = cv.width = Math.floor(innerWidth * dpr);
+    H = cv.height = Math.floor(innerHeight * dpr);
+    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
+    stars = [];
+    var n = Math.min(150, Math.floor(innerWidth * innerHeight / 11000));
+    for(var i=0;i<n;i++){
+      stars.push({ x: Math.random()*W, y: Math.random()*H,
+        r: (Math.random()*1.3 + .35) * dpr, s: Math.random()*.14 + .03,
+        a: Math.random()*.55 + .2, t: Math.random()*6.28 });
+    }
+    secret = { x: W*0.07, y: H*0.30, r: 2.6*dpr, t: 0 };
+  }
+  function frame(){
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){
+      var p = stars[i];
+      p.y += p.s * dpr; p.t += .02;
+      if(p.y > H) { p.y = -4; p.x = Math.random()*W; }
+      cx.globalAlpha = p.a * (0.72 + Math.sin(p.t)*0.28);
+      cx.fillStyle = '#cfe0f5';
+      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill();
+    }
+    if(secret && !found.star){
+      secret.t += .035;
+      cx.globalAlpha = .45 + Math.sin(secret.t)*.35;
+      cx.fillStyle = '#f0b042';
+      cx.beginPath(); cx.arc(secret.x, secret.y, secret.r, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  size(); frame();
+  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 160); }, {passive:true});
+  addEventListener('click', function(e){
+    if(!secret || found.star) return;
+    var sx = secret.x / dpr, sy = secret.y / dpr;
+    var dx = e.clientX - sx, dy = (e.clientY) - sy;
+    if(Math.sqrt(dx*dx + dy*dy) < 26){
+      findEgg('star', 'You found the amber star. Most people never look up.');
+    }
+  });
+})();
+
+/* ---------- clock / MET ---------- */
+function tick(){
+  var el = document.getElementById('clock');
+  if(el) el.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+}
+tick(); setInterval(tick, 20000);
+(function(){
+  var start = new Date(2020, 0, 1);
+  var el = document.getElementById('met');
+  if(!el) return;
+  var yrs = (Date.now() - start.getTime()) / (365.25*24*3600*1000);
+  el.textContent = 'T+' + yrs.toFixed(1) + ' yrs';
+})();
+
+/* ---------- scroll progress ---------- */
+var prog = document.getElementById('prog');
+function onScroll(){
+  var h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+}
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+/* ---------- reveal + bars ---------- */
+var io = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    var bars = e.target.querySelectorAll('.bar i');
+    for(var i=0;i<bars.length;i++){
+      (function(b){ setTimeout(function(){ b.style.width = b.getAttribute('data-w') + '%'; }, 140); })(bars[i]);
+    }
+    io.unobserve(e.target);
+  });
+}, {threshold:.14, rootMargin:'0px 0px -50px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el, i){
+  el.style.transitionDelay = ((i % 4) * 60) + 'ms';
+  io.observe(el);
+});
+
+/* ---------- tabs ---------- */
+var tabs = document.querySelectorAll('.tab');
+tabs.forEach(function(t){
+  t.addEventListener('click', function(){
+    tabs.forEach(function(x){ x.setAttribute('aria-selected','false'); });
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
+    document.getElementById(t.getAttribute('data-p')).classList.add('on');
+    beep(540, .06, 'square');
+  });
+});
+
+/* ---------- go / no-go badges ---------- */
+var QUIPS = [
+  'NO-GO held for 4 seconds. That is how long a bad release decision should take to reverse.',
+  'You just scrubbed the launch. Good — somebody should be willing to.',
+  'Flagging NO-GO is the whole job. Anyone can say GO.'
+];
+document.querySelectorAll('[data-go]').forEach(function(b, i){
+  b.addEventListener('click', function(){
+    if(b.classList.contains('nogo')) return;
+    b.classList.add('nogo'); b.textContent = 'NO-GO';
+    beep(220, .18, 'sawtooth');
+    findEgg('nogo', QUIPS[i % QUIPS.length]);
+    setTimeout(function(){
+      b.classList.remove('nogo'); b.textContent = 'GO'; beep(760, .1, 'triangle');
+    }, 4000);
+  });
+});
+
+/* ---------- black box egg ---------- */
+var bbs = document.querySelectorAll('details.bb');
+bbs.forEach(function(d){
+  d.addEventListener('toggle', function(){
+    if(!d.open) return;
+    var all = true;
+    bbs.forEach(function(x){ if(!x.open) all = false; });
+    if(all) findEgg('blackbox', 'Every black box open. You read the receipts — that is rarer than it should be.');
+  });
+});
+
+/* ---------- patch egg ---------- */
+var patch = document.getElementById('patch');
+patch.addEventListener('click', function(){
+  patch.classList.remove('spin'); void patch.offsetWidth; patch.classList.add('spin');
+  findEgg('patch', 'Mission patch, hand-drawn in SVG. No image file, no library.');
+});
+
+/* ---------- launch ---------- */
+var rocket = document.getElementById('rocket');
+function launch(){
+  rocket.classList.remove('go'); void rocket.offsetWidth; rocket.classList.add('go');
+  beep(180, .5, 'sawtooth');
+  setTimeout(function(){ beep(300, .4, 'sawtooth'); }, 200);
+  findEgg('launch', 'Liftoff. Everything on this page was written to survive that moment.');
+}
+
+/* ---------- copy email ---------- */
+document.getElementById('copymail').addEventListener('click', function(){
+  var mail = 'moihan3012@gmail.com';
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(mail).then(function(){ flash('email copied ✓'); beep(880,.1,'triangle'); })
+      .catch(function(){ location.href = 'mailto:' + mail; });
+  } else { location.href = 'mailto:' + mail; }
+});
+
+/* ---------- command palette ---------- */
+var CMDS = [
+  {ic:'goto', label:'stations — go / no-go poll', act:function(){ jump('#poll'); }},
+  {ic:'goto', label:'telemetry — the numbers', act:function(){ jump('#telemetry'); }},
+  {ic:'goto', label:'flight log — experience', act:function(){ jump('#log'); }},
+  {ic:'goto', label:'payload — what I shipped', act:function(){ jump('#payload'); }},
+  {ic:'goto', label:'instruments — try the metrics console', act:function(){ jump('#instruments'); }},
+  {ic:'goto', label:'flight rules — how I decide', act:function(){ jump('#rules'); }},
+  {ic:'goto', label:'systems — toolkit', act:function(){ jump('#systems'); }},
+  {ic:'open', label:'email — moihan3012@gmail.com', act:function(){ location.href='mailto:moihan3012@gmail.com'; }},
+  {ic:'open', label:'resume — download the flight record', act:function(){ location.href='Mohanram_K_Resume.pdf'; }},
+  {ic:'open', label:'github — moihanrahim', act:function(){ open('https://github.com/moihanrahim','_blank'); }},
+  {ic:'open', label:'linkedin — moihanrahim', act:function(){ open('https://www.linkedin.com/in/moihanrahim/','_blank'); }},
+  {ic:'run',  label:'launch — light the engines', act:function(){ launch(); }},
+  {ic:'run',  label:'whoami', act:function(){ flash('someone who decides whether AI is good enough to ship', true); }},
+  {ic:'run',  label:'sudo hire', act:function(){
+      findEgg('sudo', 'Permission granted. moihan3012@gmail.com — I check it.');
+      setTimeout(function(){ location.href='mailto:moihan3012@gmail.com?subject=sudo%20hire'; }, 1400);
+    }}
+];
+var pal = document.getElementById('pal'), palin = document.getElementById('palin'), pallist = document.getElementById('pallist');
+var shown = [], sel = 0;
+
+function jump(h){
+  var t = document.querySelector(h);
+  if(t) t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+}
+function drawPal(){
+  var q = palin.value.trim().toLowerCase();
+  shown = CMDS.filter(function(c){ return !q || c.label.toLowerCase().indexOf(q) !== -1; });
+  if(sel >= shown.length) sel = 0;
+  pallist.innerHTML = shown.map(function(c,i){
+    return '<div class="pitem' + (i===sel?' sel':'') + '" data-i="' + i + '">' +
+           '<span class="ic">' + c.ic + '</span><span>' + c.label + '</span></div>';
+  }).join('') || '<div class="pitem"><span class="ic">—</span><span>no such command</span></div>';
+}
+function openPal(){
+  pal.classList.add('on'); palin.value=''; sel=0; drawPal();
+  setTimeout(function(){ palin.focus(); }, 30);
+  beep(700,.07,'square');
+}
+function closePal(){ pal.classList.remove('on'); }
+function runSel(){
+  var c = shown[sel];
+  closePal();
+  if(c) setTimeout(c.act, 90);
+}
+document.getElementById('palpin').addEventListener('click', openPal);
+palin.addEventListener('input', function(){ sel=0; drawPal(); });
+pallist.addEventListener('click', function(e){
+  var it = e.target.closest ? e.target.closest('.pitem') : null;
+  if(!it || !it.hasAttribute('data-i')) return;
+  sel = parseInt(it.getAttribute('data-i'),10); runSel();
+});
+pal.addEventListener('click', function(e){ if(e.target === pal) closePal(); });
+
+/* ---------- keyboard ---------- */
+var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+var kbuf = [], typed = '';
+addEventListener('keydown', function(e){
+  var typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+
+  if(pal.classList.contains('on')){
+    if(e.key === 'Escape'){ closePal(); return; }
+    if(e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel+1, shown.length-1); drawPal(); return; }
+    if(e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel-1, 0); drawPal(); return; }
+    if(e.key === 'Enter'){ e.preventDefault(); runSel(); return; }
+    return;
+  }
+
+  if((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)){ e.preventDefault(); openPal(); return; }
+  if(typing) return;
+  if(e.key === '/'){ e.preventDefault(); openPal(); return; }
+  if(e.key === 'Escape' && !introDone){ endIntro(); return; }
+
+  /* only hijack Space near the top, so it still scrolls the rest of the page */
+  if(e.code === 'Space' && scrollY < 420){ e.preventDefault(); launch(); return; }
+
+  /* konami */
+  kbuf.push(e.key); if(kbuf.length > KONAMI.length) kbuf.shift();
+  if(kbuf.join(',') === KONAMI.join(',')){
+    document.body.style.transition = 'filter .5s';
+    document.body.style.filter = 'hue-rotate(150deg)';
+    setTimeout(function(){ document.body.style.filter = ''; }, 2200);
+    findEgg('konami', 'Konami code. Of course you tried it.');
+  }
+
+  /* typed words */
+  if(/^[a-z]$/i.test(e.key)){
+    typed = (typed + e.key.toLowerCase()).slice(-12);
+    if(typed.indexOf('abort') !== -1){
+      typed = '';
+      flash('Abort acknowledged. Nothing was actually launched — this is a résumé.', true);
+    }
+  }
+});
+
+/* ---------- nav active ---------- */
+var navA = document.querySelectorAll('.navlinks a');
+var io2 = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    navA.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){ io2.observe(s); });
+
+/* ---------- retrieval playground ---------- */
+(function(){
+  var N = 10, ranksEl = document.getElementById('ranks');
+  if(!ranksEl) return;
+  var mgridEl = document.getElementById('mgrid'), insightEl = document.getElementById('insight');
+  var kslider = document.getElementById('kslider'), kvalEl = document.getElementById('kval');
+
+  var PRESETS = { top:[1,1,0,1,0,0,0,0,0,0], buried:[0,0,0,0,0,0,1,0,1,1], none:[0,0,0,0,0,0,0,0,0,0] };
+  var rel = PRESETS.top.slice(), K = 5;
+
+  function log2(x){ return Math.log(x)/Math.LN2; }
+  function dcg(a){ var s=0; for(var i=0;i<a.length;i++){ if(a[i]) s += 1/log2(i+2); } return s; }
+  function fmt(x){ return (Math.round(x*100)/100).toFixed(2); }
+
+  function calc(){
+    var topk = rel.slice(0,K), hits=0, total=0, first=0;
+    for(var i=0;i<K;i++){ if(rel[i]) hits++; }
+    for(var j=0;j<N;j++){ if(rel[j]){ total++; if(!first) first = j+1; } }
+    var ideal = []; for(var m=0;m<K;m++){ ideal.push(m < total ? 1 : 0); }
+    var idcg = dcg(ideal);
+    return { precision: K?hits/K:0, recall: total?hits/total:0,
+             mrr: first?1/first:0, ndcg: idcg?dcg(topk)/idcg:0,
+             hits:hits, total:total, first:first };
+  }
+  function drawRanks(){
+    var h = '';
+    for(var i=0;i<N;i++){
+      h += '<button class="rk' + (i<K?' ink':'') + '" type="button" data-i="' + i + '" aria-pressed="' +
+           (rel[i]?'true':'false') + '" aria-label="Rank ' + (i+1) + ', ' + (rel[i]?'relevant':'not relevant') +
+           '"><span class="dotm"></span>' + (i+1) + '</button>';
+    }
+    ranksEl.innerHTML = h;
+  }
+  function drawMetrics(){
+    var r = calc();
+    var defs = [
+      ['Precision@K', r.precision, 'of the top K results, the share that were relevant'],
+      ['Recall@K',    r.recall,    'of all relevant documents, the share that reached the top K'],
+      ['MRR',         r.mrr,       'one over the rank of the first relevant result'],
+      ['nDCG@K',      r.ndcg,      'relevance discounted by position, against a perfect ranking']
+    ];
+    mgridEl.innerHTML = defs.map(function(d){
+      return '<div class="mcard"><div class="mtop"><span class="mname">' + d[0] + '</span>' +
+             '<span class="mval">' + fmt(d[1]) + '</span></div>' +
+             '<div class="bar"><i style="width:' + (d[1]*100).toFixed(1) + '%"></i></div>' +
+             '<div class="mdef">' + d[2] + '</div></div>';
+    }).join('');
+
+    var t;
+    if(r.total === 0){
+      t = 'Nothing relevant was retrieved, so every instrument reads <b>0.00</b>. This is the case a polished demo never shows you — and the reason I build evaluation sets out of the queries that fail.';
+    } else {
+      t = 'The first relevant document sits at rank <b>' + r.first + '</b>, so <code>MRR = 1/' + r.first +
+          ' = ' + fmt(r.mrr) + '</code>. Precision@' + K + ' counts <b>' + r.hits + ' of ' + K +
+          '</b>; nDCG also cares <em>where</em> those hits landed.';
+      if(r.first > 3) t += ' Buried like this, a user gives up before the good answer appears.';
+    }
+    insightEl.innerHTML = t;
+  }
+  function render(){ drawRanks(); drawMetrics(); }
+
+  ranksEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.rk') : null;
+    if(!b) return;
+    rel[parseInt(b.getAttribute('data-i'),10)] ^= 1;
+    beep(620, .05, 'square');
+    render();
+  });
+  kslider.addEventListener('input', function(){
+    K = parseInt(kslider.value,10); kvalEl.textContent = K; render();
+  });
+  document.querySelectorAll('.pbtn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      rel = PRESETS[btn.getAttribute('data-preset')].slice();
+      beep(700, .07, 'square'); render();
+    });
+  });
+  render();
+})();
+
+})();
+</script>
+</body>
+</html>

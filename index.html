@@ -1,414 +1,382 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOHANRAM-01 — AI Quality Engineer</title>
-<meta name="description" content="Mohanram K — AI Quality Engineer. I build the evaluation harnesses, agent test infrastructure and observability that decide whether an AI system is cleared to ship.">
-<meta name="theme-color" content="#05070d">
-<meta property="og:title" content="MOHANRAM-01 — AI Quality Engineer">
-<meta property="og:description" content="RAG evaluation, agentic AI testing, observability. All stations report GO.">
+<title>Mohanram K — AI Quality Engineer</title>
+<meta name="description" content="Mohanram K — AI Quality Engineer in Chennai. 6+ years in software testing, now making sure AI products actually work before they reach customers.">
+<meta name="theme-color" content="#0b0d14">
+<meta property="og:title" content="Mohanram K — AI Quality Engineer">
+<meta property="og:description" content="6+ years in software testing. I make sure AI products actually work before they reach customers.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moihanrahim.github.io/">
 <meta property="og:image" content="https://moihanrahim.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MOHANRAM-01 — AI Quality Engineer">
-<meta name="twitter:description" content="RAG evaluation, agentic AI testing, observability. All stations report GO.">
+<meta name="twitter:title" content="Mohanram K — AI Quality Engineer">
+<meta name="twitter:description" content="6+ years in software testing. I make sure AI products actually work before they reach customers.">
 <meta name="twitter:image" content="https://moihanrahim.github.io/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305070d'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%234fd98a' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23f0b042'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' stroke='%238b7dff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#05070d; --panel:#0b1018; --panel-2:#111826;
-  --line:#1b2433; --line-2:#26324a;
-  --text:#e9eef7; --dim:#8d97ad; --dimmer:#5d6880;
-  --go:#4fd98a; --go-dim:#1d6b45;
-  --amber:#f0b042; --amber-dim:#5c4718;
-  --red:#ff6b5a; --cyan:#6fd3ff;
-  --r:13px; --maxw:1100px;
+:root[data-theme="dark"]{
+  --bg:#0b0d14; --panel:#12151f; --panel-2:#181c29; --panel-3:#1e2332;
+  --line:#242a3a; --line-2:#323a4f;
+  --text:#eef0f6; --dim:#9aa1b6; --dimmer:#6b7389;
+  --brand:#8b7dff; --brand-soft:rgba(139,125,255,.12); --brand-line:#4a3fa8;
+  --cyan:#56d6e8; --ok:#52d98a; --ok-line:#1f6b46; --warn:#f2b44c;
+  --shadow:0 18px 50px rgba(0,0,0,.38);
+}
+:root[data-theme="light"]{
+  --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f1f3f9; --panel-3:#e9ecf5;
+  --line:#e2e6f0; --line-2:#cdd4e4;
+  --text:#121622; --dim:#5a6279; --dimmer:#848ca3;
+  --brand:#5b4ddb; --brand-soft:rgba(91,77,219,.09); --brand-line:#c3bcf5;
+  --cyan:#1d9fb5; --ok:#1f9d5f; --ok-line:#a8e3c4; --warn:#b67d10;
+  --shadow:0 14px 38px rgba(25,30,50,.1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);
   font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  transition:background .3s,color .3s}
 body.locked{overflow:hidden}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.85}
 .veil{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(900px 520px at 80% -8%, rgba(79,217,138,.09), transparent 62%),
-    radial-gradient(760px 480px at 6% 2%, rgba(111,211,255,.06), transparent 60%),
-    linear-gradient(transparent 0 calc(100% - 1px), rgba(255,255,255,.015) 100%) 0 0/100% 48px,
-    linear-gradient(90deg, transparent 0 calc(100% - 1px), rgba(255,255,255,.015) 100%) 0 0/48px 100%}
+  background:radial-gradient(880px 480px at 82% -6%, var(--brand-soft), transparent 62%),
+             radial-gradient(700px 420px at 4% 2%, rgba(86,214,232,.07), transparent 60%)}
 .mono{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
-h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;line-height:1.12;letter-spacing:-.02em;font-weight:600}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.15;letter-spacing:-.02em;font-weight:700}
 a{color:inherit}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 
-/* ========== INTRO ========== */
+/* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;
-  justify-content:center;transition:opacity .7s ease,visibility .7s}
+  justify-content:center;padding:24px;transition:opacity .6s ease,visibility .6s}
 #intro.gone{opacity:0;visibility:hidden}
-.ibox{width:min(520px,88vw);font-family:'JetBrains Mono',monospace;font-size:13px}
-.ititle{color:var(--go);letter-spacing:.22em;font-size:11.5px;margin-bottom:6px}
-.isub{color:var(--dimmer);font-size:11.5px;margin-bottom:26px}
-.iline{display:flex;gap:10px;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;
-  padding:3px 0;color:var(--dim)}
-.iline.in{opacity:1;transform:none}
-.iline .t{color:var(--dimmer);min-width:62px}
-.iline .s{margin-left:auto;color:var(--go);font-weight:700}
-.iline .dots{flex:1;color:#1a2230;overflow:hidden;white-space:nowrap}
-.ifinal{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--go);
-  font-weight:700;letter-spacing:.1em;opacity:0;transition:opacity .4s}
-.ifinal.in{opacity:1}
-#skip{position:fixed;top:20px;right:22px;z-index:201;font-family:'JetBrains Mono',monospace;font-size:11.5px;
-  color:var(--dimmer);background:transparent;border:1px solid var(--line-2);border-radius:7px;
+.ibox{width:min(560px,100%)}
+.ask{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;opacity:0;transition:opacity .4s}
+.ask.in{opacity:1}
+.avatar{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px}
+.avatar.you{background:var(--panel-3);color:var(--dim)}
+.avatar.ai{background:var(--brand);color:#fff}
+.askt{font-size:16.5px;color:var(--text);padding-top:3px}
+.ireply{display:flex;gap:12px;align-items:flex-start;opacity:0;transition:opacity .4s}
+.ireply.in{opacity:1}
+.ibody{flex:1}
+.ibody .say{font-size:15.5px;color:var(--dim);margin-bottom:14px}
+.istep{display:flex;gap:10px;align-items:center;font-size:14.5px;color:var(--text);
+  padding:5px 0;opacity:0;transform:translateY(5px);transition:opacity .3s,transform .3s}
+.istep.in{opacity:1;transform:none}
+.istep .ck{width:17px;height:17px;flex:none;border-radius:50%;border:1.5px solid var(--ok);
+  display:grid;place-items:center;color:var(--ok);font-size:10px;font-weight:700}
+.idone{margin-top:18px;font-size:14.5px;color:var(--brand);font-weight:600;opacity:0;transition:opacity .4s}
+.idone.in{opacity:1}
+#skip{position:fixed;top:18px;right:20px;z-index:201;font-family:'JetBrains Mono',monospace;font-size:11.5px;
+  color:var(--dimmer);background:transparent;border:1px solid var(--line-2);border-radius:8px;
   padding:7px 13px;cursor:pointer;transition:.18s}
-#skip:hover{color:var(--text);border-color:var(--dimmer)}
+#skip:hover{color:var(--text);border-color:var(--dim)}
 #skip.gone{opacity:0;visibility:hidden;transition:.4s}
 
-/* ========== NAV ========== */
+/* ---------- nav ---------- */
 #prog{position:fixed;top:0;left:0;height:2px;width:0;z-index:90;
-  background:linear-gradient(90deg,var(--go),var(--cyan));box-shadow:0 0 12px rgba(79,217,138,.5)}
-nav{position:sticky;top:0;z-index:80;background:rgba(5,7,13,.8);
+  background:linear-gradient(90deg,var(--brand),var(--cyan))}
+nav{position:sticky;top:0;z-index:80;background:color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.navin{max-width:var(--maxw);margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:16px}
-.brand{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.04em}
-.brand .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--go);
-  margin-right:8px;vertical-align:1px;box-shadow:0 0 9px var(--go);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.32}}
-.navlinks{display:flex;gap:2px;align-items:center;margin-left:8px}
-.navlinks a{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);text-decoration:none;
-  padding:6px 9px;border-radius:6px;white-space:nowrap;transition:.18s}
+.navin{max-width:1060px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:'Plus Jakarta Sans',sans-serif;
+  font-weight:700;font-size:15px;white-space:nowrap}
+.brand .bk{width:24px;height:24px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex:none}
+.brand .bk svg{width:14px;height:14px}
+.navlinks{display:flex;gap:1px;align-items:center;margin-left:10px}
+.navlinks a{font-size:13.5px;color:var(--dim);text-decoration:none;padding:7px 10px;border-radius:7px;
+  white-space:nowrap;transition:.18s}
 .navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--panel-2)}
 .navright{margin-left:auto;display:flex;gap:7px;align-items:center}
-.pin{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);border:1px solid var(--line);
-  background:var(--panel);border-radius:999px;padding:5px 11px;cursor:pointer;transition:.18s;white-space:nowrap}
+.pin{font-size:12px;color:var(--dim);border:1px solid var(--line);background:var(--panel);
+  border-radius:999px;padding:6px 11px;cursor:pointer;transition:.18s;white-space:nowrap;
+  display:flex;align-items:center;gap:6px}
 .pin:hover{border-color:var(--line-2);color:var(--text)}
-.pin b{color:var(--amber)}
-.pin.done b{color:var(--go)}
-.navcta{font-family:'JetBrains Mono',monospace;font-size:11.5px;text-decoration:none;padding:7px 13px;
-  border-radius:7px;border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.07);
-  white-space:nowrap;transition:.18s;font-weight:500}
-.navcta:hover{background:rgba(79,217,138,.16);border-color:var(--go)}
+.pin b{color:var(--warn)}
+.pin.done b{color:var(--ok)}
+.pin svg{width:14px;height:14px}
+.navcta{font-size:13.5px;text-decoration:none;padding:8px 15px;border-radius:9px;
+  background:var(--brand);color:#fff;white-space:nowrap;transition:.18s;font-weight:600}
+.navcta:hover{filter:brightness(1.1);transform:translateY(-1px)}
 
-/* ========== HERO ========== */
-header{padding:60px 0 24px}
-.statusbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-family:'JetBrains Mono',monospace;
-  font-size:11px;color:var(--dimmer);margin-bottom:26px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:4px 11px;background:var(--panel)}
-.chip b{color:var(--dim);font-weight:500}
-.herogrid{display:grid;grid-template-columns:1fr 290px;gap:44px;align-items:start}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--go);letter-spacing:.14em;
-  text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:9px}
-.eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--go-dim),transparent)}
-h1{font-size:clamp(34px,5.4vw,57px);letter-spacing:-.035em;margin-bottom:20px;font-weight:700}
-h1 .grad{background:linear-gradient(104deg,#e9eef7 24%,var(--go) 100%);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.lede{font-size:clamp(16.5px,2vw,19px);color:#c2cadb;max-width:620px;margin-bottom:14px;line-height:1.6}
-.lede b{color:var(--text);font-weight:600}
-.sub{font-size:15px;color:var(--dim);max-width:600px;margin-bottom:26px}
+/* ---------- hero ---------- */
+header{padding:56px 0 20px}
+.herogrid{display:grid;grid-template-columns:1fr 280px;gap:44px;align-items:start}
+.chatline{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px}
+.chatline .askt{font-size:15px;color:var(--dim);background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:10px 15px}
+.steplabel{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--brand);background:var(--brand-soft);border:1px solid var(--brand-line);
+  border-radius:999px;padding:5px 12px;margin-bottom:16px}
+h1{font-size:clamp(33px,5.2vw,54px);letter-spacing:-.035em;margin-bottom:18px;font-weight:800}
+h1 .hl{color:var(--brand)}
+.lede{font-size:clamp(16.5px,2vw,19px);color:var(--text);max-width:620px;margin-bottom:14px;line-height:1.6}
+.sub{font-size:15.5px;color:var(--dim);max-width:620px;margin-bottom:24px}
 .btns{display:flex;flex-wrap:wrap;gap:9px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;
-  padding:11px 16px;border-radius:9px;text-decoration:none;border:1px solid var(--line-2);
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;
+  padding:11px 16px;border-radius:10px;text-decoration:none;border:1px solid var(--line-2);
   background:var(--panel);color:var(--text);transition:.18s;cursor:pointer}
-.btn:hover{background:var(--panel-2);border-color:var(--dimmer);transform:translateY(-1px)}
-.btn.primary{background:var(--go);color:#04210f;border-color:var(--go);font-weight:700}
-.btn.primary:hover{background:#6ae7a0;box-shadow:0 7px 26px rgba(79,217,138,.26)}
-.btn svg{width:15px;height:15px;flex:none}
-.launchline{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
-.launchline kbd{background:var(--panel-2);border:1px solid var(--line-2);border-radius:5px;
-  padding:2px 7px;color:var(--dim);font-family:inherit;font-size:11px}
+.btn:hover{background:var(--panel-2);border-color:var(--dim);transform:translateY(-1px)}
+.btn.primary{background:var(--brand);color:#fff;border-color:var(--brand);font-weight:600}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn svg{width:16px;height:16px;flex:none}
+.hint{margin-top:15px;font-size:12.5px;color:var(--dimmer)}
+.hint kbd{background:var(--panel-2);border:1px solid var(--line-2);border-radius:5px;
+  padding:2px 7px;color:var(--dim);font-family:'JetBrains Mono',monospace;font-size:11px}
 
-/* patch + crew */
 .crew{position:relative}
-.patch{width:100%;max-width:200px;margin:0 auto 16px;display:block;cursor:pointer;transition:.3s}
-.patch:hover{transform:rotate(-4deg) scale(1.04)}
-.patch.spin{animation:spin 1.1s cubic-bezier(.3,.8,.3,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
-.photo{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line-2);
+.photo{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);
   background:var(--panel);aspect-ratio:1/1}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) contrast(1.05) brightness(.92)}
-.photo::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(170deg,rgba(79,217,138,.1),transparent 42%,rgba(5,7,13,.74));pointer-events:none}
-.photo .tag{position:absolute;left:10px;bottom:10px;z-index:2;font-family:'JetBrains Mono',monospace;
-  font-size:10px;color:var(--go);background:rgba(5,7,13,.84);border:1px solid var(--go-dim);
-  padding:4px 9px;border-radius:6px}
-.facts{margin-top:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:14px 15px}
-.frow{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--line);
-  font-family:'JetBrains Mono',monospace;font-size:11px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);
+  padding:15px 16px;box-shadow:var(--shadow)}
+.frow{display:flex;gap:12px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .frow:last-child{border-bottom:0;padding-bottom:0}
 .frow:first-child{padding-top:0}
-.frow dt{color:var(--dimmer);min-width:50px;flex:none}
+.frow dt{color:var(--dimmer);min-width:62px;flex:none;font-size:12.5px}
 .frow dd{color:var(--text);line-height:1.5}
-.frow dd .g{color:var(--go)}
+.frow dd .g{color:var(--brand);font-weight:600}
 
-/* rocket */
-#rocket{position:fixed;left:50%;bottom:-120px;z-index:150;pointer-events:none;opacity:0;
-  transform:translateX(-50%)}
-#rocket.go{animation:fly 2.2s cubic-bezier(.45,.05,.55,.95) forwards}
-@keyframes fly{
-  0%{opacity:1;bottom:-120px}
-  12%{opacity:1;bottom:-40px}
-  100%{opacity:0;bottom:115vh}
-}
-#rocket .flame{transform-origin:center top;animation:flick .09s steps(2) infinite}
-@keyframes flick{0%{transform:scaleY(1)}100%{transform:scaleY(.72)}}
+/* ---------- checklist widget ---------- */
+#todo{position:fixed;right:16px;bottom:16px;z-index:70;width:196px;border:1px solid var(--line);
+  background:var(--panel);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;
+  transition:.3s;opacity:0;transform:translateY(12px);pointer-events:none}
+#todo.show{opacity:1;transform:none;pointer-events:auto}
+.todohead{display:flex;align-items:center;gap:7px;padding:10px 11px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-size:12px;font-weight:600;color:var(--text);cursor:pointer}
+.todohead .cnt{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand)}
+/* list */
+.todolist{padding:6px;max-height:320px;overflow:hidden;transition:max-height .3s}
+#todo.min .todolist{max-height:0;padding:0 7px}
+.titem{display:flex;gap:8px;align-items:center;padding:5px 7px;border-radius:8px;font-size:12px;
+  color:var(--dimmer);transition:.2s;cursor:pointer}
+.titem:hover{background:var(--panel-2);color:var(--text)}
+.titem .ck{width:15px;height:15px;flex:none;border-radius:50%;border:1.5px solid var(--line-2);
+  display:grid;place-items:center;font-size:9px;transition:.2s}
+.titem.done{color:var(--text)}
+.titem.done .ck{border-color:var(--ok);background:var(--ok);color:#fff}
+.titem.active{color:var(--brand);font-weight:600}
+.titem.active .ck{border-color:var(--brand)}
 
-/* ========== SECTIONS ========== */
-section{padding:70px 0;position:relative;scroll-margin-top:62px}
-.shead{margin-bottom:30px}
-.snum{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--go);letter-spacing:.14em;
-  text-transform:uppercase;margin-bottom:11px;display:flex;align-items:center;gap:9px}
-.snum::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
-.shead h2{font-size:clamp(26px,3.7vw,36px);margin-bottom:11px}
-.shead p{color:var(--dim);max-width:660px;font-size:15px}
+/* ---------- sections ---------- */
+section{padding:66px 0;position:relative;scroll-margin-top:66px}
+.shead{margin-bottom:28px}
+.shead h2{font-size:clamp(25px,3.6vw,35px);margin-bottom:11px}
+.shead p{color:var(--dim);max-width:680px;font-size:15.5px}
+.plain{display:inline-block;font-size:13.5px;color:var(--dim);background:var(--panel);
+  border:1px dashed var(--line-2);border-radius:10px;padding:9px 14px;margin-top:14px;max-width:680px;line-height:1.55}
+.plain b{color:var(--text)}
 
-/* GO / NO-GO poll */
-.poll{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
-.pollhead{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);
-  background:var(--panel-2);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
-.pollhead .fd{margin-left:auto;color:var(--go);font-weight:700}
-.station{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;
-  padding:16px 18px;border-bottom:1px solid var(--line);transition:.2s}
-.station:last-child{border-bottom:0}
-.station:hover{background:var(--panel-2)}
-.stname{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text);letter-spacing:.04em}
-.stname span{display:block;color:var(--dimmer);font-size:10.5px;margin-top:3px;letter-spacing:0}
-.stdesc{font-size:14px;color:var(--dim);line-height:1.55}
-.stdesc .tagrow{margin-top:8px}
-.gobadge{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.1em;
-  border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.09);border-radius:7px;
-  padding:7px 14px;cursor:pointer;transition:.2s;white-space:nowrap}
-.gobadge:hover{background:rgba(79,217,138,.18)}
-.gobadge.nogo{border-color:#5c2820;color:var(--red);background:rgba(255,107,90,.1)}
+/* strengths */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:13px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:21px;transition:.22s}
+.card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);border:1px solid var(--brand-line);
+  display:grid;place-items:center;margin-bottom:14px;color:var(--brand)}
+.card .ic svg{width:18px;height:18px}
+.card h3{font-size:16.5px;margin-bottom:9px}
+.card p{font-size:14px;color:var(--dim);margin-bottom:12px}
 .tagrow{display:flex;flex-wrap:wrap;gap:5px}
 .tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dim);border:1px solid var(--line);
-  background:var(--bg);border-radius:5px;padding:3px 7px}
+  background:var(--panel-2);border-radius:5px;padding:3px 7px}
 
-/* telemetry */
+/* numbers */
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px}
 @media(min-width:900px){.metrics{grid-template-columns:repeat(3,1fr)}}
-.metric{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;transition:.22s}
-.metric:hover{border-color:var(--line-2);background:var(--panel-2);transform:translateY(-2px)}
-.mhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
-.mstat{font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;color:var(--go);
-  border:1px solid var(--go-dim);border-radius:4px;padding:2px 6px}
-.metric .v{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;letter-spacing:-.03em;
+.metric{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:19px;transition:.22s}
+.metric:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--shadow)}
+.metric .v{font-family:'Plus Jakarta Sans',sans-serif;font-size:35px;font-weight:800;letter-spacing:-.03em;
   line-height:1;margin-bottom:7px}
-.metric .v em{font-style:normal;color:var(--go);font-size:23px}
-.metric .l{font-size:13.5px;color:var(--dim);margin-bottom:12px;line-height:1.45}
-.bar{height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:3px;
-  background:linear-gradient(90deg,var(--go-dim),var(--go));transition:width 1.1s cubic-bezier(.22,.9,.3,1)}
-.metric .src{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dimmer);margin-top:9px}
+.metric .v em{font-style:normal;color:var(--brand);font-size:23px}
+.metric .l{font-size:13.8px;color:var(--dim);margin-bottom:12px;line-height:1.45}
+.bar{height:4px;border-radius:4px;background:var(--panel-3);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,var(--brand),var(--cyan));transition:width 1.1s cubic-bezier(.22,.9,.3,1)}
+.metric .src{font-size:11.5px;color:var(--dimmer);margin-top:9px}
 
-/* flight log tabs */
+/* tabs */
 .tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
-.tab{font-family:'JetBrains Mono',monospace;font-size:12px;padding:9px 14px;border-radius:9px;cursor:pointer;
-  border:1px solid var(--line);background:var(--panel);color:var(--dim);transition:.18s;display:flex;align-items:center;gap:8px}
+.tab{font-size:13.5px;padding:9px 15px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--dim);transition:.18s;
+  display:flex;align-items:center;gap:8px;font-weight:500}
 .tab:hover{color:var(--text);border-color:var(--line-2)}
-.tab[aria-selected="true"]{background:var(--panel-2);color:var(--text);border-color:var(--go-dim)}
-.tab .yr{color:var(--dimmer);font-size:10.5px}
-.tab[aria-selected="true"] .yr{color:var(--go)}
-.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:24px;display:none}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tab .yr{opacity:.72;font-size:12px}
+.panel{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:25px;display:none}
 .panel.on{display:block;animation:fade .34s ease}
 @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .jobhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:8px;flex-wrap:wrap}
-.mono-badge{width:42px;height:42px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line-2);
-  display:grid;place-items:center;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
-  color:var(--go);flex:none}
-.jobhead h3{font-size:19px;margin-bottom:3px}
-.jobhead .co{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
-.jobhead .when{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer);
-  border:1px solid var(--line);border-radius:999px;padding:4px 11px;white-space:nowrap}
+.mono-badge{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);
+  border:1px solid var(--brand-line);display:grid;place-items:center;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:17px;color:var(--brand);flex:none}
+.jobhead h3{font-size:19.5px;margin-bottom:3px}
+.jobhead .co{font-size:13.5px;color:var(--dim)}
+.jobhead .when{margin-left:auto;font-size:12.5px;color:var(--dim);border:1px solid var(--line);
+  border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--panel-2)}
 .panel ul{list-style:none;margin:16px 0 0}
-.panel li{position:relative;padding-left:21px;margin-bottom:10px;font-size:14.8px;color:#bfc7d6;line-height:1.6}
-.panel li::before{content:'';position:absolute;left:3px;top:10px;width:5px;height:5px;border-radius:50%;
-  background:var(--go-dim);box-shadow:0 0 0 3px rgba(79,217,138,.08)}
+.panel li{position:relative;padding-left:24px;margin-bottom:11px;font-size:15px;color:var(--dim);line-height:1.6}
+.panel li::before{content:'';position:absolute;left:4px;top:9px;width:6px;height:6px;border-radius:50%;
+  background:var(--brand)}
 .panel li b{color:var(--text);font-weight:600}
 
-/* black box */
-details.bb{margin-top:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
-details.bb summary{cursor:pointer;list-style:none;padding:11px 15px;font-family:'JetBrains Mono',monospace;
-  font-size:11.5px;color:var(--dim);display:flex;align-items:center;gap:9px;transition:.18s;user-select:none}
-details.bb summary::-webkit-details-marker{display:none}
-details.bb summary:hover{color:var(--amber);background:var(--panel)}
-details.bb summary .arw{transition:.22s;color:var(--dimmer)}
-details.bb[open] summary .arw{transform:rotate(90deg);color:var(--amber)}
-details.bb .rin{padding:4px 15px 15px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-.rrow{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+/* proof panels */
+details.pf{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);overflow:hidden}
+details.pf summary{cursor:pointer;list-style:none;padding:12px 15px;font-size:13.5px;font-weight:500;
+  color:var(--dim);display:flex;align-items:center;gap:9px;transition:.18s;user-select:none}
+details.pf summary::-webkit-details-marker{display:none}
+details.pf summary:hover{color:var(--brand)}
+details.pf summary .arw{transition:.22s;color:var(--dimmer)}
+details.pf[open] summary .arw{transform:rotate(90deg);color:var(--brand)}
+details.pf .rin{padding:4px 15px 15px;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.rrow{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .rrow:last-child{border-bottom:0;padding-bottom:0}
-.rrow dt{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--dimmer);text-transform:uppercase;
-  letter-spacing:.07em;padding-top:2px}
-.rrow dd{color:#b4bccb;font-size:13.8px;line-height:1.55}
+.rrow dt{font-size:12.5px;color:var(--dimmer);font-weight:600;padding-top:2px}
+.rrow dd{color:var(--text);font-size:14px;line-height:1.55;font-weight:400}
+.rrow dd{color:var(--dim)}
 
-/* payload */
-.build{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:24px;margin-bottom:14px;transition:.22s}
+/* projects */
+.build{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:24px;margin-bottom:14px;transition:.22s}
 .build:hover{border-color:var(--line-2)}
-.bhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.bhead{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
 .bhead h3{font-size:20px}
-.pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:3px 9px;border-radius:999px;
-  border:1px solid var(--go-dim);color:var(--go);background:rgba(79,217,138,.08);white-space:nowrap;letter-spacing:.05em}
-.pill.amber{border-color:var(--amber-dim);color:var(--amber);background:rgba(240,176,66,.08)}
-.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:14px;margin:18px 0 4px}
-.bcell h4{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--go);letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:8px;font-weight:500}
-.bcell p{font-size:13.8px;color:var(--dim);line-height:1.6}
+.pill{font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--ok-line);color:var(--ok);background:color-mix(in srgb, var(--ok) 10%, transparent);white-space:nowrap}
+.pill.violet{border-color:var(--brand-line);color:var(--brand);background:var(--brand-soft)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:15px;margin:18px 0 4px}
+.bcell h4{font-size:12.5px;color:var(--brand);margin-bottom:8px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.bcell p{font-size:14px;color:var(--dim);line-height:1.6}
 .smallgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:12px}
-.small{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:18px;transition:.22s}
-.small:hover{border-color:var(--line-2);background:var(--panel-2)}
-.small h4{font-size:15px;margin-bottom:8px}
-.small p{font-size:13.3px;color:var(--dim)}
+.small{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:19px;transition:.22s}
+.small:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.small h4{font-size:15.5px;margin-bottom:8px}
+.small p{font-size:13.5px;color:var(--dim)}
 
-/* instruments / playground */
-.pg{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
-.pghead{display:flex;align-items:center;gap:9px;padding:11px 16px;border-bottom:1px solid var(--line);
-  background:var(--panel-2);font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dimmer)}
-.lights{display:flex;gap:5px}
-.lights i{width:8px;height:8px;border-radius:50%;background:var(--line-2);display:block}
-.lights i:first-child{background:#4a3038}
+/* playground */
+.pg{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}
+.pghead{display:flex;align-items:center;gap:9px;padding:12px 16px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-size:13px;color:var(--dim);font-weight:500}
 .pgbody{padding:21px}
-.pglabel{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--go);letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:12px}
+.pglabel{font-size:12.5px;color:var(--brand);font-weight:700;margin-bottom:12px;letter-spacing:.03em}
 .ranks{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
-.rk{appearance:none;border:1px solid var(--line-2);background:var(--bg);border-radius:9px;cursor:pointer;
+.rk{appearance:none;border:1px solid var(--line-2);background:var(--panel-2);border-radius:10px;cursor:pointer;
   padding:11px 2px 9px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer);
   transition:.16s;display:flex;flex-direction:column;align-items:center;gap:6px}
-.rk:hover{border-color:var(--dimmer);transform:translateY(-2px)}
+.rk:hover{border-color:var(--dim);transform:translateY(-2px)}
 .rk .dotm{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line-2);transition:.16s}
-.rk[aria-pressed="true"]{border-color:var(--go-dim);background:rgba(79,217,138,.09);color:var(--go)}
-.rk[aria-pressed="true"] .dotm{background:var(--go);border-color:var(--go);box-shadow:0 0 9px rgba(79,217,138,.6)}
-.rk.ink{box-shadow:inset 0 -2px 0 var(--cyan)}
-.rk:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
-.pgnote{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dimmer);margin-top:10px}
+.rk[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.rk[aria-pressed="true"] .dotm{background:var(--brand);border-color:var(--brand)}
+.rk.ink{box-shadow:inset 0 -3px 0 var(--cyan)}
+.rk:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pgnote{font-size:11.5px;color:var(--dimmer);margin-top:10px}
 .pgnote .ul{border-bottom:2px solid var(--cyan);padding-bottom:1px}
 .kctl{display:flex;flex-wrap:wrap;gap:13px;align-items:center;margin:18px 0 0;
-  padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
-.kctl label{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--dim);white-space:nowrap}
-.kctl label b{color:var(--go);font-size:14px}
-.kctl input[type=range]{flex:1;min-width:130px;accent-color:var(--go);cursor:pointer}
+  padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:var(--panel-2)}
+.kctl label{font-size:13px;color:var(--dim);white-space:nowrap}
+.kctl label b{color:var(--brand);font-size:15px}
+.kctl input[type=range]{flex:1;min-width:130px;accent-color:var(--brand);cursor:pointer}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
-.pbtn{font-family:'JetBrains Mono',monospace;font-size:10.5px;padding:6px 11px;border-radius:7px;cursor:pointer;
+.pbtn{font-size:12px;padding:7px 12px;border-radius:8px;cursor:pointer;
   border:1px solid var(--line-2);background:var(--panel);color:var(--dim);transition:.16s}
-.pbtn:hover{color:var(--go);border-color:var(--go-dim);background:var(--panel-2)}
-.pghint{margin:13px 0 0;font-size:13.3px;color:var(--dim);line-height:1.6;
-  border:1px dashed var(--line-2);border-radius:10px;padding:12px 15px;background:var(--bg)}
-.pghint b{color:var(--go);font-weight:600}
-.pghint em{color:var(--text);font-style:normal;font-family:'JetBrains Mono',monospace;font-size:12px}
+.pbtn:hover{color:var(--brand);border-color:var(--brand);background:var(--brand-soft)}
+.pghint{margin:13px 0 0;font-size:13.8px;color:var(--dim);line-height:1.6;
+  border-left:3px solid var(--brand);border-radius:0 11px 11px 0;padding:12px 15px;background:var(--panel-2)}
+.pghint b{color:var(--text);font-weight:600}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:11px;margin-top:16px}
-.mcard{border:1px solid var(--line);border-radius:11px;background:var(--bg);padding:14px 15px}
+.mcard{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:15px}
 .mtop{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
-.mname{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim)}
-.mval{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:23px;letter-spacing:-.02em}
+.mname{font-size:12.5px;color:var(--dim);font-weight:500}
+.mval{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em}
 .mcard .bar i{transition:width .45s cubic-bezier(.2,.9,.3,1)}
-.mdef{font-size:11.8px;color:var(--dimmer);margin-top:9px;line-height:1.5}
-.insight{margin-top:15px;border-left:2px solid var(--go-dim);background:var(--bg);border-radius:0 10px 10px 0;
-  padding:12px 15px;font-size:13.3px;color:#b4bccb;line-height:1.6}
-.insight b{color:var(--go);font-weight:600}
-.insight code{font-family:'JetBrains Mono',monospace;font-size:12.3px;color:var(--amber)}
+.mdef{font-size:12.3px;color:var(--dimmer);margin-top:10px;line-height:1.5}
+.insight{margin-top:15px;border:1px solid var(--line);background:var(--panel-2);border-radius:12px;
+  padding:13px 16px;font-size:13.8px;color:var(--dim);line-height:1.6}
+.insight b{color:var(--brand);font-weight:600}
+.insight code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--warn)}
 
-/* flight rules */
-.prins{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px}
-.prin{border:1px solid var(--line);border-left:2px solid var(--amber-dim);border-radius:10px;
-  background:var(--panel);padding:18px 20px;transition:.22s}
-.prin:hover{border-left-color:var(--amber);background:var(--panel-2)}
-.prin .rn{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--amber);letter-spacing:.1em;
-  margin-bottom:8px}
-.prin h4{font-size:15.5px;margin-bottom:8px}
-.prin p{font-size:13.5px;color:var(--dim);line-height:1.6}
+/* how I work */
+.prins{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.prin{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px;transition:.22s}
+.prin:hover{border-color:var(--brand-line);background:var(--panel-2)}
+.prin h4{font-size:16px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start}
+.prin h4 .n{color:var(--brand);font-family:'JetBrains Mono',monospace;font-size:13px;padding-top:2px}
+.prin p{font-size:13.8px;color:var(--dim);line-height:1.6}
 
-/* systems + commendations */
+/* toolkit + recognition */
 .kits{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:12px}
-.kit{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);padding:19px}
-.kit h4{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--go);letter-spacing:.1em;
-  text-transform:uppercase;margin-bottom:12px;font-weight:500}
+.kit{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:20px}
+.kit h4{font-size:13px;color:var(--brand);margin-bottom:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:11px}
-.award{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:11px;
-  background:var(--panel);padding:16px 17px;transition:.22s}
-.award:hover{border-color:var(--line-2);background:var(--panel-2)}
-.award .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--amber);
-  line-height:1.1;flex:none;min-width:32px}
-.award p{font-size:13.6px;color:var(--dim);line-height:1.5}
-.award p b{color:var(--text);font-weight:600;display:block;margin-bottom:2px;font-size:14px}
+.award{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;
+  background:var(--panel);padding:17px;transition:.22s}
+.award:hover{border-color:var(--line-2);transform:translateY(-2px)}
+.award .n{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;color:var(--brand);
+  line-height:1.1;flex:none;min-width:34px}
+.award p{font-size:13.8px;color:var(--dim);line-height:1.5}
+.award p b{color:var(--text);font-weight:600;display:block;margin-bottom:2px;font-size:14.5px}
 
-/* clearance */
-.verdict{border:1px solid var(--go-dim);border-radius:18px;padding:42px 32px;text-align:center;
-  background:radial-gradient(520px 230px at 50% 0%, rgba(79,217,138,.12), transparent 70%),var(--panel)}
-.verdict .stamp{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--go);margin-bottom:15px}
-.verdict h2{font-size:clamp(25px,4.2vw,38px);margin-bottom:14px}
-.verdict p{color:var(--dim);max-width:520px;margin:0 auto 24px;font-size:15px}
-.verdict .btns{justify-content:center}
-.avail{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11.5px;
-  color:var(--go);border:1px solid var(--go-dim);border-radius:999px;padding:6px 14px;
-  background:rgba(79,217,138,.07);margin-bottom:20px}
-.avail .d{width:7px;height:7px;border-radius:50%;background:var(--go);box-shadow:0 0 9px var(--go);
-  animation:pulse 2.4s ease-in-out infinite}
+/* summary */
+.verdict{border:1px solid var(--line);border-radius:20px;padding:40px 32px;
+  background:linear-gradient(170deg, var(--brand-soft), transparent 55%), var(--panel);box-shadow:var(--shadow)}
+.sumline{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
+.verdict h2{font-size:clamp(24px,4vw,34px);margin-bottom:13px}
+.verdict p{color:var(--dim);max-width:560px;font-size:15.5px;margin-bottom:22px}
+.avail{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+  color:var(--ok);border:1px solid var(--ok-line);border-radius:999px;padding:6px 14px;
+  background:color-mix(in srgb, var(--ok) 9%, transparent);margin-bottom:18px}
+.avail .d{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 
 footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 .fin{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
-  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dimmer)}
+  font-size:13px;color:var(--dimmer)}
 .fin a{color:var(--dim);text-decoration:none;transition:.18s}
-.fin a:hover{color:var(--go)}
-.flinks{display:flex;gap:15px;flex-wrap:wrap}
+.fin a:hover{color:var(--brand)}
+.flinks{display:flex;gap:16px;flex-wrap:wrap}
 
-/* ========== COMMAND PALETTE ========== */
-#pal{position:fixed;inset:0;z-index:190;background:rgba(5,7,13,.72);backdrop-filter:blur(5px);
-  display:none;align-items:flex-start;justify-content:center;padding-top:14vh}
+/* palette */
+#pal{position:fixed;inset:0;z-index:190;background:rgba(5,7,13,.6);backdrop-filter:blur(5px);
+  display:none;align-items:flex-start;justify-content:center;padding-top:13vh}
 #pal.on{display:flex}
-.palbox{width:min(560px,92vw);border:1px solid var(--line-2);border-radius:14px;background:var(--panel);
-  overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.palbox{width:min(540px,92vw);border:1px solid var(--line-2);border-radius:16px;background:var(--panel);
+  overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.5)}
 #palin{width:100%;border:0;outline:0;background:var(--panel-2);color:var(--text);padding:16px 18px;
-  font-family:'JetBrains Mono',monospace;font-size:14px;border-bottom:1px solid var(--line)}
+  font-size:15px;border-bottom:1px solid var(--line);font-family:inherit}
 #palin::placeholder{color:var(--dimmer)}
 #pallist{max-height:46vh;overflow-y:auto;padding:6px}
 .pitem{display:flex;gap:12px;align-items:center;padding:10px 13px;border-radius:9px;cursor:pointer;
-  font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--dim)}
-.pitem .ic{color:var(--dimmer);font-size:11px;min-width:52px}
-.pitem .hint{margin-left:auto;font-size:10.5px;color:var(--dimmer)}
+  font-size:14px;color:var(--dim)}
+.pitem .ic{color:var(--dimmer);font-size:11.5px;min-width:46px;font-family:'JetBrains Mono',monospace}
 .pitem.sel,.pitem:hover{background:var(--panel-2);color:var(--text)}
-.pitem.sel .ic{color:var(--go)}
-.palfoot{padding:9px 15px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;
-  font-size:10.5px;color:var(--dimmer);display:flex;gap:16px}
+.pitem.sel .ic{color:var(--brand)}
+.palfoot{padding:9px 15px;border-top:1px solid var(--line);font-size:11.5px;color:var(--dimmer);display:flex;gap:16px}
 
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;pointer-events:none;
-  background:var(--go);color:#04210f;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
-  padding:11px 20px;border-radius:9px;z-index:195;transition:.26s;box-shadow:0 10px 32px rgba(79,217,138,.3);
+  background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;
+  padding:12px 20px;border-radius:11px;z-index:195;transition:.26s;box-shadow:var(--shadow);
   max-width:90vw;text-align:center}
 #toast.on{opacity:1;transform:translate(-50%,0)}
-#toast.amber{background:var(--amber);color:#2a1d04;box-shadow:0 10px 32px rgba(240,176,66,.3)}
 
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.3,1)}
 .reveal.in{opacity:1;transform:none}
 
-@media(max-width:900px){
-  .navlinks{display:none}
-  .station{grid-template-columns:1fr;gap:10px}
-  .station .gobadge{justify-self:start}
-}
-@media(max-width:760px){
-  #sndpin,#palpin{display:none}
-  .navin{gap:10px}
-}
+@media(max-width:1439px){ #todo{display:none} }
 @media(max-width:860px){
+  .navlinks{display:none}
   .herogrid{grid-template-columns:1fr;gap:22px}
   .crew{display:contents}
-  .crewtop{order:-1;display:flex;gap:13px;align-items:center}
-  .patch{max-width:92px;margin:0;flex:none}
-  .photo{width:104px;flex:none;border-radius:11px}
-  .photo .tag{display:none}
+  .photo{order:-1;width:120px;border-radius:14px}
   .facts{order:5;margin-top:0}
-  .launchline{font-size:11px;line-height:1.9}
-  header{padding:38px 0 16px}
-  section{padding:52px 0}
+  header{padding:34px 0 14px}
+  section{padding:50px 0}
   .panel,.build,.verdict{padding:20px}
-  .verdict{padding:32px 20px}
-  .jobhead .when{margin-left:0}
   .rrow{grid-template-columns:1fr;gap:3px}
 }
 @media(max-width:620px){
@@ -422,49 +390,49 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </style>
 </head>
 <body>
-
-<canvas id="stars"></canvas>
 <div class="veil"></div>
 
 <!-- INTRO -->
 <div id="intro">
   <div class="ibox">
-    <div class="ititle">MISSION MOHANRAM-01</div>
-    <div class="isub">pre-launch sequence · all stations report</div>
-    <div id="ilines"></div>
-    <div class="ifinal" id="ifinal">▸ FLIGHT DIRECTOR: CLEARED TO SHIP</div>
+    <div class="ask" id="iask">
+      <div class="avatar you">HR</div>
+      <div class="askt">Tell me about Mohanram K — should we talk to him?</div>
+    </div>
+    <div class="ireply" id="ireply">
+      <div class="avatar ai">M</div>
+      <div class="ibody">
+        <div class="say">Looking through his CV and projects…</div>
+        <div id="isteps"></div>
+        <div class="idone" id="idone">Here's everything I found ↓</div>
+      </div>
+    </div>
   </div>
 </div>
-<button id="skip">skip intro →</button>
-
-<div id="rocket">
-  <svg width="34" height="74" viewBox="0 0 34 74" fill="none">
-    <path d="M17 2c6 8 9 17 9 26v18H8V28c0-9 3-18 9-26z" fill="#e9eef7"/>
-    <path d="M17 2c3 8 4.5 17 4.5 26v18H17V2z" fill="#aeb8c9"/>
-    <circle cx="17" cy="24" r="4.4" fill="#6fd3ff"/>
-    <path d="M8 38 2 52h6V38zM26 38l6 14h-6V38z" fill="#ff6b5a"/>
-    <g class="flame"><path d="M11 46h12l-6 20-6-20z" fill="#f0b042"/><path d="M14 46h6l-3 13-3-13z" fill="#fff3d6"/></g>
-  </svg>
-</div>
+<button id="skip">skip →</button>
 
 <div id="prog"></div>
 
 <nav>
   <div class="navin">
-    <div class="brand"><span class="dot"></span>MOHANRAM-01</div>
+    <div class="brand">
+      <span class="bk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4.5 4.5L19 7"/></svg></span>
+      Mohanram K
+    </div>
     <div class="navlinks">
-      <a href="#poll">stations</a>
-      <a href="#telemetry">telemetry</a>
-      <a href="#log">flight log</a>
-      <a href="#payload">payload</a>
-      <a href="#instruments">instruments</a>
-      <a href="#rules">flight rules</a>
+      <a href="#strengths">What I do</a>
+      <a href="#numbers">Numbers</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#demo">Try it</a>
+      <a href="#how">How I work</a>
     </div>
     <div class="navright">
+      <button class="pin" id="themepin" title="Switch light / dark">
+        <svg id="themeicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
       <button class="pin" id="eggpin" title="Hidden things to find">◆ <b id="eggn">0</b>/7</button>
-      <button class="pin" id="sndpin" title="Mission audio">SND <b id="sndstate">OFF</b></button>
-      <button class="pin" id="palpin" title="Command palette">⌘K</button>
-      <a class="navcta" href="#clear">hire →</a>
+      <a class="navcta" href="#contact">Get in touch</a>
     </div>
   </div>
 </nav>
@@ -472,23 +440,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 <div class="wrap">
 
 <header>
-  <div class="statusbar">
-    <span class="chip"><b>flight</b> MOHANRAM-01</span>
-    <span class="chip"><b>status</b> <span style="color:var(--go)">NOMINAL</span></span>
-    <span class="chip"><b>MET</b> <span id="met">T+06:02:00</span></span>
-    <span class="chip"><b>ground</b> <span id="clock">—</span> IST</span>
+  <div class="chatline">
+    <div class="avatar you">HR</div>
+    <div class="askt">Tell me about Mohanram K — should we talk to him?</div>
   </div>
 
   <div class="herogrid">
     <div>
-      <div class="eyebrow">flight deck · crew of one</div>
-      <h1>I decide whether<br><span class="grad">your AI is cleared</span><br>to ship.</h1>
-      <p class="lede">I'm Mohanram — an <b>AI Quality Engineer</b> with 6+ years in test engineering. I build the evaluation harnesses, agent test infrastructure and telemetry that turn <em>"the demo looked great"</em> into a number you can defend in a go/no-go call.</p>
-      <p class="sub">Currently sole quality &amp; observability owner for an enterprise PLM product at Centric Software, holding the quality bar for an AWS Bedrock RAG search experience — and flight director for a production-deployed multi-agent testing marketplace on LangGraph.</p>
+      <div class="steplabel"><span>✦</span> Short answer</div>
+      <h1>I make sure AI products<br><span class="hl">actually work</span><br>before customers see them.</h1>
+      <p class="lede">I'm Mohanram — an <b>AI Quality Engineer</b> with 6+ years in software testing. Companies are shipping AI features fast, and most of them can't tell you how good those features really are. I build the systems that measure it, so "the demo looked great" becomes a number you can trust.</p>
+      <p class="sub">Right now I'm the only person responsible for quality on an enterprise product at Centric Software — including its AI-powered search — and I designed and built a testing platform that uses AI agents to test other software.</p>
       <div class="btns">
         <a class="btn primary" href="Mohanram_K_Resume.pdf" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Flight record
+          Download CV
         </a>
         <button class="btn" id="copymail">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
@@ -503,149 +469,104 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
           GitHub
         </a>
       </div>
-      <p class="launchline">hold <kbd>SPACE</kbd> to launch · press <kbd>/</kbd> for commands · <span style="color:var(--amber)">7 things hidden on this page</span></p>
+      <p class="hint">Press <kbd>/</kbd> to jump anywhere · <span style="color:var(--warn)">7 small things are hidden on this page</span></p>
     </div>
 
     <div class="crew">
-      <div class="crewtop">
-      <svg class="patch" id="patch" viewBox="0 0 200 200" role="img" aria-label="Mission patch MOHANRAM-01">
-        <defs>
-          <linearGradient id="pg1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#111826"/><stop offset="1" stop-color="#05070d"/>
-          </linearGradient>
-        </defs>
-        <circle cx="100" cy="100" r="94" fill="url(#pg1)" stroke="#4fd98a" stroke-width="2.5"/>
-        <circle cx="100" cy="100" r="84" fill="none" stroke="#26324a" stroke-width="1"/>
-        <ellipse cx="100" cy="104" rx="66" ry="26" fill="none" stroke="#6fd3ff" stroke-width="1.6" opacity=".75" transform="rotate(-22 100 104)"/>
-        <ellipse cx="100" cy="104" rx="66" ry="26" fill="none" stroke="#4fd98a" stroke-width="1.2" opacity=".45" transform="rotate(26 100 104)"/>
-        <circle cx="100" cy="100" r="19" fill="#0b1018" stroke="#4fd98a" stroke-width="1.6"/>
-        <circle cx="100" cy="100" r="6" fill="#f0b042"/>
-        <g fill="#e9eef7">
-          <circle cx="44" cy="54" r="1.7"/><circle cx="157" cy="63" r="1.4"/><circle cx="62" cy="150" r="1.5"/>
-          <circle cx="146" cy="141" r="1.8"/><circle cx="100" cy="34" r="1.3"/>
-        </g>
-        <path id="arcT" d="M100 100 m-70 0 a70 70 0 0 1 140 0" fill="none"/>
-        <text font-family="JetBrains Mono, monospace" font-size="13.5" font-weight="700" fill="#4fd98a" letter-spacing="3.2">
-          <textPath href="#arcT" startOffset="50%" text-anchor="middle">MOHANRAM-01</textPath>
-        </text>
-        <text x="100" y="166" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8d97ad"
-              text-anchor="middle" letter-spacing="2.4">AI QUALITY · 2026</text>
-      </svg>
-
-      <div class="photo">
-        <img src="me.jpg" alt="Portrait of Mohanram K">
-        <span class="tag">crew · chennai, IN</span>
-      </div>
-      </div>
+      <div class="photo"><img src="me.jpg" alt="Photo of Mohanram K"></div>
       <dl class="facts">
-        <div class="frow"><dt>exp</dt><dd>6+ yrs engineering quality</dd></div>
-        <div class="frow"><dt>now</dt><dd>AI quality — <span class="g">RAG + agents</span></dd></div>
-        <div class="frow"><dt>base</dt><dd>Chennai, IN · open to remote</dd></div>
-        <div class="frow"><dt>lang</dt><dd>Python · Ruby · Java · SQL</dd></div>
-        <div class="frow"><dt>stack</dt><dd>Bedrock · LangGraph · Playwright</dd></div>
+        <div class="frow"><dt>Experience</dt><dd>6+ years</dd></div>
+        <div class="frow"><dt>Focus</dt><dd><span class="g">AI quality &amp; testing</span></dd></div>
+        <div class="frow"><dt>Based in</dt><dd>Chennai, India · open to remote</dd></div>
+        <div class="frow"><dt>Codes in</dt><dd>Python · Ruby · Java · SQL</dd></div>
+        <div class="frow"><dt>Notice</dt><dd>Open to conversations now</dd></div>
       </dl>
     </div>
   </div>
 </header>
 
-<section id="poll">
+<section id="strengths">
   <div class="shead reveal">
-    <div class="snum">station 01 · go / no-go</div>
-    <h2>All stations, report in</h2>
-    <p>Four systems have to be GO before anything ships. These are the ones I'm responsible for — and the first two are where most teams are still flying blind.</p>
+    <h2>What I actually do</h2>
+    <p>Four areas. The first two are new skills that most testing teams don't have yet — which is why companies are hiring for them.</p>
+    <div class="plain">In plain terms: <b>when a company builds an AI feature, somebody has to prove it gives good answers.</b> That's my job — and unlike normal software, you can't just check whether the output matches an expected value.</div>
   </div>
-  <div class="poll reveal">
-    <div class="pollhead">
-      <span class="lights"><i></i><i></i><i></i></span>
-      <span>poll.go_nogo — pre-ship readiness</span>
-      <span class="fd">FLIGHT DIRECTOR: GO</span>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+      <h3>Testing AI search &amp; answers</h3>
+      <p>I built a system that scores an AI's answers automatically — checking whether each answer is supported by the documents it found, and whether the right documents came up at all.</p>
+      <div class="tagrow"><span class="tag">RAG evaluation</span><span class="tag">LLM-as-a-Judge</span><span class="tag">search relevance</span><span class="tag">Python</span></div>
     </div>
-
-    <div class="station">
-      <div class="stname">RETRIEVAL<span>rag &amp; search quality</span></div>
-      <div class="stdesc">A custom Python evaluation harness using LLM-as-a-Judge, scoring retrieval and generation against configurable, structured criteria instead of gut feel.
-        <div class="tagrow"><span class="tag">Precision@K</span><span class="tag">Recall@K</span><span class="tag">MRR</span><span class="tag">nDCG</span><span class="tag">faithfulness</span><span class="tag">groundedness</span></div>
-      </div>
-      <button class="gobadge" data-go>GO</button>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4 6.3 15.8M12 7.4l5.7 8.4M7.4 18h9.2"/></svg></div>
+      <h3>Building AI agents that test software</h3>
+      <p>I designed and shipped a platform where several AI agents work together to test software — one plans, one runs the tests, one checks the result. It's live in production.</p>
+      <div class="tagrow"><span class="tag">LangGraph</span><span class="tag">multi-agent</span><span class="tag">AWS Bedrock</span><span class="tag">MCP</span></div>
     </div>
-
-    <div class="station">
-      <div class="stname">AGENTS<span>agentic ai systems</span></div>
-      <div class="stdesc">Architected and shipped a production-deployed Agentic AI Testing Marketplace on LangGraph — multi-agent orchestration coordinating AI agents across real testing workflows.
-        <div class="tagrow"><span class="tag">LangGraph</span><span class="tag">multi-agent</span><span class="tag">AWS Bedrock</span><span class="tag">MCP</span><span class="tag">agent eval</span></div>
-      </div>
-      <button class="gobadge" data-go>GO</button>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Test automation at scale</h3>
+      <p>Writing software that tests other software automatically, so a team doesn't check the same thing by hand every release. I've built and maintained 32,000+ of these automated checks.</p>
+      <div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium</span><span class="tag">API testing</span><span class="tag">Docker</span></div>
     </div>
-
-    <div class="station">
-      <div class="stname">AUTOMATION<span>test infrastructure</span></div>
-      <div class="stdesc">Modular UI, API and integration frameworks across Ruby, Java and Python — built to be trusted, not merely to exist. Automation nobody believes is just slower manual testing.
-        <div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium</span><span class="tag">Page Object Model</span><span class="tag">API testing</span><span class="tag">Docker</span></div>
-      </div>
-      <button class="gobadge" data-go>GO</button>
-    </div>
-
-    <div class="station">
-      <div class="stname">TELEMETRY<span>observability &amp; ci</span></div>
-      <div class="stdesc">Quality doesn't stop at the merge. Production behaviour stays visible through CloudWatch and AWS-native tooling, and CI feedback loops stay short enough to act on.
-        <div class="tagrow"><span class="tag">CloudWatch</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Kubernetes</span><span class="tag">EKS</span></div>
-      </div>
-      <button class="gobadge" data-go>GO</button>
+    <div class="card reveal">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3 7 4-16 3 9h4"/></svg></div>
+      <h3>Monitoring live products</h3>
+      <p>Testing tells you what you checked before release. Monitoring tells you what's actually happening once real customers are using it. I set up both.</p>
+      <div class="tagrow"><span class="tag">AWS CloudWatch</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Kubernetes</span></div>
     </div>
   </div>
 </section>
 
-<section id="telemetry">
+<section id="numbers">
   <div class="shead reveal">
-    <div class="snum">station 02 · telemetry</div>
-    <h2>Numbers, with definitions attached</h2>
-    <p>A metric without a definition is a vibe. Every readout below says what it measures and where it came from — the same rule I apply to the AI systems I evaluate.</p>
+    <h2>Numbers that back it up</h2>
+    <p>Every figure below says exactly what it measures and where it came from — because a number without a definition isn't worth much.</p>
   </div>
   <div class="metrics">
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">32K<em>+</em></div><div class="l">Automated regression tests built and maintained</div><div class="bar"><i data-w="100"></i></div><div class="src">src: freshworks · 2022–2026</div></div>
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">95<em>%+</em></div><div class="l">Regression coverage sustained across SaaS modules</div><div class="bar"><i data-w="95"></i></div><div class="src">src: freshworks · sustained</div></div>
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">75<em>%</em></div><div class="l">Manual testing effort removed by automation</div><div class="bar"><i data-w="75"></i></div><div class="src">src: freshworks · measured</div></div>
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">40<em>%</em></div><div class="l">Faster test development via AI-assisted workflows</div><div class="bar"><i data-w="40"></i></div><div class="src">src: cursor ai + MCP context</div></div>
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">60<em>min</em></div><div class="l">Cut from every CI run through pipeline optimisation</div><div class="bar"><i data-w="62"></i></div><div class="src">src: jenkins + github actions</div></div>
-    <div class="metric reveal"><div class="mhead"><span class="mstat">NOMINAL</span></div><div class="v">4<em>×</em></div><div class="l">Consecutive quarters as Best Individual Contributor</div><div class="bar"><i data-w="88"></i></div><div class="src">src: freshworks awards</div></div>
+    <div class="metric reveal"><div class="v">32,000<em>+</em></div><div class="l">Automated tests I built and kept running</div><div class="bar"><i data-w="100"></i></div><div class="src">At Freshworks, 2022–2026</div></div>
+    <div class="metric reveal"><div class="v">95<em>%+</em></div><div class="l">Of the product covered by automated testing, kept up as it changed</div><div class="bar"><i data-w="95"></i></div><div class="src">At Freshworks, sustained</div></div>
+    <div class="metric reveal"><div class="v">75<em>%</em></div><div class="l">Less manual testing work needed, after automation took over</div><div class="bar"><i data-w="75"></i></div><div class="src">At Freshworks, measured</div></div>
+    <div class="metric reveal"><div class="v">40<em>%</em></div><div class="l">Faster to write new tests, using AI tools in my own workflow</div><div class="bar"><i data-w="40"></i></div><div class="src">Using Cursor AI</div></div>
+    <div class="metric reveal"><div class="v">1<em>hour</em></div><div class="l">Cut from every automated test run, so developers get answers sooner</div><div class="bar"><i data-w="62"></i></div><div class="src">Jenkins + GitHub Actions</div></div>
+    <div class="metric reveal"><div class="v">4<em>×</em></div><div class="l">Quarters in a row named Best Individual Contributor</div><div class="bar"><i data-w="88"></i></div><div class="src">Freshworks awards</div></div>
   </div>
 </section>
 
-<section id="log">
+<section id="experience">
   <div class="shead reveal">
-    <div class="snum">station 03 · flight log</div>
-    <h2>Six years, three missions</h2>
-    <p>Insurance QA → SaaS automation at scale → owning quality for AI systems. Open a black box to see what each claim measures and how to verify it.</p>
+    <h2>Where I've worked</h2>
+    <p>Insurance testing → large-scale automation at a SaaS company → owning quality for AI products. Open "How to check this" under any role to see what the claims mean and how to verify them.</p>
   </div>
 
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-p="p1">Galent <span class="yr">2026→now</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p2">Freshworks <span class="yr">2022→26</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-p="p3">Cognizant <span class="yr">2020→22</span></button>
+    <button class="tab" role="tab" aria-selected="true" data-p="p1">Galent <span class="yr">2026–now</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p2">Freshworks <span class="yr">2022–26</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-p="p3">Cognizant <span class="yr">2020–22</span></button>
   </div>
 
   <div class="panel on" id="p1" role="tabpanel">
     <div class="jobhead">
       <div class="mono-badge">G</div>
       <div><h3>Senior AI Engineer — Quality</h3>
-        <div class="co">Galent · deputed to Centric Software · Chennai</div></div>
+        <div class="co">Galent, working with the client Centric Software · Chennai</div></div>
       <div class="when">Jun 2026 — present</div>
     </div>
     <ul>
-      <li><b>Sole quality engineering owner</b> for a Product Lifecycle Management (PLM) product — quality strategy, validation and product reliability all land on my desk.</li>
-      <li>Own quality for an AI-powered <b>enterprise search built on an AWS Bedrock RAG pipeline</b>, evaluating retrieval quality, search relevance and generated responses.</li>
-      <li>Designed and implemented a <b>custom Python evaluation harness</b> using LLM-as-a-Judge, with configurable scoring parameters and structured evaluation criteria.</li>
-      <li>Evaluate across context &amp; answer relevance, faithfulness/groundedness, correctness, and ranking measures — <b>Precision@K, Recall@K, MRR, nDCG</b>.</li>
-      <li>Maintain product observability with <b>Amazon CloudWatch</b> and AWS-native tooling for visibility into system behaviour and quality signals.</li>
-      <li>Architected and shipped a <b>production-deployed Agentic AI Testing Marketplace</b> on LangGraph with multi-agent orchestration.</li>
-      <li><b>Invited speaker</b> at a SWARM AI community event to present the marketplace and share engineering insights on agentic AI testing.</li>
+      <li><b>The only quality engineer</b> on a large product used to manage how companies design and make their products. Strategy, testing and release decisions all sit with me.</li>
+      <li>Responsible for the quality of its <b>AI-powered search</b> — checking whether it finds the right documents and whether its answers are actually correct.</li>
+      <li>Designed and built a <b>system that scores those AI answers automatically</b>, using another AI model as the judge against clear, written criteria.</li>
+      <li>Measure answers for accuracy and whether they're supported by real source documents, and measure search for whether the best results appear near the top.</li>
+      <li>Set up <b>live monitoring</b> with Amazon CloudWatch so problems show up in production, not just in testing.</li>
+      <li>Designed and shipped an <b>AI agent platform that tests software</b> — now running in production.</li>
+      <li><b>Invited to speak</b> at a SWARM AI community event about that platform.</li>
     </ul>
-    <details class="bb"><summary><span class="arw">▸</span> black box — "sole quality owner" &amp; RAG evaluation</summary>
+    <details class="pf"><summary><span class="arw">▸</span> How to check this</summary>
       <div class="rin"><dl>
-        <div class="rrow"><dt>claim</dt><dd>Sole Quality &amp; Observability Engineer for the PLM product.</dd></div>
-        <div class="rrow"><dt>means</dt><dd>There is no QA team behind me. Test strategy, the evaluation harness, the CI gates, the CloudWatch dashboards and the release call are all mine to design and defend.</dd></div>
-        <div class="rrow"><dt>metrics</dt><dd>Retrieval scored with Precision@K, Recall@K, MRR, nDCG. Generation scored for faithfulness/groundedness, context and answer relevance, correctness.</dd></div>
-        <div class="rrow"><dt>verify</dt><dd>Ask me why I chose structured scoring criteria over free-form judging, and how I keep a non-deterministic judge reproducible. I'll walk you through the harness.</dd></div>
+        <div class="rrow"><dt>The claim</dt><dd>I'm the only quality engineer on the product.</dd></div>
+        <div class="rrow"><dt>What it means</dt><dd>There's no QA team behind me. The test strategy, the scoring system, the release checks and the monitoring dashboards are all mine to design and defend.</dd></div>
+        <div class="rrow"><dt>Ask me</dt><dd>Why I score AI answers against written criteria instead of letting a model judge freely — and how I keep results consistent when the judge is itself an AI. I'll walk you through it.</dd></div>
       </dl></div>
     </details>
   </div>
@@ -657,21 +578,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
       <div class="when">2022 — Jun 2026</div>
     </div>
     <ul>
-      <li>Architected a <b>modular automation framework</b> for UI, API and integration testing — Ruby, Java, Selenium WebDriver and Playwright — across SaaS product modules.</li>
-      <li>Built and maintained <b>32K+ automated regression test cases</b> while sustaining <b>95%+ regression coverage</b>; cut manual testing effort by <b>75%</b>.</li>
-      <li>Improved test development efficiency ~<b>40%</b> using AI-assisted workflows with Cursor AI and MCP-based context management.</li>
-      <li>Optimised Jenkins and GitHub Actions pipelines, removing roughly <b>an hour per run</b>.</li>
-      <li>Led the framework upgrade from <b>Ruby 2.5.1 → 3.2.2</b> and coordinated end-to-end validation during Rails upgrades.</li>
-      <li>Containerised UI and API frameworks with Docker — onboarding <b>60% faster</b>.</li>
-      <li>Owned feature validation, exploratory testing and release sign-off; performance and security testing with <b>Locust</b> and <b>Burp Suite</b>.</li>
-      <li>Contributed to AI-powered product workflows including LLM-assisted test generation and <b>RAG-based defect analysis</b>.</li>
+      <li>Built the <b>testing framework</b> used across several products, in Ruby, Java and Python.</li>
+      <li>Built and maintained <b>32,000+ automated tests</b>, keeping <b>95%+ of the product covered</b>, and cut manual testing work by <b>75%</b>.</li>
+      <li>Made the team roughly <b>40% faster</b> at writing tests by bringing AI coding tools into the workflow.</li>
+      <li>Sped up the automated test runs by about <b>an hour each</b>, so developers found out about problems sooner.</li>
+      <li>Led a major upgrade of the whole testing framework to a new version of Ruby, and checked nothing broke across the product range.</li>
+      <li>Packaged the test setup with Docker so new engineers could start <b>60% faster</b>.</li>
+      <li>Owned release sign-off, plus performance and security testing.</li>
+      <li>Worked on early AI features, including using AI to help write tests and to analyse bugs.</li>
     </ul>
-    <details class="bb"><summary><span class="arw">▸</span> black box — 32K+ tests / 95% coverage / 75% effort</summary>
+    <details class="pf"><summary><span class="arw">▸</span> How to check this</summary>
       <div class="rin"><dl>
-        <div class="rrow"><dt>32K+</dt><dd>Automated regression cases across the suite I architected and maintained — kept green through a Ruby major-version upgrade and Rails upgrades.</dd></div>
-        <div class="rrow"><dt>95%+</dt><dd>Coverage <em>sustained</em>, not peaked. The hard part of a number like this is holding it while the product keeps moving.</dd></div>
-        <div class="rrow"><dt>75%</dt><dd>Reduction in manual regression effort — cycle effort before vs after the suite took over the repeated passes.</dd></div>
-        <div class="rrow"><dt>verify</dt><dd>References at Freshworks can confirm the suite size and the Ruby 2.5.1 → 3.2.2 migration, which carried an org-wide award.</dd></div>
+        <div class="rrow"><dt>32,000+</dt><dd>Automated tests in the suite I built and maintained — kept working through a major upgrade, which is the hard part.</dd></div>
+        <div class="rrow"><dt>95%+</dt><dd>Coverage <em>kept up over time</em>, not hit once. Holding it while the product keeps changing is the real work.</dd></div>
+        <div class="rrow"><dt>75%</dt><dd>How much manual testing effort disappeared once automation took over the repetitive checks.</dd></div>
+        <div class="rrow"><dt>Ask</dt><dd>My references at Freshworks can confirm the suite size and the Ruby upgrade, which won a company-wide award.</dd></div>
       </dl></div>
     </details>
   </div>
@@ -683,108 +604,100 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
       <div class="when">2020 — 2022</div>
     </div>
     <ul>
-      <li>Functional, API, database and UAT testing across the SDLC — planning, execution, defect triage and release validation.</li>
-      <li>Validated <b>insurance workflow applications</b> supporting Zurich Insurance Group.</li>
-      <li>API testing with SOAP UI; worked directly with development and business teams in Agile/Scrum delivery.</li>
+      <li>Tested insurance software end to end — planning the tests, running them, tracking bugs and signing off releases.</li>
+      <li>Worked on applications supporting <b>Zurich Insurance Group</b>.</li>
+      <li>Worked directly with developers and business teams in an Agile team.</li>
     </ul>
-    <details class="bb"><summary><span class="arw">▸</span> black box — why this still matters</summary>
+    <details class="pf"><summary><span class="arw">▸</span> Why this still matters</summary>
       <div class="rin"><dl>
-        <div class="rrow"><dt>context</dt><dd>Insurance workflows are unforgiving: regulated, high-consequence, full of business rules nobody wrote down.</dd></div>
-        <div class="rrow"><dt>carried</dt><dd>It's where I learned to interrogate a requirement before trusting it — the same instinct I now point at model outputs that look confident and plausible.</dd></div>
+        <div class="rrow"><dt>Context</dt><dd>Insurance software is unforgiving — regulated, high-stakes, and full of rules nobody wrote down.</dd></div>
+        <div class="rrow"><dt>What I kept</dt><dd>It taught me to question a requirement before trusting it — the same habit I now apply to AI answers that sound confident and turn out to be wrong.</dd></div>
       </dl></div>
     </details>
   </div>
 </section>
 
-<section id="payload">
+<section id="projects">
   <div class="shead reveal">
-    <div class="snum">station 04 · payload</div>
-    <h2>What I put into orbit</h2>
-    <p>Three systems I architected end to end, plus the infrastructure underneath them.</p>
+    <h2>Things I've built</h2>
+    <p>Three systems I designed and built from scratch. Two of them are running in production; one is open source and you can read the code.</p>
   </div>
 
   <div class="build reveal">
-    <div class="bhead"><h3>Agentic AI Testing Marketplace</h3><span class="pill">PRODUCTION</span><span class="pill amber">CONFERENCE TALK</span></div>
-    <p style="color:var(--dim);font-size:14.8px">A multi-agent platform that orchestrates AI agents across software testing workflows — architected and implemented with LangGraph.</p>
+    <div class="bhead"><h3>A platform where AI agents test software</h3><span class="pill">Live in production</span><span class="pill violet">I spoke about it publicly</span></div>
+    <p style="color:var(--dim);font-size:15px">Several AI agents working together to test software — one plans the work, another runs it, another checks the result.</p>
     <div class="bgrid">
-      <div class="bcell"><h4>what it does</h4><p>Coordinates specialised AI agents across the testing lifecycle, so the agent that plans isn't the agent that executes or judges the result.</p></div>
-      <div class="bcell"><h4>what I owned</h4><p>Architecture and implementation — agent graph design, orchestration, and getting it to production rather than a notebook demo.</p></div>
-      <div class="bcell"><h4>hardest trade-off</h4><p>Agents are non-deterministic; test results must be defensible. The system favours structured, inspectable steps over clever autonomy, so a failure traces to a decision rather than to vibes.</p></div>
-      <div class="bcell"><h4>shown publicly</h4><p>Presented as an invited speaker at a <b style="color:var(--text)">SWARM AI</b> community event.</p></div>
+      <div class="bcell"><h4>What it does</h4><p>Splits testing across specialist AI agents, so the agent that decides what to test isn't the same one that judges whether it passed.</p></div>
+      <div class="bcell"><h4>My role</h4><p>I designed and built it — the structure, how the agents hand work to each other, and getting it running in production rather than staying a demo.</p></div>
+      <div class="bcell"><h4>The hard part</h4><p>AI agents don't do the same thing twice, but test results have to be trustworthy. So the system favours clear, inspectable steps over clever automation — when something fails, you can see exactly which decision caused it.</p></div>
+      <div class="bcell"><h4>Shown publicly</h4><p>Presented as an invited speaker at a <b style="color:var(--text)">SWARM AI</b> community event.</p></div>
     </div>
-    <div class="tagrow" style="margin-top:14px"><span class="tag">LangGraph</span><span class="tag">Python</span><span class="tag">multi-agent orchestration</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
-    <details class="bb"><summary><span class="arw">▸</span> black box — repository &amp; proof</summary>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">LangGraph</span><span class="tag">Python</span><span class="tag">multi-agent</span><span class="tag">AWS</span><span class="tag">Docker</span></div>
+  </div>
+
+  <div class="build reveal">
+    <div class="bhead"><h3>A system that scores AI answers automatically</h3><span class="pill">In daily use</span></div>
+    <p style="color:var(--dim);font-size:15px">The quality check behind the AI search on an enterprise product — it grades both the documents found and the answer written from them.</p>
+    <div class="bgrid">
+      <div class="bcell"><h4>The problem</h4><p>With normal software you check the output against a known correct answer. With AI there isn't one — the same question can be answered well in many different ways.</p></div>
+      <div class="bcell"><h4>How it works</h4><p>Another AI model acts as the judge, scoring each answer against written criteria instead of a vague impression — so you get a score that can be repeated and explained.</p></div>
+      <div class="bcell"><h4>What it checks</h4><p>Whether the answer is actually supported by the source documents, whether it's relevant to the question, and whether the most useful documents appeared near the top of the results.</p></div>
+      <div class="bcell"><h4>Why it matters</h4><p>It turns "search feels better now" into a number a release decision can rest on — and catches problems a quick human check would miss.</p></div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">AWS Bedrock</span><span class="tag">LLM-as-a-Judge</span><span class="tag">CloudWatch</span></div>
+  </div>
+
+  <div class="build reveal">
+    <div class="bhead"><h3>Knowledge Assistant evaluation suite</h3><span class="pill violet">Open source — read the code</span></div>
+    <p style="color:var(--dim);font-size:15px">A test suite for an AI assistant, combining ordinary software checks with AI-specific quality scoring.</p>
+    <div class="bgrid">
+      <div class="bcell"><h4>Two layers</h4><p>The first layer catches ordinary breakages. The second catches answers that look perfectly well-formed but are simply wrong.</p></div>
+      <div class="bcell"><h4>Why both</h4><p>An AI answer can be confident, well-written and completely unsupported. Normal software checks wave that straight through.</p></div>
+      <div class="bcell"><h4>Read it yourself</h4><p>It's a public repository — the structure, the choices and the tests are all open to inspection.</p></div>
+    </div>
+    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">RAGAS</span><span class="tag">regression testing</span></div>
+    <details class="pf"><summary><span class="arw">▸</span> Where to find it</summary>
       <div class="rin"><dl>
-        <div class="rrow"><dt>repo</dt><dd><a href="https://github.com/galentmarketplace/ai-testing-marketplace" target="_blank" rel="noopener" style="color:var(--go)">github.com/galentmarketplace/ai-testing-marketplace</a></dd></div>
-        <div class="rrow"><dt>verify</dt><dd>Ask about the agent graph topology and where I put the human gate — the part most agent demos skip.</dd></div>
-      </dl></div>
-    </details>
-  </div>
-
-  <div class="build reveal">
-    <div class="bhead"><h3>RAG Evaluation Harness</h3><span class="pill">IN SERVICE</span></div>
-    <p style="color:var(--dim);font-size:14.8px">A custom Python harness that scores an AWS Bedrock RAG search pipeline on retrieval <em>and</em> generation — the quality gate for an enterprise PLM search experience.</p>
-    <div class="bgrid">
-      <div class="bcell"><h4>the problem</h4><p>You cannot assert <code class="mono" style="font-size:12.5px;color:var(--amber)">assertEquals</code> on a generated answer. Deterministic tests can't tell you whether a RAG response is grounded, relevant or correct.</p></div>
-      <div class="bcell"><h4>the approach</h4><p>LLM-as-a-Judge with configurable scoring parameters and structured evaluation criteria — so the output is a reproducible score, not an opinion.</p></div>
-      <div class="bcell"><h4>what it measures</h4><p>Retrieval: Precision@K, Recall@K, MRR, nDCG. Generation: faithfulness, groundedness, context and answer relevance, correctness.</p></div>
-      <div class="bcell"><h4>why it matters</h4><p>It turns "search feels better now" into a number a release decision can rest on — and catches regressions a human spot-check would wave through.</p></div>
-    </div>
-    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">AWS Bedrock</span><span class="tag">LLM-as-a-Judge</span><span class="tag">retrieval metrics</span><span class="tag">CloudWatch</span></div>
-  </div>
-
-  <div class="build reveal">
-    <div class="bhead"><h3>Knowledge Assistant — RAGAS evaluation suite</h3><span class="pill">OPEN SOURCE</span></div>
-    <p style="color:var(--dim);font-size:14.8px">A QA evaluation suite for a knowledge-assistant RAG pipeline, pairing structural regression tests with RAGAS semantic evaluation.</p>
-    <div class="bgrid">
-      <div class="bcell"><h4>two layers</h4><p>Structural regression catches contract and shape breaks. RAGAS semantic scoring catches the answers that parse perfectly and are still wrong.</p></div>
-      <div class="bcell"><h4>why both</h4><p>A response can be well-formed, confident and completely ungrounded. Schema assertions alone wave it straight through.</p></div>
-      <div class="bcell"><h4>read the code</h4><p>Public repository — the harness layout, the metric choices and the test structure are all open to inspection.</p></div>
-    </div>
-    <div class="tagrow" style="margin-top:14px"><span class="tag">Python</span><span class="tag">RAGAS</span><span class="tag">structural regression</span><span class="tag">RAG evaluation</span></div>
-    <details class="bb"><summary><span class="arw">▸</span> black box — repository</summary>
-      <div class="rin"><dl>
-        <div class="rrow"><dt>repo</dt><dd><a href="https://github.com/moihanrahim/Knowledge-Assistant-with-RAGAS" target="_blank" rel="noopener" style="color:var(--go)">github.com/moihanrahim/Knowledge-Assistant-with-RAGAS</a></dd></div>
-        <div class="rrow"><dt>verify</dt><dd>Clone it. The point of this one isn't the claim, it's that you can read exactly how the evaluation is structured.</dd></div>
+        <div class="rrow"><dt>Repository</dt><dd><a href="https://github.com/moihanrahim/Knowledge-Assistant-with-RAGAS" target="_blank" rel="noopener" style="color:var(--brand)">github.com/moihanrahim/Knowledge-Assistant-with-RAGAS</a></dd></div>
+        <div class="rrow"><dt>The point</dt><dd>This one isn't a claim you have to take on trust — you can read exactly how it's put together.</dd></div>
       </dl></div>
     </details>
   </div>
 
   <div class="smallgrid">
-    <div class="small reveal"><h4>Ruby 2.5.1 → 3.2.2 migration</h4><p>Led the automation framework's major-version upgrade and coordinated end-to-end validation through Rails upgrades. Earned an organisation-wide BIC award.</p></div>
-    <div class="small reveal"><h4>Containerised test infrastructure</h4><p>Dockerised UI and API automation frameworks — consistent environments and <b style="color:var(--text)">60% faster</b> onboarding.</p></div>
-    <div class="small reveal"><h4>CI pipeline surgery</h4><p>Reworked Jenkins and GitHub Actions pipelines to cut roughly an hour from each run.</p></div>
+    <div class="small reveal"><h4>Major framework upgrade</h4><p>Led the upgrade of the whole testing framework to a new version of Ruby and verified nothing broke. Won a company-wide award.</p></div>
+    <div class="small reveal"><h4>Faster setup for new engineers</h4><p>Packaged the test environment with Docker so new joiners could get running <b style="color:var(--text)">60% faster</b>.</p></div>
+    <div class="small reveal"><h4>Faster feedback for developers</h4><p>Reworked the automated test pipelines to cut about an hour from every run.</p></div>
   </div>
 </section>
 
-<section id="instruments">
+<section id="demo">
   <div class="shead reveal">
-    <div class="snum">station 05 · instruments</div>
-    <h2>Take the console yourself</h2>
-    <p>Retrieval quality, in four readouts. Click a rank to mark that document relevant, move K, and watch which instruments notice. Runs entirely in your browser &mdash; no backend, no keys.</p>
+    <h2>Try it yourself</h2>
+    <p>This is a small working version of something I do at work. No technical background needed — click a few things and watch what happens.</p>
+    <div class="plain"><b>The idea:</b> when you search, you get a list of results. Some are useful, most aren't. These four scores measure <b>how good that list is</b> — and they disagree with each other in a way that matters. Mark some results as useful below and watch.</div>
   </div>
 
   <div class="pg reveal">
     <div class="pghead">
-      <span class="lights"><i></i><i></i><i></i></span>
-      <span>retrieval_metrics.py &mdash; binary relevance, K adjustable</span>
+      <span>Search results, ranked 1 to 10</span>
     </div>
     <div class="pgbody">
-      <div class="pglabel">ranked results &mdash; click to toggle relevance</div>
+      <div class="pglabel">Click a result to mark it useful</div>
       <div class="ranks" id="ranks"></div>
-      <div class="pgnote">filled = relevant &nbsp;·&nbsp; <span class="ul">underlined</span> = inside the top K</div>
+      <div class="pgnote">filled = useful result &nbsp;·&nbsp; <span class="ul">underlined</span> = inside the top K you're measuring</div>
 
       <div class="kctl">
-        <label for="kslider">K = <b id="kval">5</b></label>
-        <input type="range" id="kslider" min="1" max="10" value="5" aria-label="Cut-off K">
+        <label for="kslider">Looking at the top <b id="kval">5</b> results</label>
+        <input type="range" id="kslider" min="1" max="10" value="5" aria-label="How many top results to measure">
         <div class="presets">
-          <button class="pbtn" data-preset="top">relevant first</button>
-          <button class="pbtn" data-preset="buried">relevant buried</button>
-          <button class="pbtn" data-preset="none">nothing relevant</button>
+          <button class="pbtn" data-preset="top">Good results at the top</button>
+          <button class="pbtn" data-preset="buried">Good results buried</button>
+          <button class="pbtn" data-preset="none">Nothing useful</button>
         </div>
       </div>
 
-      <p class="pghint">Push <b>K to 10</b>, then flip between <em>relevant first</em> and <em>relevant buried</em>. Precision and Recall read exactly the same in both. Only MRR and nDCG notice. That gap is the entire reason ranking metrics exist &mdash; and the reason a search change can test green and still feel worse.</p>
+      <p class="pghint">Set it to the top <b>10</b>, then switch between <b>"Good results at the top"</b> and <b>"Good results buried"</b>. The first two scores don't change at all. The last two collapse. That difference is the whole point — a search change can look fine on paper and still feel worse to use.</p>
 
       <div class="mgrid" id="mgrid"></div>
       <div class="insight" id="insight"></div>
@@ -792,92 +705,102 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
   </div>
 </section>
 
-<section id="rules">
+<section id="how">
   <div class="shead reveal">
-    <div class="snum">station 06 · flight rules</div>
-    <h2>Decided before launch, not during</h2>
-    <p>Flight rules exist so nobody improvises under pressure. These are mine — six positions I've already argued out, so a release call doesn't have to start from zero.</p>
+    <h2>How I work</h2>
+    <p>Six things I've decided in advance, so a release decision doesn't start from a blank page.</p>
   </div>
   <div class="prins">
-    <div class="prin reveal"><div class="rn">RULE 01</div><h4>A metric without a definition is a vibe</h4><p>Before I report a score, I write down what it measures and what a failing value looks like. If I can't, the metric isn't ready to gate anything.</p></div>
-    <div class="prin reveal"><div class="rn">RULE 02</div><h4>Graders need grading too</h4><p>An LLM judge is a model. It gets its own evaluation set, its own drift checks and its own scepticism — otherwise you've moved the guesswork one layer up and called it rigour.</p></div>
-    <div class="prin reveal"><div class="rn">RULE 03</div><h4>Test the system, not the demo</h4><p>Demos run the happy path on curated inputs. Production runs whatever the user types. I build evaluation sets for the second one.</p></div>
-    <div class="prin reveal"><div class="rn">RULE 04</div><h4>Put a gate on every irreversible step</h4><p>In agent systems especially: autonomy is cheap, reversibility is not. The interesting design question is always where the human stays in the loop.</p></div>
-    <div class="prin reveal"><div class="rn">RULE 05</div><h4>Telemetry is the other half of quality</h4><p>A green pipeline tells you what you tested. Telemetry tells you what actually happened. You need both before you can claim anything.</p></div>
-    <div class="prin reveal"><div class="rn">RULE 06</div><h4>Automation nobody trusts is slower manual testing</h4><p>Flaky suites get ignored, then bypassed, then deleted. I'd rather ship fewer tests that teams actually block releases on.</p></div>
+    <div class="prin reveal"><h4><span class="n">01</span>A number without a definition is just an opinion</h4><p>Before I report a score, I write down what it measures and what a bad result would look like. If I can't, the measurement isn't ready to be used for decisions.</p></div>
+    <div class="prin reveal"><h4><span class="n">02</span>If an AI is doing the grading, grade the grader too</h4><p>When an AI model scores other answers, it can be wrong in its own ways. So it gets checked as well — otherwise you've just hidden the guesswork one level down.</p></div>
+    <div class="prin reveal"><h4><span class="n">03</span>Test the real thing, not the demo</h4><p>Demos use carefully chosen examples. Real customers type whatever they want. I build my test cases from the second kind.</p></div>
+    <div class="prin reveal"><h4><span class="n">04</span>Put a human check on anything you can't undo</h4><p>Letting AI act on its own is easy. Reversing what it did often isn't. The question I always ask is where a person needs to stay in the loop.</p></div>
+    <div class="prin reveal"><h4><span class="n">05</span>Testing and monitoring are two halves of one job</h4><p>Testing tells you what you checked. Monitoring tells you what actually happened with real customers. You need both before you can claim anything works.</p></div>
+    <div class="prin reveal"><h4><span class="n">06</span>Tests nobody trusts are worse than no tests</h4><p>Unreliable tests get ignored, then skipped, then deleted. I'd rather build fewer tests that a team genuinely relies on to stop a bad release.</p></div>
   </div>
 </section>
 
-<section id="systems">
+<section id="skills">
   <div class="shead reveal">
-    <div class="snum">station 07 · systems</div>
-    <h2>Onboard systems</h2>
-    <p>What I reach for, grouped by what I'm trying to do with it.</p>
+    <h2>Tools and skills</h2>
+    <p>Grouped by what I use them for. If you're matching me to a job description, this is the section to scan.</p>
   </div>
   <div class="kits">
     <div class="kit reveal"><h4>AI quality</h4><div class="tagrow"><span class="tag">RAG evaluation</span><span class="tag">LLM-as-a-Judge</span><span class="tag">Precision@K</span><span class="tag">Recall@K</span><span class="tag">MRR</span><span class="tag">nDCG</span><span class="tag">faithfulness</span><span class="tag">groundedness</span><span class="tag">answer relevance</span><span class="tag">agentic AI testing</span><span class="tag">search relevance</span></div></div>
-    <div class="kit reveal"><h4>Languages</h4><div class="tagrow"><span class="tag">Python</span><span class="tag">Ruby</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">TypeScript</span></div></div>
-    <div class="kit reveal"><h4>AI &amp; orchestration</h4><div class="tagrow"><span class="tag">AWS Bedrock</span><span class="tag">LangGraph</span><span class="tag">multi-agent orchestration</span><span class="tag">MCP</span><span class="tag">Cursor AI</span><span class="tag">LLM-assisted engineering</span></div></div>
-    <div class="kit reveal"><h4>Automation &amp; testing</h4><div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium WebDriver</span><span class="tag">Page Object Model</span><span class="tag">API testing</span><span class="tag">integration testing</span><span class="tag">regression</span><span class="tag">exploratory</span></div></div>
-    <div class="kit reveal"><h4>Cloud, CI/CD &amp; observability</h4><div class="tagrow"><span class="tag">AWS CloudWatch</span><span class="tag">EKS</span><span class="tag">S3</span><span class="tag">ECR</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
-    <div class="kit reveal"><h4>Tooling</h4><div class="tagrow"><span class="tag">Postman</span><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">Locust</span><span class="tag">k6</span><span class="tag">Burp Suite</span><span class="tag">Allure</span><span class="tag">Jira</span><span class="tag">Git</span><span class="tag">MySQL</span><span class="tag">Redis</span></div></div>
+    <div class="kit reveal"><h4>Programming languages</h4><div class="tagrow"><span class="tag">Python</span><span class="tag">Ruby</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">TypeScript</span></div></div>
+    <div class="kit reveal"><h4>AI platforms</h4><div class="tagrow"><span class="tag">AWS Bedrock</span><span class="tag">LangGraph</span><span class="tag">multi-agent orchestration</span><span class="tag">MCP</span><span class="tag">Cursor AI</span></div></div>
+    <div class="kit reveal"><h4>Test automation</h4><div class="tagrow"><span class="tag">Playwright</span><span class="tag">Selenium WebDriver</span><span class="tag">Page Object Model</span><span class="tag">API testing</span><span class="tag">integration testing</span><span class="tag">regression testing</span><span class="tag">exploratory testing</span></div></div>
+    <div class="kit reveal"><h4>Cloud &amp; delivery</h4><div class="tagrow"><span class="tag">AWS CloudWatch</span><span class="tag">EKS</span><span class="tag">S3</span><span class="tag">ECR</span><span class="tag">Jenkins</span><span class="tag">GitHub Actions</span><span class="tag">Docker</span><span class="tag">Kubernetes</span></div></div>
+    <div class="kit reveal"><h4>Other tools</h4><div class="tagrow"><span class="tag">Postman</span><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">Locust</span><span class="tag">k6</span><span class="tag">Burp Suite</span><span class="tag">Allure</span><span class="tag">Jira</span><span class="tag">Git</span><span class="tag">MySQL</span><span class="tag">Redis</span></div></div>
   </div>
 </section>
 
-<section id="commendations">
+<section id="awards">
   <div class="shead reveal">
-    <div class="snum">station 08 · commendations</div>
-    <h2>Awards, teaching, education</h2>
-    <p>The parts that don't fit on an instrument panel.</p>
+    <h2>Awards and education</h2>
+    <p>Recognition from employers, plus where I studied.</p>
   </div>
   <div class="awards">
-    <div class="award reveal"><div class="n">4×</div><p><b>Best Individual Contributor</b>Four consecutive quarters, for automation excellence, release quality and delivery efficiency.</p></div>
-    <div class="award reveal"><div class="n">BIC</div><p><b>Organisation-wide award</b>For leading the Ruby automation framework upgrade from 2.5.1 to 3.2.2.</p></div>
-    <div class="award reveal"><div class="n">10</div><p><b>Primary review lead</b>Code and test-case review lead for roughly ten engineers.</p></div>
-    <div class="award reveal"><div class="n">◎</div><p><b>Invited speaker — SWARM AI</b>Presented the Agentic AI Testing Marketplace to the community.</p></div>
-    <div class="award reveal"><div class="n">↑</div><p><b>Mentoring &amp; Agile lead</b>Led Agile ceremonies; mentored junior SDETs and new hires on frameworks, AI-assisted testing and quality practice.</p></div>
-    <div class="award reveal"><div class="n">&rsquo;20</div><p><b>B.Tech — SVCE, 2016–2020</b>CGPA 7.5 / 10.</p></div>
+    <div class="award reveal"><div class="n">4×</div><p><b>Best Individual Contributor</b>Four quarters in a row, for automation work, release quality and delivery speed.</p></div>
+    <div class="award reveal"><div class="n">★</div><p><b>Company-wide award</b>For leading the major upgrade of the testing framework.</p></div>
+    <div class="award reveal"><div class="n">10</div><p><b>Review lead</b>Reviewed the work of around ten engineers.</p></div>
+    <div class="award reveal"><div class="n">◎</div><p><b>Invited speaker — SWARM AI</b>Presented my AI agent testing platform to the community.</p></div>
+    <div class="award reveal"><div class="n">↑</div><p><b>Mentoring</b>Ran Agile ceremonies and mentored junior engineers and new joiners.</p></div>
+    <div class="award reveal"><div class="n">B.Tech</div><p><b>SVCE, 2016–2020</b>CGPA 7.5 / 10.</p></div>
   </div>
 </section>
 
-<section id="clear">
+<section id="contact">
   <div class="verdict reveal">
-    <div class="stamp">— all stations go —</div>
-    <div class="avail"><span class="d"></span>open to AI quality &amp; evaluation roles</div>
-    <h2>Cleared to ship</h2>
-    <p>If you're building an AI product and nobody can yet tell you how good it actually is — that's the job I do. Chennai-based, open to remote.</p>
+    <div class="sumline">
+      <div class="avatar ai">M</div>
+      <div style="padding-top:4px;font-size:14px;color:var(--dim)">That's everything. Here's the summary:</div>
+    </div>
+    <div class="avail"><span class="d"></span>Open to AI quality and testing roles</div>
+    <h2>Worth a conversation</h2>
+    <p>If your company is building something with AI and nobody can yet tell you how well it works — that's exactly the problem I solve. Based in Chennai, happy to work remotely.</p>
     <div class="btns">
-      <a class="btn primary" href="mailto:moihan3012@gmail.com?subject=Role%20enquiry%20—%20Mohanram%20K">
+      <a class="btn primary" href="mailto:moihan3012@gmail.com?subject=Opportunity%20—%20Mohanram%20K">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-        Open a channel
+        Email me
       </a>
       <a class="btn" href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn" href="https://github.com/moihanrahim" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="Mohanram_K_Resume.pdf" download>Flight record</a>
+      <a class="btn" href="Mohanram_K_Resume.pdf" download>Download CV</a>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="fin">
-    <div>mohanram k · ai quality engineer · chennai, india</div>
+    <div>Mohanram K · AI Quality Engineer · Chennai, India</div>
     <div class="flinks">
       <a href="mailto:moihan3012@gmail.com">moihan3012@gmail.com</a>
-      <a href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">linkedin</a>
-      <a href="https://github.com/moihanrahim" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/moihanrahim/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/moihanrahim" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <div>hand-built · no frameworks</div>
+    <div>Built by hand, no templates</div>
   </div>
 </footer>
 
 </div>
 
-<!-- COMMAND PALETTE -->
-<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+<!-- CHECKLIST -->
+<div id="todo">
+  <div class="todohead" id="todohead">
+    <span class="avatar ai" style="width:20px;height:20px;border-radius:6px;font-size:10px">M</span>
+    Answering: who is Mohanram?
+    <span class="cnt"><span id="tdone">0</span>/8</span>
+  </div>
+  <div class="todolist" id="todolist"></div>
+</div>
+
+<!-- PALETTE -->
+<div id="pal" role="dialog" aria-modal="true" aria-label="Jump to a section">
   <div class="palbox">
-    <input id="palin" placeholder="jump to a station, or type a command…" autocomplete="off" spellcheck="false">
+    <input id="palin" placeholder="Jump to a section, or type a command…" autocomplete="off" spellcheck="false">
     <div id="pallist"></div>
-    <div class="palfoot"><span>↑↓ move</span><span>⏎ run</span><span>esc close</span></div>
+    <div class="palfoot"><span>↑↓ move</span><span>⏎ go</span><span>esc close</span></div>
   </div>
 </div>
 
@@ -890,180 +813,126 @@ var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: re
 
 /* ---------- toast ---------- */
 var toastEl = document.getElementById('toast'), tTimer;
-function flash(msg, amber){
-  toastEl.textContent = msg;
-  toastEl.className = amber ? 'amber on' : 'on';
-  clearTimeout(tTimer);
-  tTimer = setTimeout(function(){ toastEl.className = amber ? 'amber' : ''; }, 2400);
+function flash(msg){
+  toastEl.textContent = msg; toastEl.className = 'on';
+  clearTimeout(tTimer); tTimer = setTimeout(function(){ toastEl.className = ''; }, 2600);
 }
 
-/* ---------- audio ---------- */
-var sndOn = false, actx = null;
-function beep(freq, dur, type){
-  if(!sndOn) return;
-  try{
-    if(!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
-    var o = actx.createOscillator(), g = actx.createGain();
-    o.type = type || 'sine'; o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, actx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.07, actx.currentTime + 0.012);
-    g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + (dur || 0.12));
-    o.connect(g); g.connect(actx.destination);
-    o.start(); o.stop(actx.currentTime + (dur || 0.12) + 0.02);
-  }catch(e){}
+/* ---------- theme ---------- */
+var root = document.documentElement, themePin = document.getElementById('themepin');
+var SUN = '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/>';
+var MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+try{ var saved = localStorage.getItem('mk_theme'); if(saved) root.setAttribute('data-theme', saved); }catch(e){}
+function syncTheme(){
+  var d = root.getAttribute('data-theme') === 'dark';
+  document.getElementById('themeicon').innerHTML = d ? MOON : SUN;
 }
-var sndPin = document.getElementById('sndpin'), sndState = document.getElementById('sndstate');
-sndPin.addEventListener('click', function(){
-  sndOn = !sndOn;
-  sndState.textContent = sndOn ? 'ON' : 'OFF';
-  sndState.style.color = sndOn ? 'var(--go)' : 'var(--amber)';
-  if(sndOn) beep(760, .1, 'triangle');
+syncTheme();
+themePin.addEventListener('click', function(){
+  var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  root.setAttribute('data-theme', next);
+  try{ localStorage.setItem('mk_theme', next); }catch(e){}
+  syncTheme();
+  if(next === 'light') findEgg('light', 'Light mode. Built properly, not just inverted.');
 });
 
-/* ---------- easter eggs ---------- */
-var EGGS = ['patch','launch','konami','sudo','nogo','star','blackbox'];
-var found = {};
+/* ---------- eggs ---------- */
+var found = {}, EGGCOUNT = 7;
 var eggN = document.getElementById('eggn'), eggPin = document.getElementById('eggpin');
 function findEgg(id, msg){
   if(found[id]) return;
   found[id] = true;
   var n = Object.keys(found).length;
   eggN.textContent = n;
-  beep(880, .09, 'triangle');
-  setTimeout(function(){ beep(1180, .12, 'triangle'); }, 90);
-  if(n === EGGS.length){
+  if(n === EGGCOUNT){
     eggPin.classList.add('done');
-    setTimeout(function(){
-      flash('ALL 7 FOUND — you are exactly the kind of person I want reading this. Now email me.');
-    }, 900);
-  } else {
-    flash(msg + '   (' + n + '/7)', true);
-  }
+    setTimeout(function(){ flash('All 7 found. You read things properly — that is rarer than it should be. Now email me.'); }, 900);
+  } else { flash(msg + '  (' + n + '/7)'); }
 }
 eggPin.addEventListener('click', function(){
   var n = Object.keys(found).length;
-  flash(n === 7 ? 'All seven found. Nothing left but the email.' :
-        'Seven things are hidden here. Found ' + n + '. Try clicking things, typing things, and pressing /', true);
+  flash(n === EGGCOUNT ? 'All seven found. Nothing left but the email.' :
+    'Seven small things are hidden here. Found ' + n + '. Try clicking around, pressing /, and switching the theme.');
 });
 
 /* ---------- intro ---------- */
-var INTRO = [
-  ['T-00:06','FLIGHT'],['T-00:05','RETRIEVAL'],['T-00:04','AGENTS'],
-  ['T-00:03','AUTOMATION'],['T-00:02','TELEMETRY'],['T-00:01','JUDGE']
+var ISTEPS = [
+  '6+ years testing software',
+  'Now works on AI quality',
+  'Built an AI agent testing platform',
+  'Only quality engineer on his product'
 ];
 var introEl = document.getElementById('intro'), skipEl = document.getElementById('skip');
-var linesEl = document.getElementById('ilines'), finalEl = document.getElementById('ifinal');
-var introTimers = [], introDone = false;
+var stepsEl = document.getElementById('isteps'), doneEl = document.getElementById('idone');
+var timers = [], introDone = false;
 
 function endIntro(){
   if(introDone) return;
   introDone = true;
-  introTimers.forEach(clearTimeout);
-  introEl.classList.add('gone');
-  skipEl.classList.add('gone');
+  timers.forEach(clearTimeout);
+  introEl.classList.add('gone'); skipEl.classList.add('gone');
   document.body.classList.remove('locked');
-  try{ sessionStorage.setItem('m01_intro','1'); }catch(e){}
+  try{ sessionStorage.setItem('mk_intro','1'); }catch(e){}
 }
-
 function runIntro(){
   document.body.classList.add('locked');
-  var html = '';
-  for(var i=0;i<INTRO.length;i++){
-    html += '<div class="iline"><span class="t">' + INTRO[i][0] + '</span>' +
-            '<span>' + INTRO[i][1] + '</span>' +
-            '<span class="dots">' + new Array(30).join('.') + '</span>' +
-            '<span class="s">GO</span></div>';
+  stepsEl.innerHTML = ISTEPS.map(function(t){
+    return '<div class="istep"><span class="ck">✓</span>' + t + '</div>';
+  }).join('');
+  timers.push(setTimeout(function(){ document.getElementById('iask').classList.add('in'); }, 150));
+  timers.push(setTimeout(function(){ document.getElementById('ireply').classList.add('in'); }, 750));
+  var rows = stepsEl.querySelectorAll('.istep');
+  for(var i=0;i<rows.length;i++){
+    (function(r,k){ timers.push(setTimeout(function(){ r.classList.add('in'); }, 1150 + k*300)); })(rows[i], i);
   }
-  linesEl.innerHTML = html;
-  var rows = linesEl.querySelectorAll('.iline');
-  for(var j=0;j<rows.length;j++){
-    (function(r,k){
-      introTimers.push(setTimeout(function(){
-        r.classList.add('in'); beep(620 + k*40, .07, 'square');
-      }, 320 + k*330));
-    })(rows[j], j);
-  }
-  introTimers.push(setTimeout(function(){
-    finalEl.classList.add('in'); beep(980, .22, 'triangle');
-  }, 320 + rows.length*330 + 180));
-  introTimers.push(setTimeout(endIntro, 320 + rows.length*330 + 1150));
+  timers.push(setTimeout(function(){ doneEl.classList.add('in'); }, 1150 + rows.length*300 + 150));
+  timers.push(setTimeout(endIntro, 1150 + rows.length*300 + 1000));
 }
-
 skipEl.addEventListener('click', endIntro);
 var seen = false;
-try{ seen = sessionStorage.getItem('m01_intro') === '1'; }catch(e){}
+try{ seen = sessionStorage.getItem('mk_intro') === '1'; }catch(e){}
 if(seen || reduce){ introEl.classList.add('gone'); skipEl.classList.add('gone'); introDone = true; }
 else { runIntro(); }
 
-/* ---------- starfield ---------- */
-(function(){
-  if(reduce) return;
-  var cv = document.getElementById('stars'), cx = cv.getContext('2d');
-  var stars = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var secret = null;
-  function size(){
-    W = cv.width = Math.floor(innerWidth * dpr);
-    H = cv.height = Math.floor(innerHeight * dpr);
-    cv.style.width = innerWidth + 'px'; cv.style.height = innerHeight + 'px';
-    stars = [];
-    var n = Math.min(150, Math.floor(innerWidth * innerHeight / 11000));
-    for(var i=0;i<n;i++){
-      stars.push({ x: Math.random()*W, y: Math.random()*H,
-        r: (Math.random()*1.3 + .35) * dpr, s: Math.random()*.14 + .03,
-        a: Math.random()*.55 + .2, t: Math.random()*6.28 });
-    }
-    secret = { x: W*0.07, y: H*0.30, r: 2.6*dpr, t: 0 };
-  }
-  function frame(){
-    cx.clearRect(0,0,W,H);
-    for(var i=0;i<stars.length;i++){
-      var p = stars[i];
-      p.y += p.s * dpr; p.t += .02;
-      if(p.y > H) { p.y = -4; p.x = Math.random()*W; }
-      cx.globalAlpha = p.a * (0.72 + Math.sin(p.t)*0.28);
-      cx.fillStyle = '#cfe0f5';
-      cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 6.2832); cx.fill();
-    }
-    if(secret && !found.star){
-      secret.t += .035;
-      cx.globalAlpha = .45 + Math.sin(secret.t)*.35;
-      cx.fillStyle = '#f0b042';
-      cx.beginPath(); cx.arc(secret.x, secret.y, secret.r, 0, 6.2832); cx.fill();
-    }
-    cx.globalAlpha = 1;
-    requestAnimationFrame(frame);
-  }
-  size(); frame();
-  var rt; addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(size, 160); }, {passive:true});
-  addEventListener('click', function(e){
-    if(!secret || found.star) return;
-    var sx = secret.x / dpr, sy = secret.y / dpr;
-    var dx = e.clientX - sx, dy = (e.clientY) - sy;
-    if(Math.sqrt(dx*dx + dy*dy) < 26){
-      findEgg('star', 'You found the amber star. Most people never look up.');
-    }
-  });
-})();
+/* ---------- checklist ---------- */
+var STEPS = [
+  ['strengths','What he does'],
+  ['numbers','Numbers'],
+  ['experience','Where he worked'],
+  ['projects','What he built'],
+  ['demo','Try it yourself'],
+  ['how','How he works'],
+  ['skills','Tools and skills'],
+  ['awards','Awards']
+];
+var todo = document.getElementById('todo'), todolist = document.getElementById('todolist');
+var tdone = document.getElementById('tdone'), doneSet = {};
+todolist.innerHTML = STEPS.map(function(s){
+  return '<div class="titem" data-id="' + s[0] + '"><span class="ck">✓</span>' + s[1] + '</div>';
+}).join('');
+todolist.addEventListener('click', function(e){
+  var it = e.target.closest ? e.target.closest('.titem') : null;
+  if(it) jump('#' + it.getAttribute('data-id'));
+});
+document.getElementById('todohead').addEventListener('click', function(){ todo.classList.toggle('min'); });
 
-/* ---------- clock / MET ---------- */
-function tick(){
-  var el = document.getElementById('clock');
-  if(el) el.textContent = new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'});
+function markStep(id){
+  if(doneSet[id]) return;
+  doneSet[id] = true;
+  var el = todolist.querySelector('[data-id="' + id + '"]');
+  if(el) el.classList.add('done');
+  tdone.textContent = Object.keys(doneSet).length;
+  if(Object.keys(doneSet).length === STEPS.length){
+    findEgg('allread', 'You went through the whole thing. Genuinely — thank you.');
+  }
 }
-tick(); setInterval(tick, 20000);
-(function(){
-  var start = new Date(2020, 0, 1);
-  var el = document.getElementById('met');
-  if(!el) return;
-  var yrs = (Date.now() - start.getTime()) / (365.25*24*3600*1000);
-  el.textContent = 'T+' + yrs.toFixed(1) + ' yrs';
-})();
 
-/* ---------- scroll progress ---------- */
+/* ---------- scroll ---------- */
 var prog = document.getElementById('prog');
 function onScroll(){
   var h = document.documentElement.scrollHeight - innerHeight;
   prog.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  if(scrollY > 420) todo.classList.add('show'); else todo.classList.remove('show');
 }
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
@@ -1079,10 +948,24 @@ var io = new IntersectionObserver(function(es){
     io.unobserve(e.target);
   });
 }, {threshold:.14, rootMargin:'0px 0px -50px 0px'});
-document.querySelectorAll('.reveal').forEach(function(el, i){
-  el.style.transitionDelay = ((i % 4) * 60) + 'ms';
-  io.observe(el);
+document.querySelectorAll('.reveal').forEach(function(el,i){
+  el.style.transitionDelay = ((i % 4) * 60) + 'ms'; io.observe(el);
 });
+
+/* ---------- section tracking ---------- */
+var navA = document.querySelectorAll('.navlinks a');
+var io2 = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var id = e.target.id;
+    navA.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
+    todolist.querySelectorAll('.titem').forEach(function(t){
+      t.classList.toggle('active', t.getAttribute('data-id') === id);
+    });
+    markStep(id);
+  });
+}, {rootMargin:'-40% 0px -45% 0px'});
+document.querySelectorAll('section[id]').forEach(function(s){ io2.observe(s); });
 
 /* ---------- tabs ---------- */
 var tabs = document.querySelectorAll('.tab');
@@ -1092,91 +975,60 @@ tabs.forEach(function(t){
     t.setAttribute('aria-selected','true');
     document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
     document.getElementById(t.getAttribute('data-p')).classList.add('on');
-    beep(540, .06, 'square');
+    findEgg('tabs', 'Three jobs, three stories. Cognizant is where the habits came from.');
   });
 });
 
-/* ---------- go / no-go badges ---------- */
-var QUIPS = [
-  'NO-GO held for 4 seconds. That is how long a bad release decision should take to reverse.',
-  'You just scrubbed the launch. Good — somebody should be willing to.',
-  'Flagging NO-GO is the whole job. Anyone can say GO.'
-];
-document.querySelectorAll('[data-go]').forEach(function(b, i){
-  b.addEventListener('click', function(){
-    if(b.classList.contains('nogo')) return;
-    b.classList.add('nogo'); b.textContent = 'NO-GO';
-    beep(220, .18, 'sawtooth');
-    findEgg('nogo', QUIPS[i % QUIPS.length]);
-    setTimeout(function(){
-      b.classList.remove('nogo'); b.textContent = 'GO'; beep(760, .1, 'triangle');
-    }, 4000);
-  });
-});
-
-/* ---------- black box egg ---------- */
-var bbs = document.querySelectorAll('details.bb');
-bbs.forEach(function(d){
+/* ---------- proof panels ---------- */
+var pfs = document.querySelectorAll('details.pf');
+pfs.forEach(function(d){
   d.addEventListener('toggle', function(){
     if(!d.open) return;
-    var all = true;
-    bbs.forEach(function(x){ if(!x.open) all = false; });
-    if(all) findEgg('blackbox', 'Every black box open. You read the receipts — that is rarer than it should be.');
+    var all = true; pfs.forEach(function(x){ if(!x.open) all = false; });
+    if(all) findEgg('proof', 'You opened every "how to check this". That is exactly the right instinct.');
   });
 });
 
-/* ---------- patch egg ---------- */
-var patch = document.getElementById('patch');
-patch.addEventListener('click', function(){
-  patch.classList.remove('spin'); void patch.offsetWidth; patch.classList.add('spin');
-  findEgg('patch', 'Mission patch, hand-drawn in SVG. No image file, no library.');
+/* ---------- photo ---------- */
+document.querySelector('.photo').addEventListener('click', function(){
+  findEgg('photo', 'Taken in the hills near Chennai. Yes, that is the actual background.');
 });
-
-/* ---------- launch ---------- */
-var rocket = document.getElementById('rocket');
-function launch(){
-  rocket.classList.remove('go'); void rocket.offsetWidth; rocket.classList.add('go');
-  beep(180, .5, 'sawtooth');
-  setTimeout(function(){ beep(300, .4, 'sawtooth'); }, 200);
-  findEgg('launch', 'Liftoff. Everything on this page was written to survive that moment.');
-}
 
 /* ---------- copy email ---------- */
 document.getElementById('copymail').addEventListener('click', function(){
   var mail = 'moihan3012@gmail.com';
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(mail).then(function(){ flash('email copied ✓'); beep(880,.1,'triangle'); })
+    navigator.clipboard.writeText(mail).then(function(){ flash('Email address copied ✓'); })
       .catch(function(){ location.href = 'mailto:' + mail; });
   } else { location.href = 'mailto:' + mail; }
 });
 
-/* ---------- command palette ---------- */
-var CMDS = [
-  {ic:'goto', label:'stations — go / no-go poll', act:function(){ jump('#poll'); }},
-  {ic:'goto', label:'telemetry — the numbers', act:function(){ jump('#telemetry'); }},
-  {ic:'goto', label:'flight log — experience', act:function(){ jump('#log'); }},
-  {ic:'goto', label:'payload — what I shipped', act:function(){ jump('#payload'); }},
-  {ic:'goto', label:'instruments — try the metrics console', act:function(){ jump('#instruments'); }},
-  {ic:'goto', label:'flight rules — how I decide', act:function(){ jump('#rules'); }},
-  {ic:'goto', label:'systems — toolkit', act:function(){ jump('#systems'); }},
-  {ic:'open', label:'email — moihan3012@gmail.com', act:function(){ location.href='mailto:moihan3012@gmail.com'; }},
-  {ic:'open', label:'resume — download the flight record', act:function(){ location.href='Mohanram_K_Resume.pdf'; }},
-  {ic:'open', label:'github — moihanrahim', act:function(){ open('https://github.com/moihanrahim','_blank'); }},
-  {ic:'open', label:'linkedin — moihanrahim', act:function(){ open('https://www.linkedin.com/in/moihanrahim/','_blank'); }},
-  {ic:'run',  label:'launch — light the engines', act:function(){ launch(); }},
-  {ic:'run',  label:'whoami', act:function(){ flash('someone who decides whether AI is good enough to ship', true); }},
-  {ic:'run',  label:'sudo hire', act:function(){
-      findEgg('sudo', 'Permission granted. moihan3012@gmail.com — I check it.');
-      setTimeout(function(){ location.href='mailto:moihan3012@gmail.com?subject=sudo%20hire'; }, 1400);
-    }}
-];
-var pal = document.getElementById('pal'), palin = document.getElementById('palin'), pallist = document.getElementById('pallist');
-var shown = [], sel = 0;
-
+/* ---------- palette ---------- */
 function jump(h){
   var t = document.querySelector(h);
   if(t) t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
 }
+var CMDS = [
+  {ic:'go', label:'What I actually do', act:function(){ jump('#strengths'); }},
+  {ic:'go', label:'Numbers that back it up', act:function(){ jump('#numbers'); }},
+  {ic:'go', label:'Where I have worked', act:function(){ jump('#experience'); }},
+  {ic:'go', label:'Things I have built', act:function(){ jump('#projects'); }},
+  {ic:'go', label:'Try it yourself', act:function(){ jump('#demo'); }},
+  {ic:'go', label:'How I work', act:function(){ jump('#how'); }},
+  {ic:'go', label:'Tools and skills', act:function(){ jump('#skills'); }},
+  {ic:'go', label:'Awards and education', act:function(){ jump('#awards'); }},
+  {ic:'open', label:'Email me — moihan3012@gmail.com', act:function(){ location.href='mailto:moihan3012@gmail.com'; }},
+  {ic:'open', label:'Download my CV', act:function(){ location.href='Mohanram_K_Resume.pdf'; }},
+  {ic:'open', label:'LinkedIn profile', act:function(){ open('https://www.linkedin.com/in/moihanrahim/','_blank'); }},
+  {ic:'open', label:'GitHub profile', act:function(){ open('https://github.com/moihanrahim','_blank'); }},
+  {ic:'do', label:'Switch light / dark mode', act:function(){ themePin.click(); }},
+  {ic:'do', label:'hire me', act:function(){
+      findEgg('hire', 'Straight to the point. I like that. moihan3012@gmail.com');
+      setTimeout(function(){ location.href='mailto:moihan3012@gmail.com?subject=Let%27s%20talk'; }, 1500);
+    }}
+];
+var pal = document.getElementById('pal'), palin = document.getElementById('palin'), pallist = document.getElementById('pallist');
+var shown = [], sel = 0;
 function drawPal(){
   var q = palin.value.trim().toLowerCase();
   shown = CMDS.filter(function(c){ return !q || c.label.toLowerCase().indexOf(q) !== -1; });
@@ -1184,20 +1036,14 @@ function drawPal(){
   pallist.innerHTML = shown.map(function(c,i){
     return '<div class="pitem' + (i===sel?' sel':'') + '" data-i="' + i + '">' +
            '<span class="ic">' + c.ic + '</span><span>' + c.label + '</span></div>';
-  }).join('') || '<div class="pitem"><span class="ic">—</span><span>no such command</span></div>';
+  }).join('') || '<div class="pitem"><span class="ic">—</span><span>Nothing matches that</span></div>';
 }
-function openPal(){
-  pal.classList.add('on'); palin.value=''; sel=0; drawPal();
+function openPal(){ pal.classList.add('on'); palin.value=''; sel=0; drawPal();
   setTimeout(function(){ palin.focus(); }, 30);
-  beep(700,.07,'square');
+  findEgg('palette', 'The quick-jump menu. Handy if you only have two minutes.');
 }
 function closePal(){ pal.classList.remove('on'); }
-function runSel(){
-  var c = shown[sel];
-  closePal();
-  if(c) setTimeout(c.act, 90);
-}
-document.getElementById('palpin').addEventListener('click', openPal);
+function runSel(){ var c = shown[sel]; closePal(); if(c) setTimeout(c.act, 90); }
 palin.addEventListener('input', function(){ sel=0; drawPal(); });
 pallist.addEventListener('click', function(e){
   var it = e.target.closest ? e.target.closest('.pitem') : null;
@@ -1206,12 +1052,8 @@ pallist.addEventListener('click', function(e){
 });
 pal.addEventListener('click', function(e){ if(e.target === pal) closePal(); });
 
-/* ---------- keyboard ---------- */
-var KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-var kbuf = [], typed = '';
 addEventListener('keydown', function(e){
   var typing = /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
-
   if(pal.classList.contains('on')){
     if(e.key === 'Escape'){ closePal(); return; }
     if(e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel+1, shown.length-1); drawPal(); return; }
@@ -1219,73 +1061,39 @@ addEventListener('keydown', function(e){
     if(e.key === 'Enter'){ e.preventDefault(); runSel(); return; }
     return;
   }
-
   if((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)){ e.preventDefault(); openPal(); return; }
   if(typing) return;
   if(e.key === '/'){ e.preventDefault(); openPal(); return; }
-  if(e.key === 'Escape' && !introDone){ endIntro(); return; }
-
-  /* only hijack Space near the top, so it still scrolls the rest of the page */
-  if(e.code === 'Space' && scrollY < 420){ e.preventDefault(); launch(); return; }
-
-  /* konami */
-  kbuf.push(e.key); if(kbuf.length > KONAMI.length) kbuf.shift();
-  if(kbuf.join(',') === KONAMI.join(',')){
-    document.body.style.transition = 'filter .5s';
-    document.body.style.filter = 'hue-rotate(150deg)';
-    setTimeout(function(){ document.body.style.filter = ''; }, 2200);
-    findEgg('konami', 'Konami code. Of course you tried it.');
-  }
-
-  /* typed words */
-  if(/^[a-z]$/i.test(e.key)){
-    typed = (typed + e.key.toLowerCase()).slice(-12);
-    if(typed.indexOf('abort') !== -1){
-      typed = '';
-      flash('Abort acknowledged. Nothing was actually launched — this is a résumé.', true);
-    }
-  }
+  if(e.key === 'Escape' && !introDone){ endIntro(); }
 });
 
-/* ---------- nav active ---------- */
-var navA = document.querySelectorAll('.navlinks a');
-var io2 = new IntersectionObserver(function(es){
-  es.forEach(function(e){
-    if(!e.isIntersecting) return;
-    navA.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id); });
-  });
-}, {rootMargin:'-45% 0px -50% 0px'});
-document.querySelectorAll('section[id]').forEach(function(s){ io2.observe(s); });
-
-/* ---------- retrieval playground ---------- */
+/* ---------- search demo ---------- */
 (function(){
   var N = 10, ranksEl = document.getElementById('ranks');
   if(!ranksEl) return;
   var mgridEl = document.getElementById('mgrid'), insightEl = document.getElementById('insight');
   var kslider = document.getElementById('kslider'), kvalEl = document.getElementById('kval');
-
   var PRESETS = { top:[1,1,0,1,0,0,0,0,0,0], buried:[0,0,0,0,0,0,1,0,1,1], none:[0,0,0,0,0,0,0,0,0,0] };
   var rel = PRESETS.top.slice(), K = 5;
 
   function log2(x){ return Math.log(x)/Math.LN2; }
   function dcg(a){ var s=0; for(var i=0;i<a.length;i++){ if(a[i]) s += 1/log2(i+2); } return s; }
   function fmt(x){ return (Math.round(x*100)/100).toFixed(2); }
-
   function calc(){
     var topk = rel.slice(0,K), hits=0, total=0, first=0;
     for(var i=0;i<K;i++){ if(rel[i]) hits++; }
-    for(var j=0;j<N;j++){ if(rel[j]){ total++; if(!first) first = j+1; } }
-    var ideal = []; for(var m=0;m<K;m++){ ideal.push(m < total ? 1 : 0); }
+    for(var j=0;j<N;j++){ if(rel[j]){ total++; if(!first) first=j+1; } }
+    var ideal=[]; for(var m=0;m<K;m++){ ideal.push(m < total ? 1 : 0); }
     var idcg = dcg(ideal);
     return { precision: K?hits/K:0, recall: total?hits/total:0,
              mrr: first?1/first:0, ndcg: idcg?dcg(topk)/idcg:0,
              hits:hits, total:total, first:first };
   }
   function drawRanks(){
-    var h = '';
+    var h='';
     for(var i=0;i<N;i++){
       h += '<button class="rk' + (i<K?' ink':'') + '" type="button" data-i="' + i + '" aria-pressed="' +
-           (rel[i]?'true':'false') + '" aria-label="Rank ' + (i+1) + ', ' + (rel[i]?'relevant':'not relevant') +
+           (rel[i]?'true':'false') + '" aria-label="Result ' + (i+1) + ', ' + (rel[i]?'useful':'not useful') +
            '"><span class="dotm"></span>' + (i+1) + '</button>';
     }
     ranksEl.innerHTML = h;
@@ -1293,10 +1101,10 @@ document.querySelectorAll('section[id]').forEach(function(s){ io2.observe(s); })
   function drawMetrics(){
     var r = calc();
     var defs = [
-      ['Precision@K', r.precision, 'of the top K results, the share that were relevant'],
-      ['Recall@K',    r.recall,    'of all relevant documents, the share that reached the top K'],
-      ['MRR',         r.mrr,       'one over the rank of the first relevant result'],
-      ['nDCG@K',      r.ndcg,      'relevance discounted by position, against a perfect ranking']
+      ['How many are useful', r.precision, 'Of the results you are looking at, the share that were useful'],
+      ['How many you found',  r.recall,    'Of all the useful results that exist, the share that made it into view'],
+      ['How soon the first one appears', r.mrr, 'Higher when the first useful result is near the top'],
+      ['How well it is ordered', r.ndcg,  'Rewards putting the useful results above the useless ones']
     ];
     mgridEl.innerHTML = defs.map(function(d){
       return '<div class="mcard"><div class="mtop"><span class="mname">' + d[0] + '</span>' +
@@ -1304,35 +1112,27 @@ document.querySelectorAll('section[id]').forEach(function(s){ io2.observe(s); })
              '<div class="bar"><i style="width:' + (d[1]*100).toFixed(1) + '%"></i></div>' +
              '<div class="mdef">' + d[2] + '</div></div>';
     }).join('');
-
     var t;
     if(r.total === 0){
-      t = 'Nothing relevant was retrieved, so every instrument reads <b>0.00</b>. This is the case a polished demo never shows you — and the reason I build evaluation sets out of the queries that fail.';
+      t = 'Nothing useful came back, so every score is <b>0.00</b>. This is the case a polished demo never shows you — and the reason I build my test cases out of the searches that fail.';
     } else {
-      t = 'The first relevant document sits at rank <b>' + r.first + '</b>, so <code>MRR = 1/' + r.first +
-          ' = ' + fmt(r.mrr) + '</code>. Precision@' + K + ' counts <b>' + r.hits + ' of ' + K +
-          '</b>; nDCG also cares <em>where</em> those hits landed.';
-      if(r.first > 3) t += ' Buried like this, a user gives up before the good answer appears.';
+      t = 'The first useful result is at position <b>' + r.first + '</b>. You are looking at the top <b>' + K +
+          '</b>, and <b>' + r.hits + '</b> of them are useful. The last two scores also care <em>where</em> in the list they sit.';
+      if(r.first > 3) t += ' Buried this far down, most people give up before they reach it.';
     }
     insightEl.innerHTML = t;
   }
   function render(){ drawRanks(); drawMetrics(); }
-
   ranksEl.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('.rk') : null;
     if(!b) return;
     rel[parseInt(b.getAttribute('data-i'),10)] ^= 1;
-    beep(620, .05, 'square');
     render();
+    findEgg('demo', 'You tried the demo. That is the part I would most want you to see.');
   });
-  kslider.addEventListener('input', function(){
-    K = parseInt(kslider.value,10); kvalEl.textContent = K; render();
-  });
+  kslider.addEventListener('input', function(){ K = parseInt(kslider.value,10); kvalEl.textContent = K; render(); });
   document.querySelectorAll('.pbtn').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      rel = PRESETS[btn.getAttribute('data-preset')].slice();
-      beep(700, .07, 'square'); render();
-    });
+    btn.addEventListener('click', function(){ rel = PRESETS[btn.getAttribute('data-preset')].slice(); render(); });
   });
   render();
 })();

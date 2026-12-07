@@ -53,6 +53,113 @@ h1,h2,h3,h4{font-family:'Plus Jakarta Sans',sans-serif;line-height:1.15;letter-s
 a{color:inherit}
 .wrap{max-width:1060px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
 
+/* ===== agent team ===== */
+.aav{width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.02em;
+  color:#fff;background:var(--c,var(--brand))}
+.aav.sm{width:22px;height:22px;border-radius:7px;font-size:9px}
+.agenthead{display:flex;gap:12px;align-items:center;margin-bottom:18px;padding:12px 15px;
+  border:1px solid var(--line);border-radius:13px;background:var(--panel);max-width:560px}
+.aname{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
+.astat{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ok);border:1px solid var(--ok-line);border-radius:999px;padding:2px 8px;
+  background:color-mix(in srgb, var(--ok) 10%, transparent)}
+.atask{font-size:12.8px;color:var(--dim);margin-top:2px}
+
+/* orchestration graph */
+.graph{margin-top:26px;border:1px solid var(--line);border-radius:16px;background:var(--panel);
+  padding:16px 14px 10px;box-shadow:var(--shadow)}
+.graphtop{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--dim);
+  padding:0 4px 10px;font-weight:500}
+.graphtop b{color:var(--text);font-weight:600}
+.gsvg{width:100%;height:auto;display:block;overflow:visible}
+.gnode{cursor:pointer}
+.gnode .gc{fill:var(--panel-2);stroke:var(--line-2);stroke-width:1.5;transition:.3s}
+.gnode .gt{fill:var(--dimmer);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;
+  text-anchor:middle;transition:.3s}
+.gnode .gl{fill:var(--dimmer);font-family:'Inter',sans-serif;font-size:9.5px;text-anchor:middle;transition:.3s}
+.gnode:hover .gc{stroke:var(--dim)}
+.gnode.done .gc{fill:color-mix(in srgb, var(--c) 18%, transparent);stroke:var(--c)}
+.gnode.done .gt{fill:var(--c)}
+.gnode.done .gl{fill:var(--text)}
+.gnode.active .gc{stroke:var(--c);stroke-width:2.5}
+.gedge{stroke:var(--line-2);stroke-width:1.4;fill:none;transition:.4s;stroke-dasharray:3 4}
+.gedge.lit{stroke:var(--c);stroke-dasharray:none;opacity:.75}
+.glead .gc{fill:color-mix(in srgb, var(--brand) 16%, transparent);stroke:var(--brand);stroke-width:2}
+.glead .gl{fill:var(--text);font-weight:600;font-size:10.5px}
+.glead .bcheck{display:none}
+
+/* ===== agent characters ===== */
+.bot{overflow:visible}
+.bot .bbody,.bot .bhead{fill:var(--c)}
+.bot .bvisor{fill:#0a0d16}
+.bot .beye{fill:#fff;transform-box:fill-box;transform-origin:center;animation:blink 5.4s infinite}
+.bot .beyes{transform-box:fill-box;transform-origin:center}
+.bot .barm{fill:var(--c);opacity:.82}
+.bot .bant{stroke:var(--c);stroke-width:2.6;stroke-linecap:round}
+.bot .bdot{fill:var(--dimmer)}
+.bot .btool{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bot .btoolbg{fill:var(--c);opacity:.95}
+.bot .bcheck{opacity:0;transition:opacity .35s}
+.bot .bfloat{animation:botbob 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.bot.is-active .bdot{fill:var(--c);animation:antpulse 1.1s ease-in-out infinite}
+.bot.is-active .beyes{animation:scan 1.7s ease-in-out infinite}
+.bot.is-done .bdot{fill:var(--ok)}
+.bot.is-done .bcheck{opacity:1}
+@keyframes botbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes antpulse{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes scan{0%,100%{transform:translateX(0)}50%{transform:translateX(3.5px)}}
+.botwrap{flex:none;display:block}
+
+/* bigger character in section headers */
+.agenthead{gap:14px;padding:13px 16px}
+.agenthead .botwrap{width:52px;height:58px}
+.ispawn .botwrap{width:30px;height:34px}
+.gchip .botwrap{width:34px;height:38px}
+
+@media(prefers-reduced-motion:reduce){
+  .bot .beye,.bot .bfloat,.bot.is-active .bdot,.bot.is-active .beyes{animation:none}
+}
+
+.gteam{display:none}
+.gchip{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:11px;
+  border:1px solid var(--line-2);background:var(--panel-2);cursor:pointer;transition:.22s}
+.gchip .gcn{font-size:12.5px;font-weight:600;line-height:1.25}
+.gchip .gcs{font-size:11px;color:var(--dimmer);display:block;font-weight:400}
+.gchip.done{border-color:var(--c);background:color-mix(in srgb, var(--c) 10%, transparent)}
+.gchip.done .gcn{color:var(--text)}
+@media(max-width:700px){
+  .gsvg{display:none}
+  .gteam{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+  .graph{padding:14px 12px 12px}
+  .graphtop{align-items:flex-start}
+}
+
+/* roster */
+.rosterhead{display:flex;align-items:center;gap:7px;padding:10px 11px;border-bottom:1px solid var(--line);
+  background:var(--panel-2);font-size:12px;font-weight:600;color:var(--text);cursor:pointer}
+.rosterhead .cnt{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand)}
+.ritem{display:flex;gap:8px;align-items:center;padding:6px 7px;border-radius:8px;font-size:11.5px;
+  color:var(--dimmer);transition:.2s;cursor:pointer}
+.ritem:hover{background:var(--panel-2);color:var(--text)}
+.ritem .rdot{width:7px;height:7px;border-radius:50%;background:var(--line-2);flex:none;transition:.25s}
+.ritem.done{color:var(--text)}
+.ritem.done .rdot{background:var(--ok)}
+.ritem.active{color:var(--c);font-weight:600}
+.ritem.active .rdot{background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent)}
+
+/* intro agent rows */
+.ispawn{display:flex;gap:9px;align-items:center;padding:4px 0;opacity:0;transform:translateY(5px);
+  transition:opacity .3s,transform .3s;font-size:13.5px;color:var(--text)}
+.ispawn.in{opacity:1;transform:none}
+.ispawn .sub2{color:var(--dimmer);font-size:12px;margin-left:auto}
+
+@media(max-width:620px){
+  .agenthead{padding:10px 12px;gap:10px}
+  .atask{font-size:12px}
+}
+
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;
   justify-content:center;padding:24px;transition:opacity .6s ease,visibility .6s}
@@ -178,6 +285,7 @@ section{padding:66px 0;position:relative;scroll-margin-top:66px}
 
 /* strengths */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:13px}
+@media(min-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
 .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:21px;transition:.22s}
 .card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--shadow)}
 .card .ic{width:36px;height:36px;border-radius:10px;background:var(--brand-soft);border:1px solid var(--brand-line);
@@ -400,11 +508,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
       <div class="askt">Tell me about Mohanram K — should we talk to him?</div>
     </div>
     <div class="ireply" id="ireply">
-      <div class="avatar ai">M</div>
+      <div class="avatar ai">AI</div>
       <div class="ibody">
-        <div class="say">Looking through his CV and projects…</div>
+        <div class="say">That's a big question. I'll put a team on it — one specialist per area.</div>
         <div id="isteps"></div>
-        <div class="idone" id="idone">Here's everything I found ↓</div>
+        <div class="idone" id="idone">All six reported back. Here's what they found ↓</div>
       </div>
     </div>
   </div>
@@ -447,7 +555,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 
   <div class="herogrid">
     <div>
-      <div class="steplabel"><span>✦</span> Short answer</div>
+      <div class="steplabel"><span class="aav sm" style="--c:var(--brand)">AI</span> Lead agent · short answer</div>
       <h1>I make sure AI products<br><span class="hl">actually work</span><br>before customers see them.</h1>
       <p class="lede">I'm Mohanram — an <b>AI Quality Engineer</b> with 6+ years in software testing. Companies are shipping AI features fast, and most of them can't tell you how good those features really are. I build the systems that measure it, so "the demo looked great" becomes a number you can trust.</p>
       <p class="sub">Right now I'm the only person responsible for quality on an enterprise product at Centric Software — including its AI-powered search — and I designed and built a testing platform that uses AI agents to test other software.</p>
@@ -483,9 +591,25 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
       </dl>
     </div>
   </div>
+
+  <div class="graph reveal">
+    <div class="graphtop">
+      <span class="aav sm" style="--c:var(--brand)">AI</span>
+      <span>I split the question across <b>six specialists</b>. Each one covers a section below — click any of them to jump there.</span>
+    </div>
+    <svg class="gsvg" id="gsvg" viewBox="0 0 560 262" role="img" aria-label="The six agents covering this page"></svg>
+    <div class="gteam" id="gteam"></div>
+  </div>
 </header>
 
 <section id="strengths">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#8b7dff">SK</span>
+    <div>
+      <div class="aname">Skills reviewer <span class="astat">done</span></div>
+      <div class="atask">Worked out what he actually does, day to day</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>What I actually do</h2>
     <p>Four areas. The first two are new skills that most testing teams don't have yet — which is why companies are hiring for them.</p>
@@ -520,6 +644,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="numbers">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#3cb9d0">NU</span>
+    <div>
+      <div class="aname">Numbers checker <span class="astat">done</span></div>
+      <div class="atask">Checked every figure and where it came from</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Numbers that back it up</h2>
     <p>Every figure below says exactly what it measures and where it came from — because a number without a definition isn't worth much.</p>
@@ -535,6 +666,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="experience">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#2fa868">HI</span>
+    <div>
+      <div class="aname">History reviewer <span class="astat">done</span></div>
+      <div class="atask">Went through each job and what it involved</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Where I've worked</h2>
     <p>Insurance testing → large-scale automation at a SaaS company → owning quality for AI products. Open "How to check this" under any role to see what the claims mean and how to verify them.</p>
@@ -618,6 +756,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="projects">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#d08b1f">PR</span>
+    <div>
+      <div class="aname">Project reviewer <span class="astat">done</span></div>
+      <div class="atask">Looked at the things he has designed and built</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Things I've built</h2>
     <p>Three systems I designed and built from scratch. Two of them are running in production; one is open source and you can read the code.</p>
@@ -672,6 +817,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="demo">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#e0607c">DE</span>
+    <div>
+      <div class="aname">Demo runner <span class="astat">done</span></div>
+      <div class="atask">Set up a working example you can try yourself</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Try it yourself</h2>
     <p>This is a small working version of something I do at work. No technical background needed — click a few things and watch what happens.</p>
@@ -706,6 +858,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="how">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#8b5cf6">WO</span>
+    <div>
+      <div class="aname">Working style <span class="astat">done</span></div>
+      <div class="atask">Found out how he makes decisions under pressure</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>How I work</h2>
     <p>Six things I've decided in advance, so a release decision doesn't start from a blank page.</p>
@@ -721,6 +880,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="skills">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#8b7dff">SK</span>
+    <div>
+      <div class="aname">Skills reviewer <span class="astat">done</span></div>
+      <div class="atask">Also listed the tools, so you can match them to a job spec</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Tools and skills</h2>
     <p>Grouped by what I use them for. If you're matching me to a job description, this is the section to scan.</p>
@@ -736,6 +902,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 </section>
 
 <section id="awards">
+  <div class="agenthead reveal">
+    <span class="aav" style="--c:#2fa868">HI</span>
+    <div>
+      <div class="aname">History reviewer <span class="astat">done</span></div>
+      <div class="atask">Also confirmed the awards and the degree</div>
+    </div>
+  </div>
   <div class="shead reveal">
     <h2>Awards and education</h2>
     <p>Recognition from employers, plus where I studied.</p>
@@ -753,8 +926,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 <section id="contact">
   <div class="verdict reveal">
     <div class="sumline">
-      <div class="avatar ai">M</div>
-      <div style="padding-top:4px;font-size:14px;color:var(--dim)">That's everything. Here's the summary:</div>
+      <div class="avatar ai">AI</div>
+      <div style="padding-top:4px;font-size:14px;color:var(--dim)">All six agents reported back. Here's the summary:</div>
     </div>
     <div class="avail"><span class="d"></span>Open to AI quality and testing roles</div>
     <h2>Worth a conversation</h2>
@@ -787,10 +960,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 44px;margin-top:22px}
 
 <!-- CHECKLIST -->
 <div id="todo">
-  <div class="todohead" id="todohead">
-    <span class="avatar ai" style="width:20px;height:20px;border-radius:6px;font-size:10px">M</span>
-    Answering: who is Mohanram?
-    <span class="cnt"><span id="tdone">0</span>/8</span>
+  <div class="rosterhead" id="todohead">
+    <span class="aav sm" style="--c:var(--brand)">AI</span>
+    Agents reporting
+    <span class="cnt"><span id="tdone">0</span>/6</span>
   </div>
   <div class="todolist" id="todolist"></div>
 </div>
@@ -856,12 +1029,50 @@ eggPin.addEventListener('click', function(){
 });
 
 /* ---------- intro ---------- */
-var ISTEPS = [
-  '6+ years testing software',
-  'Now works on AI quality',
-  'Built an AI agent testing platform',
-  'Only quality engineer on his product'
+var TOOLS = {
+  SK:'<circle cx="0" cy="-1" r="3.6"/><path d="M2.7 1.7 L5.4 4.4"/>',
+  NU:'<path d="M-4 4 V-1 M0 4 V-4 M4 4 V0.5"/>',
+  HI:'<circle cx="0" cy="0" r="4.4"/><path d="M0 -2.2 V0.3 L2 1.6"/>',
+  PR:'<path d="M3.4 -4.2a3.6 3.6 0 0 0-4.7 4.6l-3.6 3.6 1.7 1.7 3.6-3.6a3.6 3.6 0 0 0 4.6-4.7L2.6 0 1 -1.6z"/>',
+  DE:'<path d="M-2.6 -4 L4.2 0 L-2.6 4 Z"/>',
+  WO:'<rect x="-3.8" y="-4.4" width="7.6" height="8.8" rx="1.4"/><path d="M-1.6 0 L-0.2 1.4 L2 -1.4"/>',
+  LD:'<circle cx="0" cy="-3.4" r="1.9"/><circle cx="-3.6" cy="3" r="1.9"/><circle cx="3.6" cy="3" r="1.9"/><path d="M0 -1.5 L-3.2 1.4 M0 -1.5 L3.2 1.4"/>'
+};
+var TEAM = [
+  {k:'SK', c:'#8b7dff', name:'Skills reviewer',  short:'What he does',      ids:['strengths','skills']},
+  {k:'NU', c:'#3cb9d0', name:'Numbers checker',  short:'The numbers',       ids:['numbers']},
+  {k:'HI', c:'#2fa868', name:'History reviewer', short:'Where he worked',   ids:['experience','awards']},
+  {k:'PR', c:'#d08b1f', name:'Project reviewer', short:'What he built',     ids:['projects']},
+  {k:'DE', c:'#e0607c', name:'Demo runner',      short:'Try it yourself',   ids:['demo']},
+  {k:'WO', c:'#8b5cf6', name:'Working style',    short:'How he works',      ids:['how']}
 ];
+
+/* draws one agent character; returns the inner markup of a 64x72 box */
+function botInner(a, i){
+  var d = (i || 0) * 0.42;
+  return '<g class="bfloat" style="animation-delay:' + d + 's">' +
+    '<path class="bant" d="M32 12 V5"/>' +
+    '<circle class="bdot" cx="32" cy="3.4" r="3.1"/>' +
+    '<rect class="barm" x="7" y="47" width="7" height="13" rx="3.5"/>' +
+    '<rect class="barm" x="50" y="47" width="7" height="13" rx="3.5"/>' +
+    '<rect class="bbody" x="18" y="45" width="28" height="19" rx="7"/>' +
+    '<rect class="bhead" x="11" y="12" width="42" height="31" rx="10"/>' +
+    '<rect class="bvisor" x="16" y="19" width="32" height="17" rx="8"/>' +
+    '<g class="beyes"><ellipse class="beye" cx="26" cy="27.5" rx="3.1" ry="3.4" style="animation-delay:' + d + 's"/>' +
+    '<ellipse class="beye" cx="38" cy="27.5" rx="3.1" ry="3.4" style="animation-delay:' + (d + 0.08) + 's"/></g>' +
+    '<g transform="translate(50,56)"><circle class="btoolbg" r="10.5"/>' +
+    '<g class="btool">' + (TOOLS[a.k] || '') + '</g></g>' +
+    '<g class="bcheck" transform="translate(13,57)"><circle r="9" fill="#2fa868"/>' +
+    '<path d="M-3.6 0.2 L-1 2.8 L3.8 -2.4" fill="none" stroke="#fff" stroke-width="2.6" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/></g>' +
+  '</g>';
+}
+function botSVG(a, i, cls){
+  return '<svg class="botwrap bot ' + (cls||'') + '" data-k="' + a.k + '" style="--c:' + a.c +
+         '" viewBox="0 0 64 72" role="img" aria-label="' + a.name + '">' + botInner(a, i) + '</svg>';
+}
+var ID2AGENT = {};
+TEAM.forEach(function(a){ a.ids.forEach(function(i){ ID2AGENT[i] = a; }); });
 var introEl = document.getElementById('intro'), skipEl = document.getElementById('skip');
 var stepsEl = document.getElementById('isteps'), doneEl = document.getElementById('idone');
 var timers = [], introDone = false;
@@ -876,17 +1087,18 @@ function endIntro(){
 }
 function runIntro(){
   document.body.classList.add('locked');
-  stepsEl.innerHTML = ISTEPS.map(function(t){
-    return '<div class="istep"><span class="ck">✓</span>' + t + '</div>';
+  stepsEl.innerHTML = TEAM.map(function(a, i){
+    return '<div class="ispawn">' + botSVG(a, i) + a.name +
+           '<span class="sub2">' + a.short + '</span></div>';
   }).join('');
   timers.push(setTimeout(function(){ document.getElementById('iask').classList.add('in'); }, 150));
   timers.push(setTimeout(function(){ document.getElementById('ireply').classList.add('in'); }, 750));
-  var rows = stepsEl.querySelectorAll('.istep');
+  var rows = stepsEl.querySelectorAll('.ispawn');
   for(var i=0;i<rows.length;i++){
-    (function(r,k){ timers.push(setTimeout(function(){ r.classList.add('in'); }, 1150 + k*300)); })(rows[i], i);
+    (function(r,k){ timers.push(setTimeout(function(){ r.classList.add('in'); }, 1150 + k*230)); })(rows[i], i);
   }
-  timers.push(setTimeout(function(){ doneEl.classList.add('in'); }, 1150 + rows.length*300 + 150));
-  timers.push(setTimeout(endIntro, 1150 + rows.length*300 + 1000));
+  timers.push(setTimeout(function(){ doneEl.classList.add('in'); }, 1150 + rows.length*230 + 150));
+  timers.push(setTimeout(endIntro, 1150 + rows.length*230 + 1050));
 }
 skipEl.addEventListener('click', endIntro);
 var seen = false;
@@ -895,35 +1107,107 @@ if(seen || reduce){ introEl.classList.add('gone'); skipEl.classList.add('gone');
 else { runIntro(); }
 
 /* ---------- checklist ---------- */
-var STEPS = [
-  ['strengths','What he does'],
-  ['numbers','Numbers'],
-  ['experience','Where he worked'],
-  ['projects','What he built'],
-  ['demo','Try it yourself'],
-  ['how','How he works'],
-  ['skills','Tools and skills'],
-  ['awards','Awards']
-];
 var todo = document.getElementById('todo'), todolist = document.getElementById('todolist');
-var tdone = document.getElementById('tdone'), doneSet = {};
-todolist.innerHTML = STEPS.map(function(s){
-  return '<div class="titem" data-id="' + s[0] + '"><span class="ck">✓</span>' + s[1] + '</div>';
+var tdone = document.getElementById('tdone'), agentDone = {};
+
+todolist.innerHTML = TEAM.map(function(a){
+  return '<div class="ritem" data-k="' + a.k + '" data-go="' + a.ids[0] + '" style="--c:' + a.c + '">' +
+         '<span class="rdot"></span>' + a.name + '</div>';
 }).join('');
 todolist.addEventListener('click', function(e){
-  var it = e.target.closest ? e.target.closest('.titem') : null;
-  if(it) jump('#' + it.getAttribute('data-id'));
+  var it = e.target.closest ? e.target.closest('.ritem') : null;
+  if(it) jump('#' + it.getAttribute('data-go'));
 });
 document.getElementById('todohead').addEventListener('click', function(){ todo.classList.toggle('min'); });
 
+/* orchestration graph */
+var gsvg = document.getElementById('gsvg');
+(function buildGraph(){
+  if(!gsvg) return;
+  var W = 560, LX = W/2, LY = 58, NY = 176, R = 27;
+  var n = TEAM.length, gap = (W - 92) / (n - 1), x0 = 46;
+  var edges = '', nodes = '';
+  TEAM.forEach(function(a, i){
+    var x = x0 + i * gap;
+    edges += '<path class="gedge" data-k="' + a.k + '" style="--c:' + a.c + '" d="M ' + LX + ' ' + (LY+R) +
+             ' C ' + LX + ' ' + (LY+70) + ', ' + x + ' ' + (NY-62) + ', ' + x + ' ' + (NY-R) + '"/>';
+    nodes += '<g class="gnode" data-k="' + a.k + '" data-go="' + a.ids[0] + '" style="--c:' + a.c + '" ' +
+             'role="button" tabindex="0" aria-label="' + a.name + ' — ' + a.short + '">' +
+             '<circle class="gc" cx="' + x + '" cy="' + NY + '" r="' + R + '"/>' +
+             '<g class="bot" data-k="' + a.k + '" style="--c:' + a.c + '" transform="translate(' +
+               (x - 19.2) + ',' + (NY - 23) + ') scale(0.6)">' + botInner(a, i) + '</g>' +
+             '<text class="gl" x="' + x + '" y="' + (NY+R+16) + '">' + a.short + '</text>' +
+             '</g>';
+  });
+  var lead = {k:'LD', c:'#8b7dff', name:'Lead agent'};
+  gsvg.innerHTML = edges +
+    '<g class="gnode glead"><circle class="gc" cx="' + LX + '" cy="' + LY + '" r="' + (R+4) + '"/>' +
+    '<g class="bot is-done" style="--c:#8b7dff" transform="translate(' + (LX - 22.4) +
+      ',' + (LY - 29) + ') scale(0.7)">' + botInner(lead, 0) + '</g>' +
+    '<text class="gl" x="' + LX + '" y="' + (LY-R-13) + '">Lead agent</text></g>' + nodes;
+
+  var gteam = document.getElementById('gteam');
+  if(gteam){
+    gteam.innerHTML = TEAM.map(function(a, i){
+      return '<div class="gchip" data-k="' + a.k + '" data-go="' + a.ids[0] + '" style="--c:' + a.c + '">' +
+             botSVG(a, i) +
+             '<span class="gcn">' + a.name + '<span class="gcs">' + a.short + '</span></span></div>';
+    }).join('');
+    gteam.addEventListener('click', function(e){
+      var c = e.target.closest ? e.target.closest('.gchip') : null;
+      if(c) jump('#' + c.getAttribute('data-go'));
+    });
+  }
+
+  gsvg.addEventListener('click', function(e){
+    var g = e.target.closest ? e.target.closest('.gnode') : null;
+    if(g && g.hasAttribute('data-go')) jump('#' + g.getAttribute('data-go'));
+  });
+  gsvg.addEventListener('keydown', function(e){
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var g = e.target.closest ? e.target.closest('.gnode') : null;
+    if(g && g.hasAttribute('data-go')){ e.preventDefault(); jump('#' + g.getAttribute('data-go')); }
+  });
+})();
+
+/* put a character into each section header */
+(function(){
+  var KEY2 = {}; TEAM.forEach(function(a,i){ KEY2[a.k] = {a:a, i:i}; });
+  document.querySelectorAll('.agenthead').forEach(function(h){
+    var av = h.querySelector('.aav');
+    if(!av) return;
+    var rec = KEY2[av.textContent.trim()];
+    if(!rec) return;
+    av.outerHTML = botSVG(rec.a, rec.i);
+  });
+})();
+
+function setAgentState(k, cls, on){
+  var sel = '[data-k="' + k + '"]';
+  var r = todolist.querySelector('.ritem' + sel);
+  if(r) r.classList.toggle(cls, on);
+  var ch = document.querySelector('.gchip' + sel);
+  if(ch && cls === 'done') ch.classList.toggle('done', on);
+  document.querySelectorAll('.bot' + sel).forEach(function(bt){
+    bt.classList.toggle(cls === 'done' ? 'is-done' : 'is-active', on);
+  });
+  if(gsvg){
+    var g = gsvg.querySelector('.gnode' + sel);
+    if(g) g.classList.toggle(cls, on);
+    var ed = gsvg.querySelector('.gedge' + sel);
+    if(ed && cls === 'done') ed.classList.toggle('lit', on);
+  }
+}
 function markStep(id){
-  if(doneSet[id]) return;
-  doneSet[id] = true;
-  var el = todolist.querySelector('[data-id="' + id + '"]');
-  if(el) el.classList.add('done');
-  tdone.textContent = Object.keys(doneSet).length;
-  if(Object.keys(doneSet).length === STEPS.length){
-    findEgg('allread', 'You went through the whole thing. Genuinely — thank you.');
+  var a = ID2AGENT[id];
+  if(!a) return;
+  TEAM.forEach(function(x){ setAgentState(x.k, 'active', x.k === a.k); });
+  if(agentDone[a.k]) return;
+  agentDone[a.k] = true;
+  setAgentState(a.k, 'done', true);
+  tdone.textContent = Object.keys(agentDone).length;
+  if(Object.keys(agentDone).length === TEAM.length){
+    findEgg('allread', 'All six agents reported. You read the whole thing — thank you.');
   }
 }
 
@@ -959,9 +1243,6 @@ var io2 = new IntersectionObserver(function(es){
     if(!e.isIntersecting) return;
     var id = e.target.id;
     navA.forEach(function(a){ a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
-    todolist.querySelectorAll('.titem').forEach(function(t){
-      t.classList.toggle('active', t.getAttribute('data-id') === id);
-    });
     markStep(id);
   });
 }, {rootMargin:'-40% 0px -45% 0px'});
